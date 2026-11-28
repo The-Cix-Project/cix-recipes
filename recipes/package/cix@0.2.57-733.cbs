@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "82da6d74a721042bf342d0bafa19076eabb9b8b3ee65905f291f3ac272d78f9f"
         "changelog" "0.2.57-733: a registered DNS server answers localhost itself and never forwards it (#772): the rendered servers file starts with server=/localhost/ and the hosts file with 127.0.0.1/::1 localhost, so a container with no /etc/hosts resolves localhost whatever upstream its DNS server uses."
     }
 
