@@ -50,6 +50,8 @@ package "libassuan" {
     }
 
     metadata {
+        "artifact_sha256" "362a677374c30057ef73d37fe40c9ec4e0bebd2f150b2f0ea3470eda888bcd50"
+        "artifact_sha256.libassuan-dev" "6610ffb098e5792579b11e8c6296f3d3e06d2a3abfa5d64a3ec73cf345d77dfe"
         "changelog" "3.0.2-1: first revision, part of GnuPG for hibr's verified catalogue install in sealed builds. Shared library in the main package; headers, pkg-config and config scripts in libassuan-dev."
     }
 
