@@ -50,6 +50,8 @@ package "libksba" {
     }
 
     metadata {
+        "artifact_sha256" "c90121a4c8ac37d4af2f3261e37d55ad02612bca7029edbc87dcd3c7c00321f7"
+        "artifact_sha256.libksba-dev" "62c9748d45a2fe95fad92dfbb49210f0e26cd4ab5f3e054d0ec39b397f2e8168"
         "changelog" "1.9.1-1: first revision, part of GnuPG for hibr's verified catalogue install in sealed builds. Shared library in the main package; headers, pkg-config and config scripts in libksba-dev."
     }
 
