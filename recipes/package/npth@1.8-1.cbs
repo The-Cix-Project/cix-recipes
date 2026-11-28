@@ -1,0 +1,107 @@
+# npth 1.8 -- GnuPG's portable threads
+# Part of GnuPG for sealed builds: hibr's `catalogue install --from DIR
+# --verified` checks the catalogue index's signature with gpg (the
+# owner's decision, 2026-11-28), and Cix packaged no GnuPG.
+#
+# Built with gcc: the GnuPG libraries link with a linker version script,
+# and tcc refuses --version-script (measured on libxslt@1.1.43-1,
+# gibsson-1, 2026-11-28). bzip2 is declared so CBS extracts the .tar.bz2
+# (libarchive here runs the external program). sha256 measured on a Cix
+# host by probe-cix-tarball.
+#
+# Outputs as ADR-0371 asks of a library: the main package carries the
+# shared library; npth-dev the headers, pkg-config and *-config files.
+package "npth" {
+    version "1.8"
+    release 1
+    format "cixpkg"
+    license "LGPL-2.1-or-later"
+
+    sources {
+        main "src" {
+            url "https://gnupg.org/ftp/gcrypt/npth/npth-1.8.tar.bz2"
+            sha256 "8bd24b4f23a3065d6e5b26e98aba9ce783ea4fd781069c1b35d149694e90ca3e"
+        }
+    }
+
+    requires {
+        build {
+            compiler "gcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "binutils"
+            tool "bzip2"
+            tool "pkgconf"
+        }
+        runtime {
+            package "glibc"
+        }
+    }
+
+    toolchain "gcc" {
+        reason "the library links with a linker version script, and tcc refuses --version-script (libxslt@1.1.43-1 on gibsson-1, 2026-11-28)."
+    }
+
+    metadata {
+        "changelog" "1.8-1: first revision, part of GnuPG for hibr's verified catalogue install in sealed builds. Shared library in the main package; headers, pkg-config and config scripts in npth-dev."
+    }
+
+    output "npth-dev" {
+        files {
+            "usr/include"
+            "usr/lib/pkgconfig"
+            "usr/share/aclocal"
+            glob "usr/bin/*-config"
+        }
+        requires { runtime { package "npth" } }
+    }
+
+    prepare {
+        require directory "${src}/src/npth-1.8" {
+            exists
+        }
+        on_fail {
+            run "ls" { "-la" "${src}/src" allow_failure }
+        }
+    }
+
+    build {
+        cd "${src}/src/npth-1.8" {
+            run "./configure" {
+                "--prefix=/usr"
+                "--libdir=/usr/lib"
+                "--disable-static"
+                "--disable-tests"
+                env "CC" = "/usr/bin/gcc"
+            }
+            run "make" {
+                jobs $jobs
+            }
+        }
+    }
+
+    install {
+        cd "${src}/src/npth-1.8" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+            }
+        }
+        require file "${dest}/usr/lib/pkgconfig/npth.pc" {
+            exists
+            nonempty
+        }
+        require file "${dest}/usr/include/npth.h" {
+            exists
+            nonempty
+        }
+        on_fail {
+            run "ls" { "-laR" "${dest}/usr" allow_failure }
+        }
+    }
+}
