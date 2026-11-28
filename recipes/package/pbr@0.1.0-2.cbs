@@ -1,0 +1,72 @@
+# pbr -- policy-based routing: a Cisco-style policy (exits, object-groups, bypasses, rules, guards, asserts) compiled to an
+# nft table and ip rules, with a health-gated apply and automatic rollback, a daemon that pulls the policy from a git forge,
+# and a filler that learns the addresses of the policy's domains from dnsmasq's query log. One hibr script, installed as
+# /usr/bin/pbr with its #!/usr/bin/hibr line: a Cix package that depends on hibr (and, at run time, on nft and ip from the
+# image's nftables and iproute2), so an image needs nothing fetched at run time. Same shape as forgesync 2.0.0.
+#
+# The source is the hibr catalogue: cli/pbr in hibr-apps (hibr tools live in the catalogue, not in a repository each).
+# cli/pbr 0.1.0 is published at hibr-apps commit 3deb53f262cf0de0033c6b473c278820c1d36504; the bundle file bundles/cli/pbr.hibr
+# has sha256 808a7c0cfb4b9b3cfe586fe14998eb542f59df77f34dc1fc3ae8481988923bfc (checked in the archive below). The sha256 in the
+# source is of the GitHub ARCHIVE of that commit (3109581 bytes), a different hash from the bundle's.
+# Release 2 only moves the source from the maintainer's own forge to the public GitHub mirror; the package content is the same file.
+package "pbr" {
+    version "0.1.0"
+    release 2
+    format "cixpkg"
+    license "GPL-3.0-or-later"
+
+    sources {
+        main "hibr-apps" {
+            # hibr-apps at the commit that published cli/pbr 0.1.0. GitHub's archive
+            # unpacks to hibr-apps-<commit>/, which is the directory used below.
+            url "https://github.com/osakka/hibr-apps/archive/3deb53f262cf0de0033c6b473c278820c1d36504.tar.gz"
+            sha256 "1cd613f19fd10a2827c5123fa89f280212c9ebcf0959904f7bdf8c8710b78342"
+        }
+    }
+
+    requires {
+        build {
+            tool "bash"
+            tool "coreutils"
+            tool "grep"
+        }
+        runtime {
+            package "hibr"
+            package "nftables"
+            package "iproute2"
+        }
+    }
+
+    metadata {
+        "changelog" "0.1.0-2: source from the public GitHub mirror (same file, same content). 0.1.0-1: first version. check/show/trace/plan (nft + ip rules + dnsmasq lines), asn-fetch (RIPEstat), apply/restore/status with a health gate and rollback, daemon (observe or enforce), feed (domain filler). From the hibr catalogue at a pinned commit."
+    }
+
+    prepare {
+        require file "${src}/hibr-apps/hibr-apps-3deb53f262cf0de0033c6b473c278820c1d36504/bundles/cli/pbr.hibr" {
+            exists
+            nonempty
+        }
+        on_fail {
+            run "ls" { "-1" "${src}/hibr-apps" allow_failure }
+            run "ls" { "-1" "${src}/hibr-apps/hibr-apps-3deb53f262cf0de0033c6b473c278820c1d36504/bundles/cli" allow_failure }
+        }
+    }
+
+    build {
+        # The file is the catalogue's version 0.1.0, not some other one.
+        run "grep" {
+            "-q" "^app pbr .* 0[.]1[.]0$"
+            "${src}/hibr-apps/hibr-apps-3deb53f262cf0de0033c6b473c278820c1d36504/bundles/cli/pbr.hibr"
+        }
+    }
+
+    install {
+        mkdir "${dest}/usr/bin" parents
+        copy "${src}/hibr-apps/hibr-apps-3deb53f262cf0de0033c6b473c278820c1d36504/bundles/cli/pbr.hibr" to "${dest}/usr/bin/pbr"
+        chmod 0755 "${dest}/usr/bin/pbr"
+        require file "${dest}/usr/bin/pbr" {
+            exists
+            executable
+        }
+    }
+}
