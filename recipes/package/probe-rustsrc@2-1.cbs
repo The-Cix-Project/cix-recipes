@@ -1,0 +1,43 @@
+# probe-rustsrc: fetches and verifies rustc 1.91.0's source tarball
+# (271 MB) into the box's source cache (ADR-0382), so rust@1.91.0's own
+# build later reads it from there, and lists the bootstrap files the
+# recipe is written against. Ends with a deliberate failure: it installs
+# nothing.
+package "probe-rustsrc" {
+    version "2"
+    release 1
+    format "cixpkg"
+    license "MIT"
+
+    sources {
+        main "rustc" {
+            url "https://static.rust-lang.org/dist/rustc-1.91.0-src.tar.xz"
+            sha256 "9b94161dba3aa32192e0e75f7891912d98095ffb86087b07a05af35a0265a938"
+        }
+    }
+
+    requires {
+        build {
+            tool "bash"
+            tool "coreutils"
+            tool "findutils"
+        }
+    }
+
+    metadata {
+        "changelog" "2-1: caches rustc-1.91.0-src and lists its bootstrap layout."
+    }
+
+    build {
+        run "ls" { "-1" "${src}/rustc/rustc-1.91.0-src" }
+        run "ls" { "-1" "${src}/rustc/rustc-1.91.0-src/src/bootstrap/defaults" }
+        run "find" { "${src}/rustc/rustc-1.91.0-src/vendor" "-maxdepth" "1" "-name" "cc-*" }
+        run "false" {
+        }
+    }
+
+    install {
+        run "true" {
+        }
+    }
+}
