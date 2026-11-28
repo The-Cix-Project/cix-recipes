@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "9aa4edc910dfaf73b52609000e84ff71e4103161aff1d491a1fb3bfaeb00295e"
+        "artifact_sha256.probe-cix-compile-installer-tools" "830419c6263f2b27f999ba59b550efb5b5409092123ee0c9020202a587ee4eb7"
+        "artifact_sha256.probe-cix-compile-cixd" "d81795cff4922e20e487f6a5bc7018b017ede8179445476397294ab60c5ca192"
+        "artifact_sha256.probe-cix-compile-cixctl" "7070559b8dfde9b806f6ec68bfeab7d5f392f8464d7056088227a80b98971b3c"
         "changelog" "836: compile and selftest commit 5ee08060 (#772: a registered DNS server answers localhost itself) from the public mirror, for release 0.2.57-733."
     }
 
