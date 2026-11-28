@@ -85,6 +85,7 @@ package "rust" {
     }
 
     metadata {
+        "artifact_sha256" "300d32fa8e094056fbea58bee06e11d1000d5ea30426bbadf4a97c2e483b2d07"
         "changelog" "1.91.0-2: rust.codegen-tests off; with an external LLVM the bootstrap's sanity check otherwise requires LLVM's FileCheck (1.91.0-1 stopped there, sanity.rs:319), and this build runs no tests. 1.91.0-1: built by rust 1.90.0 with x.py, against the system LLVM 21 (llvm-config, link-shared), gcc as the default linker, no LLD, no compiler-rt, tools cargo only."
     }
 
