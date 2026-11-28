@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "5d71764d2d6d04e05cb7dc29f40c70d9c338a281f894266ca0761d9da227f070"
+        "artifact_sha256.probe-cix-compile-installer-tools" "9b6557197a773d3da1296809c961313c0c9a7aa080cae1fee670dd58e98e1c37"
+        "artifact_sha256.probe-cix-compile-cixd" "82b1e45dcc8b1e3c0f77d9ff0cbc7ab6637ce734b6e7a8ed7b4260dcadafb85b"
+        "artifact_sha256.probe-cix-compile-cixctl" "38bea765162c4a4e1bc620c11d4fae51b25414316b5a18138f3014ab92a61f90"
         "changelog" "837: compile and selftest commit c648e178 (finalize keeps an ELF with an appended payload whole) from the public mirror, for release 0.2.57-734."
     }
 
