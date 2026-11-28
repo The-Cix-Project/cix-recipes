@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "a806d3a8e6aec1c7774f90be6e9375b6b12d6b348ea397809788470ef9d89ca6"
+        "artifact_sha256.cix-installer-tools" "403f3ee2c6ecc8a3d540ea5a40f87218655377c9076859b9cff5220245450f0f"
+        "artifact_sha256.cixd" "58ead42f1559e557ddb0bb4044e717fb9d70dad19252e09b66979d1be0244b22"
         "artifact_sha256" "5893e3a7b605e568afc3ef99daf0324072c5f1fa73194a21291ba4395c41d30a"
         "changelog" "0.2.57-732: a recipe may declare thousands of sources (ADR-0400, #771): struct pkg_recipe keeps only the count and reads each url and sha256 from the explain document through a small heap cache, ceiling 4096, explain buffer 4 MiB; a recipe over the ceiling is refused before git. For Rust applications, whose crates are their sources."
     }

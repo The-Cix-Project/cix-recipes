@@ -459,6 +459,7 @@ package "pydantic-core" {
     }
 
     metadata {
+        "artifact_sha256" "8cad633ea0a82d70ed9f6322e377acebce89bb13b216aae5eb858d847c412873"
         "changelog" "2.50.5-2: the install gate loads the extension module itself; pydantic_core's __init__ imports typing_extensions, which its consumer supplies (2.50.5-1 built and stopped there). 2.50.5-1: first revision, for SearXNG (through typer and pydantic). Every crate a declared source (ADR-0400), cargo offline against the vendored directory, built without maturin."
     }
 

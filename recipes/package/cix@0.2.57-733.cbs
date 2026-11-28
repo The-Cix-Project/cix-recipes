@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "861071a27b0c3b2b39327dacf76b770b32edb2a5328b91fc8b9e5b6df403bbf8"
+        "artifact_sha256.cix-installer-tools" "43dd137d2cf616ca6381e9e75d775f1f796ba4e593b09c7df6c84db45be59865"
+        "artifact_sha256.cixd" "ea2c4ed5ff25b65a891324be240963b7eb5b879f6048a1eed1d329f3373b6c99"
         "artifact_sha256" "82da6d74a721042bf342d0bafa19076eabb9b8b3ee65905f291f3ac272d78f9f"
         "changelog" "0.2.57-733: a registered DNS server answers localhost itself and never forwards it (#772): the rendered servers file starts with server=/localhost/ and the hosts file with 127.0.0.1/::1 localhost, so a container with no /etc/hosts resolves localhost whatever upstream its DNS server uses."
     }
