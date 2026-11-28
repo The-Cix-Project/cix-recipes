@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "5893e3a7b605e568afc3ef99daf0324072c5f1fa73194a21291ba4395c41d30a"
         "changelog" "0.2.57-732: a recipe may declare thousands of sources (ADR-0400, #771): struct pkg_recipe keeps only the count and reads each url and sha256 from the explain document through a small heap cache, ceiling 4096, explain buffer 4 MiB; a recipe over the ceiling is refused before git. For Rust applications, whose crates are their sources."
     }
 
