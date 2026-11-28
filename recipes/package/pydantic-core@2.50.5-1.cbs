@@ -1,0 +1,925 @@
+# pydantic-core 2.50.5 -- pydantic's validation core, a Rust extension for
+# Python 3.13. First consumer: SearXNG, whose command-line modules import
+# typer, which needs pydantic, at module level, so the web application
+# does not start without it.
+#
+# EVERY CRATE IS A DECLARED SOURCE (ADR-0400). A build container is
+# sealed, so cargo cannot reach crates.io: each of the 101 crates in the
+# sdist's Cargo.lock is declared with the sha256 that Cargo.lock records
+# for its .crate file, unpacked into ${build}/vendor/<name>-<version>
+# with the .cargo-checksum.json cargo's directory source requires, and
+# cargo is pointed at that directory with net.offline. The list is
+# generated from pydantic v2.14.4's pydantic-core/Cargo.lock, which is
+# the lock the sdist carries.
+#
+# BUILT WITHOUT MATURIN. cargo builds the cdylib (lib name
+# _pydantic_core) and the install copies it to
+# pydantic_core/_pydantic_core.cpython-313-x86_64-linux-gnu.so beside
+# the Python half from python/pydantic_core, which is what maturin's
+# wheel would hold. Installed under /usr/lib/pydantic-core, a directory
+# a consumer puts on PYTHONPATH, as radicale does with its own.
+#
+# Rust 1.90 is enough: pydantic-core declares rust-version 1.88.
+package "pydantic-core" {
+    version "2.50.5"
+    release 1
+    format "cixpkg"
+
+    license "MIT"
+
+    sources {
+        main "pydanticcore" {
+            url "https://files.pythonhosted.org/packages/fb/63/0ceb815a7762576027ce388544c573d440574f95afb1302a2496b96db548/pydantic_core-2.50.5.tar.gz"
+            sha256 "1e740886083ff95530d694e6a3f09ed914bcf92a496d16acd307c6c3484fc36d"
+        }
+        extra "c1" {
+            url "https://static.crates.io/crates/ahash/ahash-0.8.12.crate"
+            sha256 "5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75"
+        }
+        extra "c2" {
+            url "https://static.crates.io/crates/aho-corasick/aho-corasick-1.1.3.crate"
+            sha256 "8e60d3430d3a69478ad0993f19238d2df97c507009a52b3c10addcd7f6bcb916"
+        }
+        extra "c3" {
+            url "https://static.crates.io/crates/arrayvec/arrayvec-0.7.8.crate"
+            sha256 "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56"
+        }
+        extra "c4" {
+            url "https://static.crates.io/crates/autocfg/autocfg-1.3.0.crate"
+            sha256 "0c4b4d0bd25bd0b74681c0ad21497610ce1b7c91b1022cd21c80c6fbdd9476b0"
+        }
+        extra "c5" {
+            url "https://static.crates.io/crates/base64/base64-0.23.1.crate"
+            sha256 "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
+        }
+        extra "c6" {
+            url "https://static.crates.io/crates/bitflags/bitflags-2.9.1.crate"
+            sha256 "1b8e56985ec62d17e9c1001dc89c88ecd7dc08e47eba5ec7c29c7b5eeecde967"
+        }
+        extra "c7" {
+            url "https://static.crates.io/crates/bitvec/bitvec-1.0.1.crate"
+            sha256 "1bc2832c24239b0141d5674bb9174f9d68a8b5b3f2753311927c172ca46f7e9c"
+        }
+        extra "c8" {
+            url "https://static.crates.io/crates/bumpalo/bumpalo-3.19.0.crate"
+            sha256 "46c5e41b57b8bba42a04676d81cb89e9ee8e859a1a66f80a5a72e1cb76b34d43"
+        }
+        extra "c9" {
+            url "https://static.crates.io/crates/cfg-if/cfg-if-1.0.0.crate"
+            sha256 "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd"
+        }
+        extra "c10" {
+            url "https://static.crates.io/crates/displaydoc/displaydoc-0.2.5.crate"
+            sha256 "97369cbbc041bc366949bc74d34658d6cda5621039731c6310521892a3a20ae0"
+        }
+        extra "c11" {
+            url "https://static.crates.io/crates/enum_dispatch/enum_dispatch-0.3.13.crate"
+            sha256 "aa18ce2bc66555b3218614519ac839ddb759a7d6720732f979ef8d13be147ecd"
+        }
+        extra "c12" {
+            url "https://static.crates.io/crates/equivalent/equivalent-1.0.3.crate"
+            sha256 "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
+        }
+        extra "c13" {
+            url "https://static.crates.io/crates/foldhash/foldhash-0.2.0.crate"
+            sha256 "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
+        }
+        extra "c14" {
+            url "https://static.crates.io/crates/form_urlencoded/form_urlencoded-1.2.2.crate"
+            sha256 "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
+        }
+        extra "c15" {
+            url "https://static.crates.io/crates/funty/funty-2.0.0.crate"
+            sha256 "e6d5a32815ae3f33302d95fdcb2ce17862f8c65363dcfd29360480ba1001fc9c"
+        }
+        extra "c16" {
+            url "https://static.crates.io/crates/getrandom/getrandom-0.3.3.crate"
+            sha256 "26145e563e54f2cadc477553f1ec5ee650b00862f0a58bcd12cbdc5f0ea2d2f4"
+        }
+        extra "c17" {
+            url "https://static.crates.io/crates/hashbrown/hashbrown-0.17.1.crate"
+            sha256 "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
+        }
+        extra "c18" {
+            url "https://static.crates.io/crates/heck/heck-0.5.0.crate"
+            sha256 "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+        }
+        extra "c19" {
+            url "https://static.crates.io/crates/hex/hex-0.4.3.crate"
+            sha256 "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+        }
+        extra "c20" {
+            url "https://static.crates.io/crates/icu_collections/icu_collections-1.5.0.crate"
+            sha256 "db2fa452206ebee18c4b5c2274dbf1de17008e874b4dc4f0aea9d01ca79e4526"
+        }
+        extra "c21" {
+            url "https://static.crates.io/crates/icu_locid/icu_locid-1.5.0.crate"
+            sha256 "13acbb8371917fc971be86fc8057c41a64b521c184808a698c02acc242dbf637"
+        }
+        extra "c22" {
+            url "https://static.crates.io/crates/icu_locid_transform/icu_locid_transform-1.5.0.crate"
+            sha256 "01d11ac35de8e40fdeda00d9e1e9d92525f3f9d887cdd7aa81d727596788b54e"
+        }
+        extra "c23" {
+            url "https://static.crates.io/crates/icu_locid_transform_data/icu_locid_transform_data-1.5.0.crate"
+            sha256 "fdc8ff3388f852bede6b579ad4e978ab004f139284d7b28715f773507b946f6e"
+        }
+        extra "c24" {
+            url "https://static.crates.io/crates/icu_normalizer/icu_normalizer-1.5.0.crate"
+            sha256 "19ce3e0da2ec68599d193c93d088142efd7f9c5d6fc9b803774855747dc6a84f"
+        }
+        extra "c25" {
+            url "https://static.crates.io/crates/icu_normalizer_data/icu_normalizer_data-1.5.0.crate"
+            sha256 "f8cafbf7aa791e9b22bec55a167906f9e1215fd475cd22adfcf660e03e989516"
+        }
+        extra "c26" {
+            url "https://static.crates.io/crates/icu_properties/icu_properties-1.5.1.crate"
+            sha256 "93d6020766cfc6302c15dbbc9c8778c37e62c14427cb7f6e601d849e092aeef5"
+        }
+        extra "c27" {
+            url "https://static.crates.io/crates/icu_properties_data/icu_properties_data-1.5.0.crate"
+            sha256 "67a8effbc3dd3e4ba1afa8ad918d5684b8868b3b26500753effea8d2eed19569"
+        }
+        extra "c28" {
+            url "https://static.crates.io/crates/icu_provider/icu_provider-1.5.0.crate"
+            sha256 "6ed421c8a8ef78d3e2dbc98a973be2f3770cb42b606e3ab18d6237c4dfde68d9"
+        }
+        extra "c29" {
+            url "https://static.crates.io/crates/icu_provider_macros/icu_provider_macros-1.5.0.crate"
+            sha256 "1ec89e9337638ecdc08744df490b221a7399bf8d164eb52a665454e60e075ad6"
+        }
+        extra "c30" {
+            url "https://static.crates.io/crates/idna/idna-1.1.0.crate"
+            sha256 "3b0875f23caa03898994f6ddc501886a45c7d3d62d04d2d90788d47be1b1e4de"
+        }
+        extra "c31" {
+            url "https://static.crates.io/crates/idna_adapter/idna_adapter-1.2.0.crate"
+            sha256 "daca1df1c957320b2cf139ac61e7bd64fed304c5040df000a745aa1de3b4ef71"
+        }
+        extra "c32" {
+            url "https://static.crates.io/crates/indexmap/indexmap-2.14.0.crate"
+            sha256 "d466e9454f08e4a911e14806c24e16fba1b4c121d1ea474396f396069cf949d9"
+        }
+        extra "c33" {
+            url "https://static.crates.io/crates/itoa/itoa-1.0.11.crate"
+            sha256 "49f1f14873335454500d59611f1cf4a4b0f786f9ac11f4312a78e4cf2566695b"
+        }
+        extra "c34" {
+            url "https://static.crates.io/crates/jiter/jiter-0.19.0.crate"
+            sha256 "4027f86130c7a1997f880ed407580e58514b867af49e7ce44370f80fa6ff999f"
+        }
+        extra "c35" {
+            url "https://static.crates.io/crates/js-sys/js-sys-0.3.77.crate"
+            sha256 "1cfaf33c695fc6e08064efbc1f72ec937429614f25eef83af942d0e227c3a28f"
+        }
+        extra "c36" {
+            url "https://static.crates.io/crates/lexical-parse-float/lexical-parse-float-1.0.6.crate"
+            sha256 "52a9f232fbd6f550bc0137dcb5f99ab674071ac2d690ac69704593cb4abbea56"
+        }
+        extra "c37" {
+            url "https://static.crates.io/crates/lexical-parse-integer/lexical-parse-integer-1.0.6.crate"
+            sha256 "9a7a039f8fb9c19c996cd7b2fcce303c1b2874fe1aca544edc85c4a5f8489b34"
+        }
+        extra "c38" {
+            url "https://static.crates.io/crates/lexical-util/lexical-util-1.0.7.crate"
+            sha256 "2604dd126bb14f13fb5d1bd6a66155079cb9fa655b37f875b3a742c705dbed17"
+        }
+        extra "c39" {
+            url "https://static.crates.io/crates/libc/libc-0.2.185.crate"
+            sha256 "52ff2c0fe9bc6cb6b14a0592c2ff4fa9ceb83eea9db979b0487cd054946a2b8f"
+        }
+        extra "c40" {
+            url "https://static.crates.io/crates/litemap/litemap-0.7.3.crate"
+            sha256 "643cb0b8d4fcc284004d5fd0d67ccf61dfffadb7f75e1e71bc420f4688a3a704"
+        }
+        extra "c41" {
+            url "https://static.crates.io/crates/log/log-0.4.27.crate"
+            sha256 "13dc2df351e3202783a1fe0d44375f7295ffb4049267b0f3018346dc122a1d94"
+        }
+        extra "c42" {
+            url "https://static.crates.io/crates/lru/lru-0.18.5.crate"
+            sha256 "ef9ac18847474e638e3702b76c65d4eb93428471a74778ef0f1be711717f89b5"
+        }
+        extra "c43" {
+            url "https://static.crates.io/crates/memchr/memchr-2.7.4.crate"
+            sha256 "78ca9ab1a0babb1e7d5695e3530886289c18cf2f87ec19a575a0abdce112e3a3"
+        }
+        extra "c44" {
+            url "https://static.crates.io/crates/num-bigint/num-bigint-0.4.6.crate"
+            sha256 "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9"
+        }
+        extra "c45" {
+            url "https://static.crates.io/crates/num-integer/num-integer-0.1.46.crate"
+            sha256 "7969661fd2958a5cb096e56c8e1ad0444ac2bbcd0061bd28660485a44879858f"
+        }
+        extra "c46" {
+            url "https://static.crates.io/crates/num-traits/num-traits-0.2.19.crate"
+            sha256 "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+        }
+        extra "c47" {
+            url "https://static.crates.io/crates/once_cell/once_cell-1.21.3.crate"
+            sha256 "42f5e15c9953c5e4ccceeb2e7382a716482c34515315f7b03532b8b4e8393d2d"
+        }
+        extra "c48" {
+            url "https://static.crates.io/crates/percent-encoding/percent-encoding-2.3.2.crate"
+            sha256 "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
+        }
+        extra "c49" {
+            url "https://static.crates.io/crates/portable-atomic/portable-atomic-1.6.0.crate"
+            sha256 "7170ef9988bc169ba16dd36a7fa041e5c4cbeb6a35b76d4c03daded371eae7c0"
+        }
+        extra "c50" {
+            url "https://static.crates.io/crates/proc-macro2/proc-macro2-1.0.107.crate"
+            sha256 "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
+        }
+        extra "c51" {
+            url "https://static.crates.io/crates/pyo3/pyo3-0.30.1.crate"
+            sha256 "229ca13b8a15bb0d1487b81ab975bfcd97513416499a8312011b6036e42e0de4"
+        }
+        extra "c52" {
+            url "https://static.crates.io/crates/pyo3-build-config/pyo3-build-config-0.30.1.crate"
+            sha256 "70130e2b6dd1ee589a8788026a429561ca5c40fa7a2fa7914c2282eddae24700"
+        }
+        extra "c53" {
+            url "https://static.crates.io/crates/pyo3-ffi/pyo3-ffi-0.30.1.crate"
+            sha256 "5e7ff73c555c286d212d4ce7e5fbda845a973c4f61bd5f160f5f2c3c2a04d1c4"
+        }
+        extra "c54" {
+            url "https://static.crates.io/crates/pyo3-macros/pyo3-macros-0.30.1.crate"
+            sha256 "c46d2e5862c7bb8207e3b639f713dda3c499933444784154c11d013c5a691b60"
+        }
+        extra "c55" {
+            url "https://static.crates.io/crates/pyo3-macros-backend/pyo3-macros-backend-0.30.1.crate"
+            sha256 "38b89f066f2ae72a2aef52d1537ca2fcd104440ebfadee06e97aa90738a25b9b"
+        }
+        extra "c56" {
+            url "https://static.crates.io/crates/quote/quote-1.0.44.crate"
+            sha256 "21b2ebcf727b7760c461f091f9f0f539b77b8e87f2fd88131e7f1b433b3cece4"
+        }
+        extra "c57" {
+            url "https://static.crates.io/crates/r-efi/r-efi-5.2.0.crate"
+            sha256 "74765f6d916ee2faa39bc8e68e4f3ed8949b48cccdac59983d287a7cb71ce9c5"
+        }
+        extra "c58" {
+            url "https://static.crates.io/crates/radium/radium-0.7.0.crate"
+            sha256 "dc33ff2d4973d518d823d61aa239014831e521c75da58e3df4840d3f47749d09"
+        }
+        extra "c59" {
+            url "https://static.crates.io/crates/regex/regex-1.13.1.crate"
+            sha256 "f020237b6c8eed93db2e2cb53c00c60a8e1bc73da7d073199a1180401450218d"
+        }
+        extra "c60" {
+            url "https://static.crates.io/crates/regex-automata/regex-automata-0.4.18.crate"
+            sha256 "ad8553b9b26413251cbf30e620595c7a41b3887f03da04579c0e6b0d6a06b4b2"
+        }
+        extra "c61" {
+            url "https://static.crates.io/crates/regex-syntax/regex-syntax-0.8.11.crate"
+            sha256 "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
+        }
+        extra "c62" {
+            url "https://static.crates.io/crates/serde/serde-1.0.229.crate"
+            sha256 "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+        }
+        extra "c63" {
+            url "https://static.crates.io/crates/serde_core/serde_core-1.0.229.crate"
+            sha256 "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+        }
+        extra "c64" {
+            url "https://static.crates.io/crates/serde_derive/serde_derive-1.0.229.crate"
+            sha256 "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+        }
+        extra "c65" {
+            url "https://static.crates.io/crates/serde_json/serde_json-1.0.151.crate"
+            sha256 "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
+        }
+        extra "c66" {
+            url "https://static.crates.io/crates/smallvec/smallvec-1.16.2.crate"
+            sha256 "f9395f0f0eee849a9b707b2f06bb92a6a422090e2123bb2ef8e87a0e61892a8e"
+        }
+        extra "c67" {
+            url "https://static.crates.io/crates/speedate/speedate-0.18.0.crate"
+            sha256 "da8f8c5f7f7ea2811a17f99bca4fec7f9ef0b0734713a5cbfc9baee203eba8eb"
+        }
+        extra "c68" {
+            url "https://static.crates.io/crates/stable_deref_trait/stable_deref_trait-1.2.0.crate"
+            sha256 "a8f112729512f8e442d81f95a8a7ddf2b7c6b8a1a6f509a95864142b30cab2d3"
+        }
+        extra "c69" {
+            url "https://static.crates.io/crates/strum/strum-0.28.0.crate"
+            sha256 "9628de9b8791db39ceda2b119bbe13134770b56c138ec1d3af810d045c04f9bd"
+        }
+        extra "c70" {
+            url "https://static.crates.io/crates/strum_macros/strum_macros-0.28.0.crate"
+            sha256 "ab85eea0270ee17587ed4156089e10b9e6880ee688791d45a905f5b1ca36f664"
+        }
+        extra "c71" {
+            url "https://static.crates.io/crates/syn/syn-2.0.82.crate"
+            sha256 "83540f837a8afc019423a8edb95b52a8effe46957ee402287f4292fae35be021"
+        }
+        extra "c72" {
+            url "https://static.crates.io/crates/syn/syn-3.0.6.crate"
+            sha256 "8593e8e72159ed2257d083c7a454a85cbf854f37a0966d8d483aff8c8a3ebcee"
+        }
+        extra "c73" {
+            url "https://static.crates.io/crates/synstructure/synstructure-0.13.1.crate"
+            sha256 "c8af7666ab7b6390ab78131fb5b0fce11d6b7a6951602017c35fa82800708971"
+        }
+        extra "c74" {
+            url "https://static.crates.io/crates/tap/tap-1.0.1.crate"
+            sha256 "55937e1799185b12863d447f42597ed69d9928686b8d88a1df17376a097d8369"
+        }
+        extra "c75" {
+            url "https://static.crates.io/crates/target-lexicon/target-lexicon-0.13.4.crate"
+            sha256 "b1dd07eb858a2067e2f3c7155d54e929265c264e6f37efe3ee7a8d1b5a1dd0ba"
+        }
+        extra "c76" {
+            url "https://static.crates.io/crates/tinystr/tinystr-0.7.6.crate"
+            sha256 "9117f5d4db391c1cf6927e7bea3db74b9a1c1add8f7eda9ffd5364f40f57b82f"
+        }
+        extra "c77" {
+            url "https://static.crates.io/crates/unicode-ident/unicode-ident-1.0.12.crate"
+            sha256 "3354b9ac3fae1ff6755cb6db53683adb661634f67557942dea4facebec0fee4b"
+        }
+        extra "c78" {
+            url "https://static.crates.io/crates/url/url-2.5.8.crate"
+            sha256 "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed"
+        }
+        extra "c79" {
+            url "https://static.crates.io/crates/utf16_iter/utf16_iter-1.0.5.crate"
+            sha256 "c8232dd3cdaed5356e0f716d285e4b40b932ac434100fe9b7e0e8e935b9e6246"
+        }
+        extra "c80" {
+            url "https://static.crates.io/crates/utf8_iter/utf8_iter-1.0.4.crate"
+            sha256 "b6c140620e7ffbb22c2dee59cafe6084a59b5ffc27a8859a5f0d494b5d52b6be"
+        }
+        extra "c81" {
+            url "https://static.crates.io/crates/uuid/uuid-1.23.4.crate"
+            sha256 "bf80a72845275afea99e7f2b434723d3bc7e38470fcd1c7ed39a599c73319a53"
+        }
+        extra "c82" {
+            url "https://static.crates.io/crates/version_check/version_check-0.9.5.crate"
+            sha256 "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+        }
+        extra "c83" {
+            url "https://static.crates.io/crates/wasi/wasi-0.14.2+wasi-0.2.4.crate"
+            sha256 "9683f9a5a998d873c0d21fcbe3c083009670149a8fab228644b8bd36b2c48cb3"
+        }
+        extra "c84" {
+            url "https://static.crates.io/crates/wasm-bindgen/wasm-bindgen-0.2.100.crate"
+            sha256 "1edc8929d7499fc4e8f0be2262a241556cfc54a0bea223790e71446f2aab1ef5"
+        }
+        extra "c85" {
+            url "https://static.crates.io/crates/wasm-bindgen-backend/wasm-bindgen-backend-0.2.100.crate"
+            sha256 "2f0a0651a5c2bc21487bde11ee802ccaf4c51935d0d3d42a6101f98161700bc6"
+        }
+        extra "c86" {
+            url "https://static.crates.io/crates/wasm-bindgen-macro/wasm-bindgen-macro-0.2.100.crate"
+            sha256 "7fe63fc6d09ed3792bd0897b314f53de8e16568c2b3f7982f468c0bf9bd0b407"
+        }
+        extra "c87" {
+            url "https://static.crates.io/crates/wasm-bindgen-macro-support/wasm-bindgen-macro-support-0.2.100.crate"
+            sha256 "8ae87ea40c9f689fc23f209965b6fb8a99ad69aeeb0231408be24920604395de"
+        }
+        extra "c88" {
+            url "https://static.crates.io/crates/wasm-bindgen-shared/wasm-bindgen-shared-0.2.100.crate"
+            sha256 "1a05d73b933a847d6cccdda8f838a22ff101ad9bf93e33684f39c1f5f0eece3d"
+        }
+        extra "c89" {
+            url "https://static.crates.io/crates/wit-bindgen-rt/wit-bindgen-rt-0.39.0.crate"
+            sha256 "6f42320e61fe2cfd34354ecb597f86f413484a798ba44a8ca1165c58d42da6c1"
+        }
+        extra "c90" {
+            url "https://static.crates.io/crates/write16/write16-1.0.0.crate"
+            sha256 "d1890f4022759daae28ed4fe62859b1236caebfc61ede2f63ed4e695f3f6d936"
+        }
+        extra "c91" {
+            url "https://static.crates.io/crates/writeable/writeable-0.5.5.crate"
+            sha256 "1e9df38ee2d2c3c5948ea468a8406ff0db0b29ae1ffde1bcf20ef305bcc95c51"
+        }
+        extra "c92" {
+            url "https://static.crates.io/crates/wyz/wyz-0.5.1.crate"
+            sha256 "05f360fc0b24296329c78fda852a1e9ae82de9cf7b27dae4b7f62f118f77b9ed"
+        }
+        extra "c93" {
+            url "https://static.crates.io/crates/yoke/yoke-0.7.4.crate"
+            sha256 "6c5b1314b079b0930c31e3af543d8ee1757b1951ae1e1565ec704403a7240ca5"
+        }
+        extra "c94" {
+            url "https://static.crates.io/crates/yoke-derive/yoke-derive-0.7.4.crate"
+            sha256 "28cc31741b18cb6f1d5ff12f5b7523e3d6eb0852bbbad19d73905511d9849b95"
+        }
+        extra "c95" {
+            url "https://static.crates.io/crates/zerocopy/zerocopy-0.8.25.crate"
+            sha256 "a1702d9583232ddb9174e01bb7c15a2ab8fb1bc6f227aa1233858c351a3ba0cb"
+        }
+        extra "c96" {
+            url "https://static.crates.io/crates/zerocopy-derive/zerocopy-derive-0.8.25.crate"
+            sha256 "28a6e20d751156648aa063f3800b706ee209a32c0b4d9f24be3d980b01be55ef"
+        }
+        extra "c97" {
+            url "https://static.crates.io/crates/zerofrom/zerofrom-0.1.4.crate"
+            sha256 "91ec111ce797d0e0784a1116d0ddcdbea84322cd79e5d5ad173daeba4f93ab55"
+        }
+        extra "c98" {
+            url "https://static.crates.io/crates/zerofrom-derive/zerofrom-derive-0.1.4.crate"
+            sha256 "0ea7b4a3637ea8669cedf0f1fd5c286a17f3de97b8dd5a70a6c167a1730e63a5"
+        }
+        extra "c99" {
+            url "https://static.crates.io/crates/zerovec/zerovec-0.10.4.crate"
+            sha256 "aa2b893d79df23bfb12d5461018d408ea19dfafe76c2c7ef6d4eba614f8ff079"
+        }
+        extra "c100" {
+            url "https://static.crates.io/crates/zerovec-derive/zerovec-derive-0.10.3.crate"
+            sha256 "6eafa6dfb17584ea3e2bd6e76e0cc15ad7af12b09abdd1ca55961bed9b1063c6"
+        }
+        extra "c101" {
+            url "https://static.crates.io/crates/zmij/zmij-1.0.6.crate"
+            sha256 "aac060176f7020d62c3bcc1cdbcec619d54f48b07ad1963a3f80ce7a0c17755f"
+        }
+    }
+
+    requires {
+        build {
+            compiler "gcc"
+            tool "rust"
+            tool "python"
+            tool "bash"
+            tool "coreutils"
+            tool "binutils"
+            tool "linux-headers"
+        }
+        runtime {
+            package "python"
+            package "gcc-libs"
+        }
+    }
+
+    toolchain "gcc" {
+        reason "rustc links through gcc, Rust's default linker here (rust@1.90.0-9); tcc is not a linker rustc can drive. Stated 2026-11-28."
+    }
+
+    metadata {
+        "changelog" "2.50.5-1: first revision, for SearXNG (through typer and pydantic). Every crate a declared source (ADR-0400), cargo offline against the vendored directory, built without maturin."
+    }
+
+    prepare {
+        require file "${src}/pydanticcore/pydantic_core-2.50.5/Cargo.toml" {
+            exists
+        }
+        mkdir "${build}/vendor" parents
+        mkdir "${build}/cargo-home" parents
+        write "${build}/cargo-home/config.toml" """
+            [source.crates-io]
+            replace-with = "vendored"
+
+            [source.vendored]
+            directory = "/build/cbsws/build/vendor"
+
+            [net]
+            offline = true
+            """
+        extract $source.c1 into "${build}/vendor" as "ahash-0.8.12"
+        write "${build}/vendor/ahash-0.8.12/.cargo-checksum.json" """
+            {"files":{},"package":"5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75"}
+            """
+        extract $source.c2 into "${build}/vendor" as "aho-corasick-1.1.3"
+        write "${build}/vendor/aho-corasick-1.1.3/.cargo-checksum.json" """
+            {"files":{},"package":"8e60d3430d3a69478ad0993f19238d2df97c507009a52b3c10addcd7f6bcb916"}
+            """
+        extract $source.c3 into "${build}/vendor" as "arrayvec-0.7.8"
+        write "${build}/vendor/arrayvec-0.7.8/.cargo-checksum.json" """
+            {"files":{},"package":"d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56"}
+            """
+        extract $source.c4 into "${build}/vendor" as "autocfg-1.3.0"
+        write "${build}/vendor/autocfg-1.3.0/.cargo-checksum.json" """
+            {"files":{},"package":"0c4b4d0bd25bd0b74681c0ad21497610ce1b7c91b1022cd21c80c6fbdd9476b0"}
+            """
+        extract $source.c5 into "${build}/vendor" as "base64-0.23.1"
+        write "${build}/vendor/base64-0.23.1/.cargo-checksum.json" """
+            {"files":{},"package":"ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"}
+            """
+        extract $source.c6 into "${build}/vendor" as "bitflags-2.9.1"
+        write "${build}/vendor/bitflags-2.9.1/.cargo-checksum.json" """
+            {"files":{},"package":"1b8e56985ec62d17e9c1001dc89c88ecd7dc08e47eba5ec7c29c7b5eeecde967"}
+            """
+        extract $source.c7 into "${build}/vendor" as "bitvec-1.0.1"
+        write "${build}/vendor/bitvec-1.0.1/.cargo-checksum.json" """
+            {"files":{},"package":"1bc2832c24239b0141d5674bb9174f9d68a8b5b3f2753311927c172ca46f7e9c"}
+            """
+        extract $source.c8 into "${build}/vendor" as "bumpalo-3.19.0"
+        write "${build}/vendor/bumpalo-3.19.0/.cargo-checksum.json" """
+            {"files":{},"package":"46c5e41b57b8bba42a04676d81cb89e9ee8e859a1a66f80a5a72e1cb76b34d43"}
+            """
+        extract $source.c9 into "${build}/vendor" as "cfg-if-1.0.0"
+        write "${build}/vendor/cfg-if-1.0.0/.cargo-checksum.json" """
+            {"files":{},"package":"baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd"}
+            """
+        extract $source.c10 into "${build}/vendor" as "displaydoc-0.2.5"
+        write "${build}/vendor/displaydoc-0.2.5/.cargo-checksum.json" """
+            {"files":{},"package":"97369cbbc041bc366949bc74d34658d6cda5621039731c6310521892a3a20ae0"}
+            """
+        extract $source.c11 into "${build}/vendor" as "enum_dispatch-0.3.13"
+        write "${build}/vendor/enum_dispatch-0.3.13/.cargo-checksum.json" """
+            {"files":{},"package":"aa18ce2bc66555b3218614519ac839ddb759a7d6720732f979ef8d13be147ecd"}
+            """
+        extract $source.c12 into "${build}/vendor" as "equivalent-1.0.3"
+        write "${build}/vendor/equivalent-1.0.3/.cargo-checksum.json" """
+            {"files":{},"package":"00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"}
+            """
+        extract $source.c13 into "${build}/vendor" as "foldhash-0.2.0"
+        write "${build}/vendor/foldhash-0.2.0/.cargo-checksum.json" """
+            {"files":{},"package":"77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"}
+            """
+        extract $source.c14 into "${build}/vendor" as "form_urlencoded-1.2.2"
+        write "${build}/vendor/form_urlencoded-1.2.2/.cargo-checksum.json" """
+            {"files":{},"package":"cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"}
+            """
+        extract $source.c15 into "${build}/vendor" as "funty-2.0.0"
+        write "${build}/vendor/funty-2.0.0/.cargo-checksum.json" """
+            {"files":{},"package":"e6d5a32815ae3f33302d95fdcb2ce17862f8c65363dcfd29360480ba1001fc9c"}
+            """
+        extract $source.c16 into "${build}/vendor" as "getrandom-0.3.3"
+        write "${build}/vendor/getrandom-0.3.3/.cargo-checksum.json" """
+            {"files":{},"package":"26145e563e54f2cadc477553f1ec5ee650b00862f0a58bcd12cbdc5f0ea2d2f4"}
+            """
+        extract $source.c17 into "${build}/vendor" as "hashbrown-0.17.1"
+        write "${build}/vendor/hashbrown-0.17.1/.cargo-checksum.json" """
+            {"files":{},"package":"ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"}
+            """
+        extract $source.c18 into "${build}/vendor" as "heck-0.5.0"
+        write "${build}/vendor/heck-0.5.0/.cargo-checksum.json" """
+            {"files":{},"package":"2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"}
+            """
+        extract $source.c19 into "${build}/vendor" as "hex-0.4.3"
+        write "${build}/vendor/hex-0.4.3/.cargo-checksum.json" """
+            {"files":{},"package":"7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"}
+            """
+        extract $source.c20 into "${build}/vendor" as "icu_collections-1.5.0"
+        write "${build}/vendor/icu_collections-1.5.0/.cargo-checksum.json" """
+            {"files":{},"package":"db2fa452206ebee18c4b5c2274dbf1de17008e874b4dc4f0aea9d01ca79e4526"}
+            """
+        extract $source.c21 into "${build}/vendor" as "icu_locid-1.5.0"
+        write "${build}/vendor/icu_locid-1.5.0/.cargo-checksum.json" """
+            {"files":{},"package":"13acbb8371917fc971be86fc8057c41a64b521c184808a698c02acc242dbf637"}
+            """
+        extract $source.c22 into "${build}/vendor" as "icu_locid_transform-1.5.0"
+        write "${build}/vendor/icu_locid_transform-1.5.0/.cargo-checksum.json" """
+            {"files":{},"package":"01d11ac35de8e40fdeda00d9e1e9d92525f3f9d887cdd7aa81d727596788b54e"}
+            """
+        extract $source.c23 into "${build}/vendor" as "icu_locid_transform_data-1.5.0"
+        write "${build}/vendor/icu_locid_transform_data-1.5.0/.cargo-checksum.json" """
+            {"files":{},"package":"fdc8ff3388f852bede6b579ad4e978ab004f139284d7b28715f773507b946f6e"}
+            """
+        extract $source.c24 into "${build}/vendor" as "icu_normalizer-1.5.0"
+        write "${build}/vendor/icu_normalizer-1.5.0/.cargo-checksum.json" """
+            {"files":{},"package":"19ce3e0da2ec68599d193c93d088142efd7f9c5d6fc9b803774855747dc6a84f"}
+            """
+        extract $source.c25 into "${build}/vendor" as "icu_normalizer_data-1.5.0"
+        write "${build}/vendor/icu_normalizer_data-1.5.0/.cargo-checksum.json" """
+            {"files":{},"package":"f8cafbf7aa791e9b22bec55a167906f9e1215fd475cd22adfcf660e03e989516"}
+            """
+        extract $source.c26 into "${build}/vendor" as "icu_properties-1.5.1"
+        write "${build}/vendor/icu_properties-1.5.1/.cargo-checksum.json" """
+            {"files":{},"package":"93d6020766cfc6302c15dbbc9c8778c37e62c14427cb7f6e601d849e092aeef5"}
+            """
+        extract $source.c27 into "${build}/vendor" as "icu_properties_data-1.5.0"
+        write "${build}/vendor/icu_properties_data-1.5.0/.cargo-checksum.json" """
+            {"files":{},"package":"67a8effbc3dd3e4ba1afa8ad918d5684b8868b3b26500753effea8d2eed19569"}
+            """
+        extract $source.c28 into "${build}/vendor" as "icu_provider-1.5.0"
+        write "${build}/vendor/icu_provider-1.5.0/.cargo-checksum.json" """
+            {"files":{},"package":"6ed421c8a8ef78d3e2dbc98a973be2f3770cb42b606e3ab18d6237c4dfde68d9"}
+            """
+        extract $source.c29 into "${build}/vendor" as "icu_provider_macros-1.5.0"
+        write "${build}/vendor/icu_provider_macros-1.5.0/.cargo-checksum.json" """
+            {"files":{},"package":"1ec89e9337638ecdc08744df490b221a7399bf8d164eb52a665454e60e075ad6"}
+            """
+        extract $source.c30 into "${build}/vendor" as "idna-1.1.0"
+        write "${build}/vendor/idna-1.1.0/.cargo-checksum.json" """
+            {"files":{},"package":"3b0875f23caa03898994f6ddc501886a45c7d3d62d04d2d90788d47be1b1e4de"}
+            """
+        extract $source.c31 into "${build}/vendor" as "idna_adapter-1.2.0"
+        write "${build}/vendor/idna_adapter-1.2.0/.cargo-checksum.json" """
+            {"files":{},"package":"daca1df1c957320b2cf139ac61e7bd64fed304c5040df000a745aa1de3b4ef71"}
+            """
+        extract $source.c32 into "${build}/vendor" as "indexmap-2.14.0"
+        write "${build}/vendor/indexmap-2.14.0/.cargo-checksum.json" """
+            {"files":{},"package":"d466e9454f08e4a911e14806c24e16fba1b4c121d1ea474396f396069cf949d9"}
+            """
+        extract $source.c33 into "${build}/vendor" as "itoa-1.0.11"
+        write "${build}/vendor/itoa-1.0.11/.cargo-checksum.json" """
+            {"files":{},"package":"49f1f14873335454500d59611f1cf4a4b0f786f9ac11f4312a78e4cf2566695b"}
+            """
+        extract $source.c34 into "${build}/vendor" as "jiter-0.19.0"
+        write "${build}/vendor/jiter-0.19.0/.cargo-checksum.json" """
+            {"files":{},"package":"4027f86130c7a1997f880ed407580e58514b867af49e7ce44370f80fa6ff999f"}
+            """
+        extract $source.c35 into "${build}/vendor" as "js-sys-0.3.77"
+        write "${build}/vendor/js-sys-0.3.77/.cargo-checksum.json" """
+            {"files":{},"package":"1cfaf33c695fc6e08064efbc1f72ec937429614f25eef83af942d0e227c3a28f"}
+            """
+        extract $source.c36 into "${build}/vendor" as "lexical-parse-float-1.0.6"
+        write "${build}/vendor/lexical-parse-float-1.0.6/.cargo-checksum.json" """
+            {"files":{},"package":"52a9f232fbd6f550bc0137dcb5f99ab674071ac2d690ac69704593cb4abbea56"}
+            """
+        extract $source.c37 into "${build}/vendor" as "lexical-parse-integer-1.0.6"
+        write "${build}/vendor/lexical-parse-integer-1.0.6/.cargo-checksum.json" """
+            {"files":{},"package":"9a7a039f8fb9c19c996cd7b2fcce303c1b2874fe1aca544edc85c4a5f8489b34"}
+            """
+        extract $source.c38 into "${build}/vendor" as "lexical-util-1.0.7"
+        write "${build}/vendor/lexical-util-1.0.7/.cargo-checksum.json" """
+            {"files":{},"package":"2604dd126bb14f13fb5d1bd6a66155079cb9fa655b37f875b3a742c705dbed17"}
+            """
+        extract $source.c39 into "${build}/vendor" as "libc-0.2.185"
+        write "${build}/vendor/libc-0.2.185/.cargo-checksum.json" """
+            {"files":{},"package":"52ff2c0fe9bc6cb6b14a0592c2ff4fa9ceb83eea9db979b0487cd054946a2b8f"}
+            """
+        extract $source.c40 into "${build}/vendor" as "litemap-0.7.3"
+        write "${build}/vendor/litemap-0.7.3/.cargo-checksum.json" """
+            {"files":{},"package":"643cb0b8d4fcc284004d5fd0d67ccf61dfffadb7f75e1e71bc420f4688a3a704"}
+            """
+        extract $source.c41 into "${build}/vendor" as "log-0.4.27"
+        write "${build}/vendor/log-0.4.27/.cargo-checksum.json" """
+            {"files":{},"package":"13dc2df351e3202783a1fe0d44375f7295ffb4049267b0f3018346dc122a1d94"}
+            """
+        extract $source.c42 into "${build}/vendor" as "lru-0.18.5"
+        write "${build}/vendor/lru-0.18.5/.cargo-checksum.json" """
+            {"files":{},"package":"ef9ac18847474e638e3702b76c65d4eb93428471a74778ef0f1be711717f89b5"}
+            """
+        extract $source.c43 into "${build}/vendor" as "memchr-2.7.4"
+        write "${build}/vendor/memchr-2.7.4/.cargo-checksum.json" """
+            {"files":{},"package":"78ca9ab1a0babb1e7d5695e3530886289c18cf2f87ec19a575a0abdce112e3a3"}
+            """
+        extract $source.c44 into "${build}/vendor" as "num-bigint-0.4.6"
+        write "${build}/vendor/num-bigint-0.4.6/.cargo-checksum.json" """
+            {"files":{},"package":"a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9"}
+            """
+        extract $source.c45 into "${build}/vendor" as "num-integer-0.1.46"
+        write "${build}/vendor/num-integer-0.1.46/.cargo-checksum.json" """
+            {"files":{},"package":"7969661fd2958a5cb096e56c8e1ad0444ac2bbcd0061bd28660485a44879858f"}
+            """
+        extract $source.c46 into "${build}/vendor" as "num-traits-0.2.19"
+        write "${build}/vendor/num-traits-0.2.19/.cargo-checksum.json" """
+            {"files":{},"package":"071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"}
+            """
+        extract $source.c47 into "${build}/vendor" as "once_cell-1.21.3"
+        write "${build}/vendor/once_cell-1.21.3/.cargo-checksum.json" """
+            {"files":{},"package":"42f5e15c9953c5e4ccceeb2e7382a716482c34515315f7b03532b8b4e8393d2d"}
+            """
+        extract $source.c48 into "${build}/vendor" as "percent-encoding-2.3.2"
+        write "${build}/vendor/percent-encoding-2.3.2/.cargo-checksum.json" """
+            {"files":{},"package":"9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"}
+            """
+        extract $source.c49 into "${build}/vendor" as "portable-atomic-1.6.0"
+        write "${build}/vendor/portable-atomic-1.6.0/.cargo-checksum.json" """
+            {"files":{},"package":"7170ef9988bc169ba16dd36a7fa041e5c4cbeb6a35b76d4c03daded371eae7c0"}
+            """
+        extract $source.c50 into "${build}/vendor" as "proc-macro2-1.0.107"
+        write "${build}/vendor/proc-macro2-1.0.107/.cargo-checksum.json" """
+            {"files":{},"package":"985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"}
+            """
+        extract $source.c51 into "${build}/vendor" as "pyo3-0.30.1"
+        write "${build}/vendor/pyo3-0.30.1/.cargo-checksum.json" """
+            {"files":{},"package":"229ca13b8a15bb0d1487b81ab975bfcd97513416499a8312011b6036e42e0de4"}
+            """
+        extract $source.c52 into "${build}/vendor" as "pyo3-build-config-0.30.1"
+        write "${build}/vendor/pyo3-build-config-0.30.1/.cargo-checksum.json" """
+            {"files":{},"package":"70130e2b6dd1ee589a8788026a429561ca5c40fa7a2fa7914c2282eddae24700"}
+            """
+        extract $source.c53 into "${build}/vendor" as "pyo3-ffi-0.30.1"
+        write "${build}/vendor/pyo3-ffi-0.30.1/.cargo-checksum.json" """
+            {"files":{},"package":"5e7ff73c555c286d212d4ce7e5fbda845a973c4f61bd5f160f5f2c3c2a04d1c4"}
+            """
+        extract $source.c54 into "${build}/vendor" as "pyo3-macros-0.30.1"
+        write "${build}/vendor/pyo3-macros-0.30.1/.cargo-checksum.json" """
+            {"files":{},"package":"c46d2e5862c7bb8207e3b639f713dda3c499933444784154c11d013c5a691b60"}
+            """
+        extract $source.c55 into "${build}/vendor" as "pyo3-macros-backend-0.30.1"
+        write "${build}/vendor/pyo3-macros-backend-0.30.1/.cargo-checksum.json" """
+            {"files":{},"package":"38b89f066f2ae72a2aef52d1537ca2fcd104440ebfadee06e97aa90738a25b9b"}
+            """
+        extract $source.c56 into "${build}/vendor" as "quote-1.0.44"
+        write "${build}/vendor/quote-1.0.44/.cargo-checksum.json" """
+            {"files":{},"package":"21b2ebcf727b7760c461f091f9f0f539b77b8e87f2fd88131e7f1b433b3cece4"}
+            """
+        extract $source.c57 into "${build}/vendor" as "r-efi-5.2.0"
+        write "${build}/vendor/r-efi-5.2.0/.cargo-checksum.json" """
+            {"files":{},"package":"74765f6d916ee2faa39bc8e68e4f3ed8949b48cccdac59983d287a7cb71ce9c5"}
+            """
+        extract $source.c58 into "${build}/vendor" as "radium-0.7.0"
+        write "${build}/vendor/radium-0.7.0/.cargo-checksum.json" """
+            {"files":{},"package":"dc33ff2d4973d518d823d61aa239014831e521c75da58e3df4840d3f47749d09"}
+            """
+        extract $source.c59 into "${build}/vendor" as "regex-1.13.1"
+        write "${build}/vendor/regex-1.13.1/.cargo-checksum.json" """
+            {"files":{},"package":"f020237b6c8eed93db2e2cb53c00c60a8e1bc73da7d073199a1180401450218d"}
+            """
+        extract $source.c60 into "${build}/vendor" as "regex-automata-0.4.18"
+        write "${build}/vendor/regex-automata-0.4.18/.cargo-checksum.json" """
+            {"files":{},"package":"ad8553b9b26413251cbf30e620595c7a41b3887f03da04579c0e6b0d6a06b4b2"}
+            """
+        extract $source.c61 into "${build}/vendor" as "regex-syntax-0.8.11"
+        write "${build}/vendor/regex-syntax-0.8.11/.cargo-checksum.json" """
+            {"files":{},"package":"d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"}
+            """
+        extract $source.c62 into "${build}/vendor" as "serde-1.0.229"
+        write "${build}/vendor/serde-1.0.229/.cargo-checksum.json" """
+            {"files":{},"package":"4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"}
+            """
+        extract $source.c63 into "${build}/vendor" as "serde_core-1.0.229"
+        write "${build}/vendor/serde_core-1.0.229/.cargo-checksum.json" """
+            {"files":{},"package":"67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"}
+            """
+        extract $source.c64 into "${build}/vendor" as "serde_derive-1.0.229"
+        write "${build}/vendor/serde_derive-1.0.229/.cargo-checksum.json" """
+            {"files":{},"package":"e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"}
+            """
+        extract $source.c65 into "${build}/vendor" as "serde_json-1.0.151"
+        write "${build}/vendor/serde_json-1.0.151/.cargo-checksum.json" """
+            {"files":{},"package":"c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"}
+            """
+        extract $source.c66 into "${build}/vendor" as "smallvec-1.16.2"
+        write "${build}/vendor/smallvec-1.16.2/.cargo-checksum.json" """
+            {"files":{},"package":"f9395f0f0eee849a9b707b2f06bb92a6a422090e2123bb2ef8e87a0e61892a8e"}
+            """
+        extract $source.c67 into "${build}/vendor" as "speedate-0.18.0"
+        write "${build}/vendor/speedate-0.18.0/.cargo-checksum.json" """
+            {"files":{},"package":"da8f8c5f7f7ea2811a17f99bca4fec7f9ef0b0734713a5cbfc9baee203eba8eb"}
+            """
+        extract $source.c68 into "${build}/vendor" as "stable_deref_trait-1.2.0"
+        write "${build}/vendor/stable_deref_trait-1.2.0/.cargo-checksum.json" """
+            {"files":{},"package":"a8f112729512f8e442d81f95a8a7ddf2b7c6b8a1a6f509a95864142b30cab2d3"}
+            """
+        extract $source.c69 into "${build}/vendor" as "strum-0.28.0"
+        write "${build}/vendor/strum-0.28.0/.cargo-checksum.json" """
+            {"files":{},"package":"9628de9b8791db39ceda2b119bbe13134770b56c138ec1d3af810d045c04f9bd"}
+            """
+        extract $source.c70 into "${build}/vendor" as "strum_macros-0.28.0"
+        write "${build}/vendor/strum_macros-0.28.0/.cargo-checksum.json" """
+            {"files":{},"package":"ab85eea0270ee17587ed4156089e10b9e6880ee688791d45a905f5b1ca36f664"}
+            """
+        extract $source.c71 into "${build}/vendor" as "syn-2.0.82"
+        write "${build}/vendor/syn-2.0.82/.cargo-checksum.json" """
+            {"files":{},"package":"83540f837a8afc019423a8edb95b52a8effe46957ee402287f4292fae35be021"}
+            """
+        extract $source.c72 into "${build}/vendor" as "syn-3.0.6"
+        write "${build}/vendor/syn-3.0.6/.cargo-checksum.json" """
+            {"files":{},"package":"8593e8e72159ed2257d083c7a454a85cbf854f37a0966d8d483aff8c8a3ebcee"}
+            """
+        extract $source.c73 into "${build}/vendor" as "synstructure-0.13.1"
+        write "${build}/vendor/synstructure-0.13.1/.cargo-checksum.json" """
+            {"files":{},"package":"c8af7666ab7b6390ab78131fb5b0fce11d6b7a6951602017c35fa82800708971"}
+            """
+        extract $source.c74 into "${build}/vendor" as "tap-1.0.1"
+        write "${build}/vendor/tap-1.0.1/.cargo-checksum.json" """
+            {"files":{},"package":"55937e1799185b12863d447f42597ed69d9928686b8d88a1df17376a097d8369"}
+            """
+        extract $source.c75 into "${build}/vendor" as "target-lexicon-0.13.4"
+        write "${build}/vendor/target-lexicon-0.13.4/.cargo-checksum.json" """
+            {"files":{},"package":"b1dd07eb858a2067e2f3c7155d54e929265c264e6f37efe3ee7a8d1b5a1dd0ba"}
+            """
+        extract $source.c76 into "${build}/vendor" as "tinystr-0.7.6"
+        write "${build}/vendor/tinystr-0.7.6/.cargo-checksum.json" """
+            {"files":{},"package":"9117f5d4db391c1cf6927e7bea3db74b9a1c1add8f7eda9ffd5364f40f57b82f"}
+            """
+        extract $source.c77 into "${build}/vendor" as "unicode-ident-1.0.12"
+        write "${build}/vendor/unicode-ident-1.0.12/.cargo-checksum.json" """
+            {"files":{},"package":"3354b9ac3fae1ff6755cb6db53683adb661634f67557942dea4facebec0fee4b"}
+            """
+        extract $source.c78 into "${build}/vendor" as "url-2.5.8"
+        write "${build}/vendor/url-2.5.8/.cargo-checksum.json" """
+            {"files":{},"package":"ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed"}
+            """
+        extract $source.c79 into "${build}/vendor" as "utf16_iter-1.0.5"
+        write "${build}/vendor/utf16_iter-1.0.5/.cargo-checksum.json" """
+            {"files":{},"package":"c8232dd3cdaed5356e0f716d285e4b40b932ac434100fe9b7e0e8e935b9e6246"}
+            """
+        extract $source.c80 into "${build}/vendor" as "utf8_iter-1.0.4"
+        write "${build}/vendor/utf8_iter-1.0.4/.cargo-checksum.json" """
+            {"files":{},"package":"b6c140620e7ffbb22c2dee59cafe6084a59b5ffc27a8859a5f0d494b5d52b6be"}
+            """
+        extract $source.c81 into "${build}/vendor" as "uuid-1.23.4"
+        write "${build}/vendor/uuid-1.23.4/.cargo-checksum.json" """
+            {"files":{},"package":"bf80a72845275afea99e7f2b434723d3bc7e38470fcd1c7ed39a599c73319a53"}
+            """
+        extract $source.c82 into "${build}/vendor" as "version_check-0.9.5"
+        write "${build}/vendor/version_check-0.9.5/.cargo-checksum.json" """
+            {"files":{},"package":"0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"}
+            """
+        extract $source.c83 into "${build}/vendor" as "wasi-0.14.2+wasi-0.2.4"
+        write "${build}/vendor/wasi-0.14.2+wasi-0.2.4/.cargo-checksum.json" """
+            {"files":{},"package":"9683f9a5a998d873c0d21fcbe3c083009670149a8fab228644b8bd36b2c48cb3"}
+            """
+        extract $source.c84 into "${build}/vendor" as "wasm-bindgen-0.2.100"
+        write "${build}/vendor/wasm-bindgen-0.2.100/.cargo-checksum.json" """
+            {"files":{},"package":"1edc8929d7499fc4e8f0be2262a241556cfc54a0bea223790e71446f2aab1ef5"}
+            """
+        extract $source.c85 into "${build}/vendor" as "wasm-bindgen-backend-0.2.100"
+        write "${build}/vendor/wasm-bindgen-backend-0.2.100/.cargo-checksum.json" """
+            {"files":{},"package":"2f0a0651a5c2bc21487bde11ee802ccaf4c51935d0d3d42a6101f98161700bc6"}
+            """
+        extract $source.c86 into "${build}/vendor" as "wasm-bindgen-macro-0.2.100"
+        write "${build}/vendor/wasm-bindgen-macro-0.2.100/.cargo-checksum.json" """
+            {"files":{},"package":"7fe63fc6d09ed3792bd0897b314f53de8e16568c2b3f7982f468c0bf9bd0b407"}
+            """
+        extract $source.c87 into "${build}/vendor" as "wasm-bindgen-macro-support-0.2.100"
+        write "${build}/vendor/wasm-bindgen-macro-support-0.2.100/.cargo-checksum.json" """
+            {"files":{},"package":"8ae87ea40c9f689fc23f209965b6fb8a99ad69aeeb0231408be24920604395de"}
+            """
+        extract $source.c88 into "${build}/vendor" as "wasm-bindgen-shared-0.2.100"
+        write "${build}/vendor/wasm-bindgen-shared-0.2.100/.cargo-checksum.json" """
+            {"files":{},"package":"1a05d73b933a847d6cccdda8f838a22ff101ad9bf93e33684f39c1f5f0eece3d"}
+            """
+        extract $source.c89 into "${build}/vendor" as "wit-bindgen-rt-0.39.0"
+        write "${build}/vendor/wit-bindgen-rt-0.39.0/.cargo-checksum.json" """
+            {"files":{},"package":"6f42320e61fe2cfd34354ecb597f86f413484a798ba44a8ca1165c58d42da6c1"}
+            """
+        extract $source.c90 into "${build}/vendor" as "write16-1.0.0"
+        write "${build}/vendor/write16-1.0.0/.cargo-checksum.json" """
+            {"files":{},"package":"d1890f4022759daae28ed4fe62859b1236caebfc61ede2f63ed4e695f3f6d936"}
+            """
+        extract $source.c91 into "${build}/vendor" as "writeable-0.5.5"
+        write "${build}/vendor/writeable-0.5.5/.cargo-checksum.json" """
+            {"files":{},"package":"1e9df38ee2d2c3c5948ea468a8406ff0db0b29ae1ffde1bcf20ef305bcc95c51"}
+            """
+        extract $source.c92 into "${build}/vendor" as "wyz-0.5.1"
+        write "${build}/vendor/wyz-0.5.1/.cargo-checksum.json" """
+            {"files":{},"package":"05f360fc0b24296329c78fda852a1e9ae82de9cf7b27dae4b7f62f118f77b9ed"}
+            """
+        extract $source.c93 into "${build}/vendor" as "yoke-0.7.4"
+        write "${build}/vendor/yoke-0.7.4/.cargo-checksum.json" """
+            {"files":{},"package":"6c5b1314b079b0930c31e3af543d8ee1757b1951ae1e1565ec704403a7240ca5"}
+            """
+        extract $source.c94 into "${build}/vendor" as "yoke-derive-0.7.4"
+        write "${build}/vendor/yoke-derive-0.7.4/.cargo-checksum.json" """
+            {"files":{},"package":"28cc31741b18cb6f1d5ff12f5b7523e3d6eb0852bbbad19d73905511d9849b95"}
+            """
+        extract $source.c95 into "${build}/vendor" as "zerocopy-0.8.25"
+        write "${build}/vendor/zerocopy-0.8.25/.cargo-checksum.json" """
+            {"files":{},"package":"a1702d9583232ddb9174e01bb7c15a2ab8fb1bc6f227aa1233858c351a3ba0cb"}
+            """
+        extract $source.c96 into "${build}/vendor" as "zerocopy-derive-0.8.25"
+        write "${build}/vendor/zerocopy-derive-0.8.25/.cargo-checksum.json" """
+            {"files":{},"package":"28a6e20d751156648aa063f3800b706ee209a32c0b4d9f24be3d980b01be55ef"}
+            """
+        extract $source.c97 into "${build}/vendor" as "zerofrom-0.1.4"
+        write "${build}/vendor/zerofrom-0.1.4/.cargo-checksum.json" """
+            {"files":{},"package":"91ec111ce797d0e0784a1116d0ddcdbea84322cd79e5d5ad173daeba4f93ab55"}
+            """
+        extract $source.c98 into "${build}/vendor" as "zerofrom-derive-0.1.4"
+        write "${build}/vendor/zerofrom-derive-0.1.4/.cargo-checksum.json" """
+            {"files":{},"package":"0ea7b4a3637ea8669cedf0f1fd5c286a17f3de97b8dd5a70a6c167a1730e63a5"}
+            """
+        extract $source.c99 into "${build}/vendor" as "zerovec-0.10.4"
+        write "${build}/vendor/zerovec-0.10.4/.cargo-checksum.json" """
+            {"files":{},"package":"aa2b893d79df23bfb12d5461018d408ea19dfafe76c2c7ef6d4eba614f8ff079"}
+            """
+        extract $source.c100 into "${build}/vendor" as "zerovec-derive-0.10.3"
+        write "${build}/vendor/zerovec-derive-0.10.3/.cargo-checksum.json" """
+            {"files":{},"package":"6eafa6dfb17584ea3e2bd6e76e0cc15ad7af12b09abdd1ca55961bed9b1063c6"}
+            """
+        extract $source.c101 into "${build}/vendor" as "zmij-1.0.6"
+        write "${build}/vendor/zmij-1.0.6/.cargo-checksum.json" """
+            {"files":{},"package":"aac060176f7020d62c3bcc1cdbcec619d54f48b07ad1963a3f80ce7a0c17755f"}
+            """
+        on_fail {
+            run "ls" { "-la" "${src}/pydanticcore" "${build}/vendor" allow_failure }
+        }
+    }
+
+    build {
+        cd "${src}/pydanticcore/pydantic_core-2.50.5" {
+            run "cargo" {
+                "build"
+                "--release"
+                "--lib"
+                "--offline"
+                "--locked"
+                env "CARGO_HOME" = "${build}/cargo-home"
+                env "PYO3_PYTHON" = "/usr/bin/python3"
+                env "HOME" = "${build}"
+            }
+        }
+        on_fail {
+            run "cat" { "${build}/cargo-home/config.toml" allow_failure }
+            run "ls" { "${build}/vendor" allow_failure }
+        }
+    }
+
+    install {
+        mkdir "${dest}/usr/lib/pydantic-core" parents
+        copy tree "${src}/pydanticcore/pydantic_core-2.50.5/python/pydantic_core" to "${dest}/usr/lib/pydantic-core/pydantic_core"
+        copy "${src}/pydanticcore/pydantic_core-2.50.5/target/release/lib_pydantic_core.so" to "${dest}/usr/lib/pydantic-core/pydantic_core/_pydantic_core.cpython-313-x86_64-linux-gnu.so"
+        chmod 0755 "${dest}/usr/lib/pydantic-core/pydantic_core/_pydantic_core.cpython-313-x86_64-linux-gnu.so"
+        mkdir "${dest}/usr/lib/pydantic-core/pydantic_core-2.50.5.dist-info" parents
+        copy "${src}/pydanticcore/pydantic_core-2.50.5/PKG-INFO" to "${dest}/usr/lib/pydantic-core/pydantic_core-2.50.5.dist-info/METADATA"
+        run "/usr/bin/python3" {
+            "-c" "import pydantic_core, sys; print('pydantic_core', pydantic_core.__version__); sys.exit(0 if pydantic_core.__version__ == '2.50.5' else 1)"
+            env "PYTHONPATH" = "${dest}/usr/lib/pydantic-core"
+        }
+        on_fail {
+            run "ls" { "-laR" "${dest}/usr/lib/pydantic-core" allow_failure }
+            run "ls" { "-la" "${src}/pydanticcore/pydantic_core-2.50.5/target/release" allow_failure }
+        }
+    }
+}
