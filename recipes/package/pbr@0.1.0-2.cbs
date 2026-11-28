@@ -38,6 +38,7 @@ package "pbr" {
     }
 
     metadata {
+        "artifact_sha256" "7e82746dcacd1fbe29c64db581ea791c49e770d3183276d2db19e1616ee82b72"
         "changelog" "0.1.0-2: source from the public GitHub mirror (same file, same content). 0.1.0-1: first version. check/show/trace/plan (nft + ip rules + dnsmasq lines), asn-fetch (RIPEstat), apply/restore/status with a health gate and rollback, daemon (observe or enforce), feed (domain filler). From the hibr catalogue at a pinned commit."
     }
 
