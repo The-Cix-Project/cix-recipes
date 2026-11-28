@@ -1,0 +1,133 @@
+# gnupg 2.5.24 -- GnuPG's gpg, gpgv and gpg-agent, for sealed builds:
+# hibr's `catalogue install --from DIR --verified` checks the catalogue
+# index's signature with gpg against the keyring the hibr package ships
+# (the owner's decision, 2026-11-28). 2.5.24 is the release gnupg.org's
+# download page offers.
+#
+# BUILT FOR VERIFYING, NOT FOR A DESKTOP. Everything a signature check
+# against a keyring file does not use is left out, by the switches
+# 2.5.24's configure.ac declares: dirmngr, the documentation, gpgsm,
+# keyboxd, scdaemon and tpm2d, and sqlite, TOFU, LDAP, GnuTLS, ntbtls
+# and smartcard support, and bzip2 compression. That keeps the chain to
+# GnuPG's own five
+# libraries (libgpg-error, libgcrypt, libassuan, libksba, npth) and zlib.
+#
+# Built with gcc, like the libraries (they link with a version script,
+# which tcc refuses). bzip2 is declared so CBS extracts the .tar.bz2.
+# sha256 measured on a Cix host by probe-cix-tarball@933-1.
+package "gnupg" {
+    version "2.5.24"
+    release 2
+    format "cixpkg"
+    license "GPL-3.0-or-later"
+
+    sources {
+        main "src" {
+            url "https://gnupg.org/ftp/gcrypt/gnupg/gnupg-2.5.24.tar.bz2"
+            sha256 "bf149d01a2b9fcc0e4589b8ae8697d3d5c557ea48ed95a3fa55dd3b1187e6039"
+        }
+    }
+
+    requires {
+        build {
+            compiler "gcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "binutils"
+            tool "bzip2"
+            tool "pkgconf"
+            tool "zlib"
+            tool "libgpg-error-dev"
+            tool "libgcrypt-dev"
+            tool "libassuan-dev"
+            tool "libksba-dev"
+            tool "npth-dev"
+        }
+        runtime {
+            package "glibc"
+            package "zlib"
+            package "libgpg-error"
+            package "libgcrypt"
+            package "libassuan"
+            package "libksba"
+            package "npth"
+        }
+    }
+
+    toolchain "gcc" {
+        reason "GnuPG's libraries link with a linker version script and tcc refuses --version-script (libxslt@1.1.43-1 on gibsson-1, 2026-11-28); gnupg is built with the compiler its libraries were."
+    }
+
+    metadata {
+        "changelog" "2.5.24-2: --disable-bzip2: configure enabled bzip2 compression because the bzip2 tool (declared to extract the source) was present, and gpg then linked libbz2, which the install gate refused. 2.5.24-1: first revision: gpg, gpgv and gpg-agent for hibr's verified catalogue install in sealed builds; no dirmngr, docs, gpgsm, keyboxd, scdaemon, tpm2d, sqlite, TOFU, LDAP, GnuTLS, ntbtls or smartcards."
+    }
+
+    prepare {
+        require directory "${src}/src/gnupg-2.5.24" {
+            exists
+        }
+    }
+
+    build {
+        cd "${src}/src/gnupg-2.5.24" {
+            run "./configure" {
+                "--prefix=/usr"
+                "--libdir=/usr/lib"
+                "--sysconfdir=/etc"
+                "--disable-dirmngr"
+                "--disable-doc"
+                "--disable-gpgsm"
+                "--disable-keyboxd"
+                "--disable-scdaemon"
+                "--disable-tpm2d"
+                "--disable-sqlite"
+                "--disable-tofu"
+                "--disable-ldap"
+                "--disable-gnutls"
+                "--disable-ntbtls"
+                "--disable-card-support"
+                "--disable-tests"
+                "--disable-bzip2"
+                env "CC" = "/usr/bin/gcc"
+            }
+            run "make" {
+                jobs $jobs
+            }
+        }
+        on_fail {
+            run "tail" { "-40" "${src}/src/gnupg-2.5.24/config.log" allow_failure }
+        }
+    }
+
+    install {
+        cd "${src}/src/gnupg-2.5.24" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+            }
+        }
+        require file "${dest}/usr/bin/gpg" {
+            exists
+            executable
+        }
+        require file "${dest}/usr/bin/gpgv" {
+            exists
+            executable
+        }
+        run "${dest}/usr/bin/gpg" {
+            "--version"
+            env "GNUPGHOME" = "${build}/gnupghome"
+            stdout file "${build}/gpg-version.txt"
+        }
+        run "grep" { "-q" "^gpg (GnuPG) 2.5.24" "${build}/gpg-version.txt" }
+        on_fail {
+            run "cat" { "${build}/gpg-version.txt" allow_failure }
+            run "ls" { "-la" "${dest}/usr/bin" allow_failure }
+        }
+    }
+}
