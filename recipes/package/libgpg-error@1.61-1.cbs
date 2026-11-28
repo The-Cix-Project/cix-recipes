@@ -48,6 +48,8 @@ package "libgpg-error" {
     }
 
     metadata {
+        "artifact_sha256" "3ad2a4e8830e353f6d8ebb233637280187528777feb7b564106617d458603822"
+        "artifact_sha256.libgpg-error-dev" "82d7f41ed418f05bc8a64b5872812a1187fb31ab8f2cc9540a36a54b5f5f8c29"
         "changelog" "1.61-1: first revision, part of GnuPG for hibr's verified catalogue install in sealed builds. Shared library in the main package; headers, pkg-config and config scripts in libgpg-error-dev."
     }
 
