@@ -219,6 +219,7 @@ package "searxng" {
     }
 
     metadata {
+        "artifact_sha256" "516b55626b20ce9d4cc6f19b8a4e9cfca016ac9ebd6e9df6ea1fcb42be867186"
         "changelog" "2026.11.28-2: rich's module path is deps/rich/rich (extract renames the archive's top directory). 2026.11.28-1: first revision: SearXNG at master d96f0ec9 with its 33 Python libraries from pinned sdists, four C extensions built here (cffi, curl_cffi against curl-impersonate, msgspec, lxml), granian and pydantic-core as packages, and a python3 launcher."
     }
 
