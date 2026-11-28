@@ -64,6 +64,7 @@ package "gnupg" {
     }
 
     metadata {
+        "artifact_sha256" "f87fb22d3568b140f8505778db4f5368867c37b62255dfea7c530c2a9d0294e6"
         "changelog" "2.5.24-2: --disable-bzip2: configure enabled bzip2 compression because the bzip2 tool (declared to extract the source) was present, and gpg then linked libbz2, which the install gate refused. 2.5.24-1: first revision: gpg, gpgv and gpg-agent for hibr's verified catalogue install in sealed builds; no dirmngr, docs, gpgsm, keyboxd, scdaemon, tpm2d, sqlite, TOFU, LDAP, GnuTLS, ntbtls or smartcards."
     }
 
