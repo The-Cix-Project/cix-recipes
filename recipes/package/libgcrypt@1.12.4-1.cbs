@@ -50,6 +50,8 @@ package "libgcrypt" {
     }
 
     metadata {
+        "artifact_sha256" "509929f3c1928e3c1ba39fa79dd7279e1d60db440457202a7b1537bba727593c"
+        "artifact_sha256.libgcrypt-dev" "245b9a8cc2492442932b99d74a827ea0d5dc56659f666ef99c5a05da419ba55f"
         "changelog" "1.12.4-1: first revision, part of GnuPG for hibr's verified catalogue install in sealed builds. Shared library in the main package; headers, pkg-config and config scripts in libgcrypt-dev."
     }
 
