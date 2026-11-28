@@ -805,6 +805,7 @@ package "granian" {
     }
 
     metadata {
+        "artifact_sha256" "b27f9dca0b65ac726884f3082af75cbdd969de362be0552886d08df61d99af84"
         "changelog" "2.8.9-1: first revision, SearXNG's server. Every crate a declared source (ADR-0400), git dependencies by commit archive, cargo offline, built without maturin."
     }
 
