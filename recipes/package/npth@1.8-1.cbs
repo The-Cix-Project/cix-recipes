@@ -48,6 +48,8 @@ package "npth" {
     }
 
     metadata {
+        "artifact_sha256" "5529f4c6ac39ce476203a54484dcf64f0a909b58341bcf05caaf16b74e5d30de"
+        "artifact_sha256.npth-dev" "4af77218fd5aa33f9e839ffca92852674cc62f0021be40e0e98a00cef11af9de"
         "changelog" "1.8-1: first revision, part of GnuPG for hibr's verified catalogue install in sealed builds. Shared library in the main package; headers, pkg-config and config scripts in npth-dev."
     }
 
