@@ -147,6 +147,7 @@ package "cbs" {
     }
 
     metadata {
+        "artifact_sha256" "5f5a40a9f1e89d28fc32fe89f8d09369dcf147e34c80e5a9032638f1f6881da2"
         "changelog" "v0.1.137-2: the tag's sha256, measured. v0.1.137-1: v0.1.136's cbs build --limit-address-space-mb N (0 = no limit, cbs#324), with its test fixed to hold under the inherited 8 GiB cap (v0.1.136-2 failed its check on a Cix host)."
     }
 
