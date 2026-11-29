@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "0bcdd8d33a0c1d6985a1a89c5985c659639761df1786680b4179a57363d2f73d"
+        "artifact_sha256.probe-cix-compile-installer-tools" "9321951a2048798dea7049b9b56d681483c7e988b8a015c50cc817613d7a36d0"
+        "artifact_sha256.probe-cix-compile-cixd" "36150f1a52a1ba1fcfb46bbc8d3c3f254b5174d63376394a01049cfa57aa1d01"
+        "artifact_sha256.probe-cix-compile-cixctl" "b0891ae355f9d5abdf6bfb369146cc1e5a6329cc20122fe3c5e6add91d8be846"
         "changelog" "841: compile and selftest commit 64e86643 (840 failed test_web_form on a shim without checked; a ready probe may be required to pass, #774, ADR-0402; on #776) from the public mirror."
     }
 
