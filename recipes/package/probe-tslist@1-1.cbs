@@ -1,0 +1,30 @@
+# probe-tslist -- lists what @typescript/typescript6 6.0.2 ships, for
+# Grafana's front end: yarn's builtin compat/typescript patch failed with
+# ENOENT on lib/_tsc.js for it (2026-11-29). The listing is the answer;
+# the build fails on purpose so nothing is installed.
+package "probe-tslist" {
+    version "1"
+    release 1
+    format "cixpkg"
+    sources {
+        main "ts6" {
+            url "https://registry.npmjs.org/@typescript/typescript6/-/typescript6-6.0.2.tgz"
+            sha256 "bbc2f1a5b64771b59ab89c7a8c74d724a5bbe59b06af453e2a3aa9486e188ba7"
+        }
+    }
+    requires {
+        build {
+            tool "bash"
+            tool "coreutils"
+            tool "findutils"
+        }
+    }
+    metadata {
+        "changelog" "1-1: lists @typescript/typescript6 6.0.2's files and package.json."
+    }
+    build {
+        run "find" { "${src}" "-maxdepth" "4" }
+        run "find" { "${src}" "-name" "package.json" "-maxdepth" "3" "-exec" "cat" "{}" ";" }
+        run "false" {}
+    }
+}
