@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "02cdcde6ceed02a80a289fcf7881fe0b0b6be991b685004cb908dc42b5c441ca"
+        "artifact_sha256.cix-installer-tools" "5f51b9bb3a73c87a683226ebe188122c07eb2d3c6ad6f0b1569f082cfc47aae8"
+        "artifact_sha256.cixd" "dceb0dd4cff4b066f915589c1fedbc5adca3cbc23c9987acdc360477cf9b77d6"
         "artifact_sha256" "cfab8c43c29d8d443a6652339478248a79ea69e864fcd8c9ce28fca9e64c6a9d"
         "changelog" "0.2.57-740: a kept failed build container is not a free slot and survives a retry (#770); finalize leaves a recipe's verbatim files as built (cbs#323); a build has no address-space limit beneath its cgroup (cbs#324). The test floor runs cbs v0.1.138-2."
     }
