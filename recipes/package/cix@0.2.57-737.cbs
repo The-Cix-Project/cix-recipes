@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "3b1ff717f969c970e262dbddb5197626fe726961acd06e02f84166026d78cd15"
         "changelog" "0.2.57-737: a container definition may list pki_names, extra DNS names for its issued certificate, and a container's own certificate is reissued in place when the names it wants change; the SAN limit is 24 (#778)."
     }
 
