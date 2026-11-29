@@ -1,0 +1,30 @@
+# probe-fsevsha -- measures the sha256 of npm's fsevents 2.3.2 and 2.3.3
+# tarballs for Grafana's offline registry (#777). Both are declared with a
+# zero checksum; the fetch reports every mismatch with the real hash. No
+# build runs.
+package "probe-fsevsha" {
+    version "1"
+    release 1
+    format "cixpkg"
+    sources {
+        main "a" {
+            url "https://registry.npmjs.org/fsevents/-/fsevents-2.3.2.tgz"
+            sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+        extra "b" {
+            url "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz"
+            sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+    }
+    requires {
+        build {
+            tool "coreutils"
+        }
+    }
+    metadata {
+        "changelog" "1-1: fsevents 2.3.2 and 2.3.3 sha256, for grafana-frontend."
+    }
+    build {
+        run "false" {}
+    }
+}
