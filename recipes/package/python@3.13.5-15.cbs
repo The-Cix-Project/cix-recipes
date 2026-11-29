@@ -91,6 +91,7 @@ package "python" {
     }
 
     metadata {
+        "artifact_sha256" "ba20144d80dd0d644e0e42a40ba2b88ada8981e17508a7c9b5ea918789025f5e"
         "changelog" "3.13.5-15: builds the sqlite3 module: sqlite is a build tool and a runtime dependency (CPython's configure finds it through pkg-config). SearXNG imports sqlite3 for its caches and stopped with No module named _sqlite3 on 3.13.5-14."
     }
 
