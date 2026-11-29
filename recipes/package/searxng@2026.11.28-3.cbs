@@ -219,6 +219,7 @@ package "searxng" {
     }
 
     metadata {
+        "artifact_sha256" "cd9c3a3582d9fc1bb1e5b0c19e25387cb6ace0e392417837e7d01bbb1b752aa0"
         "changelog" "2026.11.28-3: the launcher sets PATH to /usr/bin:/bin when the environment has none (granian's worker died on os.environ[PATH]). -2: rich's module path. -1: SearXNG at master d96f0ec9 with its libraries, four C extensions, granian and pydantic-core as packages."
     }
 
