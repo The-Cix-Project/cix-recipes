@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "d7e459a4a71fdee1e336e833f6984ba6afff53dea8c47fc015c99e853b9e274f"
+        "artifact_sha256.cix-installer-tools" "ae009d4604dca1894f3a38a3c28401d2fe1903eec170dde3ce3627316e83bb68"
+        "artifact_sha256.cixd" "6c50c07d4504813d767c5f9393df100229718e319a72b51b4f97afd1a561dc93"
         "artifact_sha256" "c8794b0d774f54c863335b8ce010cb5c779318379feee806b9fa728a9b26e500"
         "changelog" "0.2.57-739: a recipe may declare up to 8192 sources and cbs explain may write 16 MiB, for Grafana's Go workspace (5,916 module files; ADR-0404)."
     }
