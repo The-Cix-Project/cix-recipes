@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "9841d9f664a7403ac93b5dc95f65a5ea23a2c79155eb143d7900aee1951478e7"
+        "artifact_sha256.probe-cix-compile-installer-tools" "92c7e1f57cf79f79a6feb87a2d906c58e5f25465ef5a5f920fd67288d64061ca"
+        "artifact_sha256.probe-cix-compile-cixd" "6ea19229ebe76e17e4182341905e48b230e1f5506bf25d615ec8f71a9500767e"
+        "artifact_sha256.probe-cix-compile-cixctl" "99ee146768b202f2c1de5c237f77539b4fa7a47f6c1309a5b086d8d687df7d63"
         "changelog" "839: compile and selftest commit 15fd0114 (838 failed to compile: a misplaced line in roll_back; a roll group rolls in declared order, its first member the canary; #776, ADR-0401) from the public mirror."
     }
 
