@@ -1,0 +1,10 @@
+{
+  "image": "vaultwarden",
+  "version": "1.0.0",
+  "notes": "1.0.0: vaultwarden -- the Bitwarden-compatible password server (2026-11-29), Rust built from source with every crate declared. sqlite through the system sqlite package. No web vault: Vaultwarden's web UI is a separate prebuilt download, so a deployment sets WEB_VAULT_ENABLED=false and clients use the API. hibr is there for a console. Rolling throughout.",
+  "packages": [
+    { "package": "glibc", "mode": "rolling", "version": "2.44" },
+    { "package": "vaultwarden", "mode": "rolling", "version": "1.37.5" },
+    { "package": "hibr", "mode": "rolling", "version": "0.99.561" }
+  ]
+}
