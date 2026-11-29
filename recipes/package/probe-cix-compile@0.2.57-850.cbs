@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "5f5ff20fb8ecfd4a845e19f41dab94f764de2f151a5450d11c197df6386e2bbd"
+        "artifact_sha256.probe-cix-compile-installer-tools" "c3f14a3f859dab328aae3e6e337937a41664b9985c34c289e2826fc0c2e97507"
+        "artifact_sha256.probe-cix-compile-cixd" "32a643eb1c88b67d043bb564fb333f09382cb888e0aaa533c2a89ef690cb352f"
+        "artifact_sha256.probe-cix-compile-cixctl" "0a7d355348fd978f5afc69573f6372190256c571b222955ae429e5e566b388b8"
         "changelog" "850: compile probe of cix 98204780 (#770 retry fix, cbs#323 verbatim, cbs#324 no address-space limit); the floor runs cbs v0.1.138-2, corpus pin c824784a."
     }
 
