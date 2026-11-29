@@ -147,6 +147,7 @@ package "cbs" {
     }
 
     metadata {
+        "artifact_sha256" "d0c1ed5f07f6d17be9064e3eb828779800ffbad43b1b13be16262b4e06a829ed"
         "changelog" "v0.1.138-2: the tag's sha256, measured. v0.1.138-1: verbatim file, a declaration that a staged file reaches the artifact byte for byte (cbs#323, ADR-0040), with v0.1.137's check-phase fix and v0.1.136's --limit-address-space-mb (cbs#324)."
     }
 
