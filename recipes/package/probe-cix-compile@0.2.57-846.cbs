@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "5c40fafa3a3592d6faa326d69d78563832e6b5be802b0a75c711e86a3ec488e0"
+        "artifact_sha256.probe-cix-compile-installer-tools" "901f6d05d7a5f0c8b0c5febb4f2a1bb16740d1435d38fb8f930aaeb9479ac908"
+        "artifact_sha256.probe-cix-compile-cixd" "1eabd48537b63d1546b2f9f36099637a81a3d482c41c6de70c21fbc22532df8f"
+        "artifact_sha256.probe-cix-compile-cixctl" "5c73e39839ad61e7bfc2bfd472f57dadd3bf1ade147d1bc3874f2638e5b7a573"
         "changelog" "846: compile and selftest commit 5165709a (a fetch reports every wrong checksum, #777; #778 follow-ups) from the public mirror."
     }
 
