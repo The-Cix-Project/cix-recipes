@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "2a8271df3d59d49cdbf36fe7b38b55dcb532a2f0aa7b4f24c90c471eaeef5903"
+        "artifact_sha256.probe-cix-compile-installer-tools" "1c3a3363a6fe2271e8090e18b496bb5fac648936a90b4e45c24fd01b43c412c9"
+        "artifact_sha256.probe-cix-compile-cixd" "4389aa2cfea7a76baa6b41978150d271d84101d981e6cbc2faf45c7dbb3a255b"
+        "artifact_sha256.probe-cix-compile-cixctl" "238b966a438053b1d960a38001c6831a004481c98deafd4ada263a1bdbf440bc"
         "changelog" "842: compile and selftest commit 1ecf247d (a re-apply asks the create's checks before it stops anything, #775, ADR-0403) from the public mirror."
     }
 
