@@ -1,0 +1,236 @@
+# probe-offline-deps: can a sealed build install a yarn 4 project and a Go
+# module from declared sources alone, with the tools checking their own
+# locks? The rehearsal before packaging Grafana (cix#777).
+#
+# yarn: with a lockfile, yarn fetches each package from
+# <registry>/<name>/-/<name>-<version>.tgz and needs no registry metadata.
+# So the build serves the declared tarballs from a local file server and
+# points npmRegistryServer at it; unpatched yarn then checks every package
+# against the lock's own checksum. The lock entries below are copied
+# verbatim from Grafana v13.3.2's yarn.lock, so they are Grafana's checksums.
+# The platform package @esbuild/linux-x64 is installed and never run.
+#
+# Go: a directory proxy (GOPROXY=file://) holding the declared .mod and
+# .zip, with go.sum's lines from sum.golang.org, GOSUMDB off.
+#
+# Each half is run twice: once as declared (must pass), once with one
+# package's bytes swapped for another's (must fail on the lock's check).
+package "probe-offline-deps" {
+    version "1"
+    release 1
+    format "cixpkg"
+
+    license "MIT"
+
+    sources {
+        main "is-number" {
+            url "https://registry.npmjs.org/is-number/-/is-number-7.0.0.tgz"
+            sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+        extra "to-regex-range" {
+            url "https://registry.npmjs.org/to-regex-range/-/to-regex-range-5.0.1.tgz"
+            sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+        extra "esbuild-linux-x64" {
+            url "https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.27.7.tgz"
+            sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+        extra "yarn" {
+            url "https://registry.npmjs.org/@yarnpkg/cli-dist/-/cli-dist-4.18.1.tgz"
+            sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+        extra "uuid-zip" {
+            url "https://proxy.golang.org/github.com/google/uuid/@v/v1.6.0.zip"
+            sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+        extra "uuid-mod" {
+            url "https://proxy.golang.org/github.com/google/uuid/@v/v1.6.0.mod"
+            sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+    }
+
+    requires {
+        build {
+            tool "python"
+            tool "node"
+            tool "go"
+            tool "bash"
+            tool "coreutils"
+        }
+    }
+
+    metadata {
+        "changelog" "1-1: the offline yarn 4 and Go rehearsal for Grafana (cix#777)."
+    }
+
+    prepare {
+        mkdir "${build}/srcs" parents
+        materialize $source.to-regex-range to "${build}/srcs/to-regex-range-5.0.1.tgz"
+        materialize $source.esbuild-linux-x64 to "${build}/srcs/linux-x64-0.27.7.tgz"
+        materialize $source.yarn to "${build}/srcs/cli-dist-4.18.1.tgz"
+        materialize $source.uuid-zip to "${build}/srcs/v1.6.0.zip"
+        materialize $source.uuid-mod to "${build}/srcs/v1.6.0.mod"
+        write "${build}/rehearse.py" """
+import http.server, os, shutil, subprocess, sys, tarfile, threading
+
+B = sys.argv[1]
+SRC = sys.argv[2]
+S = B + '/srcs'
+REG = B + '/registry'
+
+def say(*a):
+    print('REHEARSE', *a, flush=True)
+
+def run(cmd, cwd, env):
+    p = subprocess.run(cmd, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    for line in p.stdout.splitlines()[-40:]:
+        print('  |', line, flush=True)
+    return p.returncode, p.stdout
+
+# The main source is extracted; pack it back as the registry tarball.
+def pack_main(dst):
+    srcdir = [d for d in os.listdir(SRC)][0]
+    with tarfile.open(dst, 'w:gz') as t:
+        t.add(os.path.join(SRC, srcdir), arcname='package')
+
+def layout(swap):
+    shutil.rmtree(REG, ignore_errors=True)
+    for d in ('is-number/-', 'to-regex-range/-', '@esbuild/linux-x64/-'):
+        os.makedirs(REG + '/' + d)
+    shutil.copy(S + '/to-regex-range-5.0.1.tgz', REG + '/to-regex-range/-/to-regex-range-5.0.1.tgz')
+    shutil.copy(S + '/linux-x64-0.27.7.tgz', REG + '/@esbuild/linux-x64/-/linux-x64-0.27.7.tgz')
+    if swap:
+        shutil.copy(S + '/to-regex-range-5.0.1.tgz', REG + '/is-number/-/is-number-7.0.0.tgz')
+    else:
+        shutil.copy(S + '/is-number-7.0.0.tgz', REG + '/is-number/-/is-number-7.0.0.tgz')
+
+seen = []
+class H(http.server.SimpleHTTPRequestHandler):
+    def __init__(self, *a, **k):
+        super().__init__(*a, directory=REG, **k)
+    def log_message(self, fmt, *args):
+        seen.append(self.path)
+
+os.makedirs(S, exist_ok=True)
+pack_main(S + '/is-number-7.0.0.tgz')
+with tarfile.open(S + '/cli-dist-4.18.1.tgz') as t:
+    t.extractall(B + '/yarn')
+YARN = B + '/yarn/package/bin/yarn.js'
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', 4873), H)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+
+PKG = '{"name":"probe","version":"0.0.0","packageManager":"yarn@4.18.1","dependencies":{"to-regex-range":"^5.0.1"},"optionalDependencies":{"@esbuild/linux-x64":"0.27.7"}}'
+LOCK = '''# This file is generated by running "yarn install" inside your project.
+# Manual changes might be lost - proceed with caution!
+
+__metadata:
+  version: 10
+  cacheKey: 10
+
+"@esbuild/linux-x64@npm:0.27.7":
+  version: 0.27.7
+  resolution: "@esbuild/linux-x64@npm:0.27.7"
+  conditions: os=linux & cpu=x64
+  languageName: node
+  linkType: hard
+
+"is-number@npm:^7.0.0":
+  version: 7.0.0
+  resolution: "is-number@npm:7.0.0"
+  checksum: 10/6a6c3383f68afa1e05b286af866017c78f1226d43ac8cb064e115ff9ed85eb33f5c4f7216c96a71e4dfea289ef52c5da3aef5bbfade8ffe47a0465d70c0c8e86
+  languageName: node
+  linkType: hard
+
+"probe@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "probe@workspace:."
+  dependencies:
+    "@esbuild/linux-x64": "npm:0.27.7"
+    to-regex-range: "npm:^5.0.1"
+  dependenciesMeta:
+    "@esbuild/linux-x64":
+      optional: true
+  languageName: unknown
+  linkType: soft
+
+"to-regex-range@npm:^5.0.1":
+  version: 5.0.1
+  resolution: "to-regex-range@npm:5.0.1"
+  dependencies:
+    is-number: "npm:^7.0.0"
+  checksum: 10/10dda13571e1f5ad37546827e9b6d4252d2e0bc176c24a101252153ef435d83696e2557fe128c4678e4e78f5f01e83711c703eef9814eb12dab028580d45980a
+  languageName: node
+  linkType: hard
+'''
+RC = '''nodeLinker: node-modules
+enableGlobalCache: false
+enableTelemetry: false
+enableScripts: false
+npmMinimalAgeGate: 3d
+npmRegistryServer: "http://127.0.0.1:4873"
+unsafeHttpWhitelist:
+  - "127.0.0.1"
+'''
+
+def yarn_try(name, swap):
+    p = B + '/' + name
+    shutil.rmtree(p, ignore_errors=True)
+    os.makedirs(p)
+    for f, c in (('package.json', PKG), ('yarn.lock', LOCK), ('.yarnrc.yml', RC)):
+        with open(p + '/' + f, 'w') as fh:
+            fh.write(c)
+    layout(swap)
+    seen.clear()
+    env = dict(os.environ, HOME=p + '/home', YARN_IGNORE_PATH='1', YARN_ENABLE_TELEMETRY='0')
+    rc, out = run(['/usr/bin/node', YARN, 'install', '--immutable'], p, env)
+    say('yarn', name, 'exit', rc, 'requests', seen)
+    ok = os.path.isfile(p + '/node_modules/to-regex-range/index.js') and os.path.isfile(p + '/node_modules/is-number/index.js')
+    say('yarn', name, 'installed to-regex-range+is-number:', ok, 'esbuild binary present:', os.path.isfile(p + '/node_modules/@esbuild/linux-x64/bin/esbuild'))
+    return rc, out
+
+rc1, _ = yarn_try('y-good', False)
+rc2, out2 = yarn_try('y-swapped', True)
+say('YARN-RESULT good-exit', rc1, 'swapped-exit', rc2, 'swapped-mentions-checksum', 'checksum' in out2.lower())
+
+GP = B + '/goproxy/github.com/google/uuid/@v'
+
+def go_try(name, swap):
+    shutil.rmtree(B + '/goproxy', ignore_errors=True)
+    os.makedirs(GP)
+    shutil.copy(S + '/v1.6.0.mod', GP + '/v1.6.0.mod')
+    shutil.copy(S + ('/is-number-7.0.0.tgz' if swap else '/v1.6.0.zip'), GP + '/v1.6.0.zip')
+    p = B + '/' + name
+    shutil.rmtree(p, ignore_errors=True)
+    os.makedirs(p)
+    with open(p + '/go.mod', 'w') as fh:
+        fh.write('module probe\n\ngo 1.27\n\nrequire github.com/google/uuid v1.6.0\n')
+    with open(p + '/go.sum', 'w') as fh:
+        fh.write('github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=\n'
+                 'github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=\n')
+    with open(p + '/main.go', 'w') as fh:
+        fh.write('package main\n\nimport (\n\t"fmt"\n\t"github.com/google/uuid"\n)\n\nfunc main() { fmt.Println(len(uuid.NewString())) }\n')
+    env = dict(os.environ, HOME=p + '/home', GOPATH=p + '/gopath', GOCACHE=p + '/gocache',
+               GOPROXY='file://' + B + '/goproxy', GOSUMDB='off', GOFLAGS='-mod=mod', GOTOOLCHAIN='local')
+    rc, out = run(['/usr/bin/go', 'build', '-x', '-o', p + '/probe', '.'], p, env)
+    say('go', name, 'exit', rc, 'binary:', os.path.isfile(p + '/probe'))
+    return rc, out
+
+g1, _ = go_try('g-good', False)
+g2, gout2 = go_try('g-swapped', True)
+say('GO-RESULT good-exit', g1, 'swapped-exit', g2, 'swapped-mentions-checksum', ('checksum' in gout2.lower()) or ('security error' in gout2.lower()))
+"""
+    }
+
+    build {
+        run "/usr/bin/python3" {
+            "${build}/rehearse.py" "${build}" "${src}/is-number"
+        }
+        run "false" {
+        }
+    }
+
+    install {
+        run "true" {
+        }
+    }
+}
