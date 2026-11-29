@@ -1,0 +1,208 @@
+#
+# rust 1.96.0 -- the Rust compiler and cargo, built by rust 1.95.0 (itself
+# built through 1.94.0 from the mrustc bootstrap) with x.py: the sixth step of
+# the chain to 1.97.1 (Vaultwarden), through 1.95 (granian for SearXNG,
+# and Tuwunel). Each version is built by the one before, as rustc's
+# bootstrap requires.
+#
+# Read against rustc 1.96.0's own bootstrap.example.toml (the tag's copy,
+# 2026-11-28), option by option:
+#   - build.rustc/cargo: the installed 1.95 is stage 0 (1.96's src/stage0 names 1.95.0), so nothing is
+#     downloaded; the tarball carries vendor/ and its .cargo/config.toml,
+#     so build.vendor is on and every crate is local.
+#   - [target] llvm-config: the system LLVM 21 (llvm@21.1.8-2, which ships
+#     libLLVM.so.21.1); "if this is specified we don't compile LLVM at all".
+#     llvm.link-shared links that libLLVM, llvm.download-ci-llvm is off,
+#     and with an external llvm-config rust.lld defaults to false, so no
+#     LLD is built either.
+#   - rust.default-linker "gcc" and target linker/cc/cxx: rustc's default
+#     linker is cc, which Cix's gcc does not ship (rust@1.90.0-4 had the
+#     same fix as CFG_DEFAULT_LINKER).
+#   - build.optimized-compiler-builtins off: compiler_builtins in Rust,
+#     not compiler-rt's C, so the build needs nothing of src/llvm-project.
+#   - rust.llvm-tools off (they would come from the external LLVM), docs
+#     off, tools ["cargo"], rust.codegen-tests off (an external LLVM
+#     otherwise needs LLVM's FileCheck; this build runs no tests).
+# Installed to /usr as 1.90 is: rustc and cargo in /usr/bin, librustc_driver
+# and the sysroot under /usr/lib, found through rustc's own rpath
+# ($ORIGIN/../lib, rust.rpath's default).
+package "rust" {
+    version "1.96.0"
+    release 1
+    format "cixpkg"
+
+    license "MIT OR Apache-2.0"
+
+    sources {
+        main "rustc" {
+            url "https://static.rust-lang.org/dist/rustc-1.96.0-src.tar.xz"
+            sha256 "b99ce16cdf0ecfc761b585ac84d131b46733465a02f8ecd0ff2de9713c62ee09"
+        }
+    }
+
+    requires {
+        build {
+            compiler "gcc"
+            tool "rust"
+            tool "llvm"
+            tool "python"
+            tool "make"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "findutils"
+            tool "diffutils"
+            tool "binutils"
+            tool "glibc"
+            tool "linux-headers"
+            tool "zlib"
+            tool "tar"
+            tool "gzip"
+            tool "xz"
+            tool "cmake"
+            tool "pkgconf"
+            tool "openssl"
+            tool "curl"
+            tool "perl"
+        }
+        runtime {
+            package "glibc"
+            package "gcc-libs"
+            package "zlib"
+            package "openssl"
+            package "llvm"
+        }
+    }
+
+    resources {
+        memory "16GiB"
+    }
+
+    toolchain "gcc" {
+        reason "language: rustc's LLVM wrapper is C++ and TCC has no C++ front end; rustc links through gcc, its default linker here. The wrong tool rather than a TCC gap."
+    }
+
+    metadata {
+        "changelog" "1.96.0-1: built by rust 1.95.0 with x.py, against the system LLVM 21 (1.96 needs 21 or newer, read from its bootstrap llvm.rs), the same configuration as 1.95.0-1: gcc as the default linker, no LLD, no compiler-rt, no codegen tests, tools cargo only."
+    }
+
+    prepare {
+        require file "${src}/rustc/rustc-1.96.0-src/x.py" {
+            exists
+        }
+        require file "${src}/rustc/rustc-1.96.0-src/.cargo/config.toml" {
+            exists
+        }
+        write "${src}/rustc/rustc-1.96.0-src/bootstrap.toml" """
+            change-id = "ignore"
+
+            [build]
+            rustc = "/usr/bin/rustc"
+            cargo = "/usr/bin/cargo"
+            vendor = true
+            locked-deps = true
+            extended = true
+            tools = ["cargo"]
+            docs = false
+            profiler = false
+            optimized-compiler-builtins = false
+            submodules = false
+
+            [llvm]
+            download-ci-llvm = false
+            link-shared = true
+
+            [rust]
+            channel = "stable"
+            default-linker = "gcc"
+            llvm-tools = false
+            lld = false
+            deny-warnings = false
+            codegen-tests = false
+
+            [install]
+            prefix = "/usr"
+            sysconfdir = "/etc"
+
+            [target.x86_64-unknown-linux-gnu]
+            llvm-config = "/usr/bin/llvm-config"
+            cc = "/usr/bin/gcc"
+            cxx = "/usr/bin/g++"
+            linker = "/usr/bin/gcc"
+            ar = "/usr/bin/ar"
+            ranlib = "/usr/bin/ranlib"
+            """
+        on_fail {
+            run "ls" { "-la" "${src}/rustc" allow_failure }
+        }
+    }
+
+    build {
+        cd "${src}/rustc/rustc-1.96.0-src" {
+            run "/usr/bin/python3" {
+                "x.py"
+                "build"
+                "--jobs"
+                "8"
+                env "HOME" = "${build}"
+                env "CARGO_HOME" = "${build}/cargo-home"
+            }
+        }
+        on_fail {
+            run "cat" { "${src}/rustc/rustc-1.96.0-src/bootstrap.toml" allow_failure }
+            run "ls" { "-la" "${src}/rustc/rustc-1.96.0-src/build" allow_failure }
+        }
+    }
+
+    install {
+        cd "${src}/rustc/rustc-1.96.0-src" {
+            run "/usr/bin/python3" {
+                "x.py"
+                "install"
+                "--jobs"
+                "8"
+                env "HOME" = "${build}"
+                env "CARGO_HOME" = "${build}/cargo-home"
+                env "DESTDIR" = "${dest}"
+            }
+        }
+        require file "${dest}/usr/bin/rustc" {
+            exists
+            executable
+        }
+        require file "${dest}/usr/bin/cargo" {
+            exists
+            executable
+        }
+        run "${dest}/usr/bin/rustc" {
+            "--version"
+            stdout file "${build}/rustc-version.txt"
+        }
+        run "grep" { "-q" "^rustc 1.96.0 " "${build}/rustc-version.txt" }
+        run "${dest}/usr/bin/cargo" {
+            "--version"
+            env "HOME" = "${build}"
+            stdout file "${build}/cargo-version.txt"
+        }
+        run "grep" { "-q" "^cargo 1.96.0 " "${build}/cargo-version.txt" }
+        write "${build}/hello.rs" """
+            fn main() { println!("hello from rust 1.96"); }
+            """
+        run "${dest}/usr/bin/rustc" {
+            "${build}/hello.rs"
+            "-o"
+            "${build}/hello"
+        }
+        run "${build}/hello" {
+            stdout file "${build}/hello.txt"
+        }
+        run "grep" { "-q" "hello from rust 1.96" "${build}/hello.txt" }
+        on_fail {
+            run "cat" { "${build}/rustc-version.txt" "${build}/cargo-version.txt" allow_failure }
+            run "ls" { "-la" "${dest}/usr/bin" "${dest}/usr/lib" allow_failure }
+            run "du" { "-sh" "${dest}/usr/lib" "${dest}/usr/share" allow_failure }
+        }
+    }
+}
