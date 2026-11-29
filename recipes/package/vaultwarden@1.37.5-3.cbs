@@ -2674,6 +2674,7 @@ package "vaultwarden" {
     }
 
     metadata {
+        "artifact_sha256" "742bebc77b35d3bfb811b3d5cf59326118bc4fbd8950301939d7c903cd99de3e"
         "changelog" "1.37.5-3: declares grep, which the install gate runs (1.37.5-2 built, printed Vaultwarden 1.37.5, and stopped at the gate). 1.37.5-2: the release tarball's sha256, measured (1-1 declared none). 1.37.5-1: first revision, for the site vault. Every crate a declared source (ADR-0400), cargo offline against the vendored directory, sqlite_system, no web vault."
     }
 
