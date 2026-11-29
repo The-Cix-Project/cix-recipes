@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "2cbf628cd855158168a107226476efb9a6e55c2d02a15ea1692838690d1ec9db"
+        "artifact_sha256.cix-installer-tools" "40a6981fd51e609a3821c93a57590ecbaf7cb359e656f2b1b2a10cdd3018be67"
+        "artifact_sha256.cixd" "32164437f776ab8eaf221eec4a91ebd807d52f3d1700e5d8b1bd20d2c8815909"
         "artifact_sha256" "487b2cd16574134eed1b5e3ffc800f244d71dad7a7b2ecf0b3d88416c6f8f10d"
         "changelog" "0.2.57-734: finalize keeps an ELF with an appended payload whole: before stripping, a file whose size exceeds the furthest byte its section headers, sections and segments describe is kept unstripped and said so (Claude Code's native binary ran as its bare runtime once stripped)."
     }
