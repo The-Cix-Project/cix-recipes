@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "6f6f129c8db00e13aa63cdced5e57503164eccc2c27bc416773913403194335f"
+        "artifact_sha256.cix-installer-tools" "45e1023b243c09b1a4eb25d2cf7681e7c52e0b5d96e857fa4b007499fef2bb29"
+        "artifact_sha256.cixd" "3f57acda3b754b791627e46fccead7e21b06c197817f91ad303660989cf7da55"
         "artifact_sha256" "3b1ff717f969c970e262dbddb5197626fe726961acd06e02f84166026d78cd15"
         "changelog" "0.2.57-737: a container definition may list pki_names, extra DNS names for its issued certificate, and a container's own certificate is reissued in place when the names it wants change; the SAN limit is 24 (#778)."
     }

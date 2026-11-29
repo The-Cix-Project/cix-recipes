@@ -85,6 +85,7 @@ package "rust" {
     }
 
     metadata {
+        "artifact_sha256" "ec9a34984df70b0869a4ba1afb3354857e586438195d1841172c1a6bd7317e61"
         "changelog" "1.97.1-1: built by rust 1.96.0 with x.py, against the system LLVM 21 (1.97.1 needs 21 or newer, read from its bootstrap llvm.rs), the same configuration as 1.96.0-1: gcc as the default linker, no LLD, no compiler-rt, no codegen tests, tools cargo only."
     }
 
