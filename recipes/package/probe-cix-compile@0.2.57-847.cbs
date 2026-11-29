@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "11c7d6789188338b805ab2319584125738b80c1b406221320f7efbac40f88a6f"
+        "artifact_sha256.probe-cix-compile-installer-tools" "7ea103a9f87e5ea89dcf6f468415508ed4481b1fa78ed2d942e7137cfc5dbc76"
+        "artifact_sha256.probe-cix-compile-cixd" "cebba4067c7c1f1d5db27523844b59bf7ae4df29cc63618566b7ff6f0f8ccff5"
+        "artifact_sha256.probe-cix-compile-cixctl" "711830ce6155c2711b5e9388b8ef1531a3804099a51bc9385f96b3a0bbaf1ac1"
         "changelog" "847: compile and selftest commit d5eb0fd8 (the source ceiling is 8192, ADR-0404) from the public mirror."
     }
 
