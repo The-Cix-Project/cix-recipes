@@ -283,6 +283,10 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "613e7da5f9acbb022809ceee95cd19e79cccebf5fc4a69ede2a8a2dbeb72e544"
+        "artifact_sha256.cix-installer-tools" "8f32f63b141fa5ff5ba98f26a84b95d61d9b7a2c712ca39e0ff9f4622c7c109a"
+        "artifact_sha256.cixd" "e4c5cba4031279fb6461fbf751cef45ea74daf42ccea2ab383cb9d4f647a0dcf"
+        "artifact_sha256" "ff9b51b06a7dd9075502de5d658ec98fbcce9ee89a8535e3d7b56dc15972f665"
         "changelog" "0.2.57-736: a deployment re-apply runs the create's own checks before it stores or stops anything, so a definition the create would refuse is the request's 400/409 and the running container is untouched (#775, ADR-0403)."
     }
 
