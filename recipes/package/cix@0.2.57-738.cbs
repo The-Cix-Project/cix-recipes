@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "69a70eb325bc6d23c58b8b640c84b465ff3f599c684e9165971d9664aa3b3048"
         "changelog" "0.2.57-738: a fetch checks every source before it fails and logs each wrong checksum with its computed hash, so one fetch measures a recipe (#777); the certificate name-count refusal applies only with pki_names, and a reissue never stages a mismatched key and certificate (#778)."
     }
 
