@@ -1,0 +1,11 @@
+{
+  "image": "searxng",
+  "version": "1.0.0",
+  "notes": "1.0.0: searxng -- the SearXNG metasearch engine (2026-11-29), served by granian through /usr/bin/searxng-granian, with every Python library and C extension as a Cix package (curl_cffi against curl-impersonate, lxml against libxml2 and libxslt, pydantic-core, granian). Settings, secret and contact URL come from the deployment. hibr is there for a console. Rolling throughout.",
+  "packages": [
+    { "package": "glibc", "mode": "rolling", "version": "2.44" },
+    { "package": "python", "mode": "rolling", "version": "3.13.5" },
+    { "package": "searxng", "mode": "rolling", "version": "2026.11.28" },
+    { "package": "hibr", "mode": "rolling", "version": "0.99.560" }
+  ]
+}
