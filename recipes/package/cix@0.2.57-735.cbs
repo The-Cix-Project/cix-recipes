@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "a9ebae7086e26ab4b0b4bf3fd2a7b34a446020043c28252c4977bcdd47b7ad87"
+        "artifact_sha256.cix-installer-tools" "308e2bbd05d179cf12490ccb911754dab4f8c7a8f2909bc1083483ce7619a12f"
+        "artifact_sha256.cixd" "635b2afc456a9cec171e8b75c807b6c79a5408f6cc6945ee9fb2140e03090bad"
         "artifact_sha256" "2aa1d2369cc784344427bfcfffa874e439155f5f40c8c44a36a9bb5ecdb18dde"
         "changelog" "0.2.57-735: a roll group rolls in declared order and its first member is the canary (roll_order, roll_held; a roll onto a version marked bad is withdrawn; a roll pending at an in-place switch is re-armed) (#776, ADR-0401); a ready probe may be required to pass, and a command probe is timed out (#774, ADR-0402)."
     }

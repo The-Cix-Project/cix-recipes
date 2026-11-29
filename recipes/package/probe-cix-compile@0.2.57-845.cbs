@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "b489e024bb70b18201a308d990b09bdfe85a6fbb62528b1f5e3fc6ae0a0a4517"
+        "artifact_sha256.probe-cix-compile-installer-tools" "a51eb216f649686124d69e8bc9502cee330712988f15f0e26b2960a767ccd76b"
+        "artifact_sha256.probe-cix-compile-cixd" "0d28afaf802e0d4c62002c98985011b30000df1fdbad9c225cd232011b6041bb"
+        "artifact_sha256.probe-cix-compile-cixctl" "c863ec5d454f75bf40f46d0a4e7c34264a482a78eacc6d2b20b3711a294b3548"
         "changelog" "845: compile and selftest commit 947ae673 (843 failed test_pki's #734 case at the old limit; #778 hardened: atomic reissue, names validated before the first write; pki_names; a container's own certificate is reissued when its names change, #778) from the public mirror."
     }
 
