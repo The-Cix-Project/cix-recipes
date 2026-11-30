@@ -40,6 +40,7 @@ package "forgesync" {
     }
 
     metadata {
+        "artifact_sha256" "220f643badf53ca3a1b87257ff0b5dafc3f640b06adf15485182ef4e5a2de8e9"
         "changelog" "2.0.2-2: the archive's sha256, measured. 2.0.2-1: forgesync 2.0.2: collaborators are applied before branch protection, and a written protection is read back, so a name the forge drops is a reported problem and corrected on the next pass."
     }
 
