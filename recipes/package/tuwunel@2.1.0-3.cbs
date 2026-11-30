@@ -2392,6 +2392,7 @@ package "tuwunel" {
     }
 
     metadata {
+        "artifact_sha256" "e79a5b74bddcde71cbd61b87f9b17fa803a3426bcbfb000b7ffd2707a9ebde7f"
         "changelog" "2.1.0-3: the layout check is cargo fetch --offline --locked (2.1.0-2's cargo metadata resolved the graph in 1.7 s but its output exceeds CBS's 64 KiB stdout limit). 2.1.0-2: creates cargo-home and vendor before writing into them (2.1.0-1 failed at the config write). 2.1.0-1: Tuwunel 2.1.0, the Matrix homeserver, from source with every crate and git dependency declared (ADR-0400)."
     }
 
