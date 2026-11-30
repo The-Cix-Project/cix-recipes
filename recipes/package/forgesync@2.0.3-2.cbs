@@ -40,6 +40,7 @@ package "forgesync" {
     }
 
     metadata {
+        "artifact_sha256" "ce549ab5cd4d1fe4b6688b3b9809c18b9b78c1b094295abfcb74760d5b84c71c"
         "changelog" "2.0.3-2: the archive's sha256, measured. 2.0.3-1: forgesync 2.0.3: the push allowlist is compared as a set, so a whitelist the forge returns sorted is no longer a problem and is not rewritten every pass."
     }
 
