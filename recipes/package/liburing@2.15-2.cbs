@@ -1,0 +1,90 @@
+#
+# liburing -- the io_uring userspace library, wanted by Tuwunel's RocksDB
+# (rust-librocksdb-sys's io-uring feature, a Tuwunel default), which finds it
+# through pkg-config (liburing.pc). Its own configure and make; built with
+# tcc first, as every third-party package is.
+#
+package "liburing" {
+    version "2.15"
+    release 2
+    format "cixpkg"
+
+    license "LGPL-2.1-or-later OR MIT"
+
+    sources {
+        main "liburing" {
+            url "https://github.com/axboe/liburing/archive/refs/tags/liburing-2.15.tar.gz"
+            sha256 "8d052f2622dcb3678cbaee5ff582a87572672a6c0a56533cdda5b65cb636120a"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "binutils"
+            tool "findutils"
+        }
+        runtime {
+            package "glibc"
+        }
+    }
+
+    metadata {
+        "changelog" "2.15-2: the tarball's sha256, measured. 2.15-1: liburing 2.15, for Tuwunel's RocksDB io-uring feature."
+    }
+
+    prepare {
+        require file "${src}/liburing/liburing-liburing-2.15/configure" {
+            exists
+        }
+        on_fail {
+            run "ls" { "-1" "${src}/liburing" allow_failure }
+        }
+    }
+
+    build {
+        cd "${src}/liburing/liburing-liburing-2.15" {
+            run "./configure" {
+                "--prefix=/usr"
+                "--libdir=/usr/lib"
+                "--libdevdir=/usr/lib"
+                "--mandir=/usr/share/man"
+                "--cc=tcc"
+                "--use-libc"
+            }
+            run "make" {
+                "-C" "src"
+                jobs $jobs
+            }
+        }
+    }
+
+    install {
+        cd "${src}/liburing/liburing-liburing-2.15" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+            }
+        }
+        require file "${dest}/usr/lib/pkgconfig/liburing.pc" {
+            exists
+            nonempty
+        }
+        require file "${dest}/usr/include/liburing.h" {
+            exists
+            nonempty
+        }
+        require symlink "${dest}/usr/lib/liburing.so" {
+            exists
+        }
+        on_fail {
+            run "ls" { "-lR" "${dest}/usr/lib" allow_failure }
+        }
+    }
+}
