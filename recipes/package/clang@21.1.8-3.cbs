@@ -1,0 +1,128 @@
+#
+# clang -- Clang 21.1.8 and libclang, built standalone against the installed
+# llvm 21.1.8 (its LLVMConfig.cmake, llvm-tblgen and libLLVM-21.so), from the
+# same llvm-project tarball. A separate package rather than a revision of
+# llvm, so the LLVM every Rust stage links stays exactly as built.
+#
+# Wanted first by bindgen, which loads libclang to read C headers: Tuwunel's
+# RocksDB binding (rust-librocksdb-sys) runs it at every build (owner
+# approved, 2026-11-30). bindgen finds libclang through llvm-config --libdir
+# (/usr/lib), and libclang finds its builtin headers in lib/clang/21.
+#
+# Clang links libclang-cpp.so and libLLVM-21.so (CLANG_LINK_CLANG_DYLIB), as
+# llvm's own tools link libLLVM.so, so no binary embeds the libraries. No
+# tests, examples or docs. A consumer that builds with it declares both
+# tool "clang" and tool "llvm": a composed build environment carries no
+# declared tool's runtime dependencies (cix#510).
+#
+package "clang" {
+    version "21.1.8"
+    release 3
+    format "cixpkg"
+
+    license "Apache-2.0 WITH LLVM-exception"
+
+    sources {
+        main "llvm-project" {
+            url "https://github.com/llvm/llvm-project/releases/download/llvmorg-21.1.8/llvm-project-21.1.8.src.tar.xz"
+            sha256 "4633a23617fa31a3ea51242586ea7fb1da7140e426bd62fc164261fe036aa142"
+        }
+    }
+
+    requires {
+        build {
+            compiler "gcc"
+            tool "llvm"
+            tool "cmake"
+            tool "ninja"
+            tool "python"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "findutils"
+            tool "binutils"
+            tool "glibc"
+            tool "linux-headers"
+            tool "zlib"
+        }
+        runtime {
+            package "glibc"
+            package "gcc-libs"
+            package "zlib"
+            package "llvm"
+        }
+    }
+
+    resources {
+        memory "16GiB"
+    }
+
+    toolchain "gcc" {
+        reason "language: Clang is C++17, and TCC has no C++ front end, as for llvm."
+    }
+
+    metadata {
+        "changelog" "21.1.8-3: the version gate writes clang's several-line --version to a file and greps it (CPDL needs one line for stdout contains). 21.1.8-2: no prepare gate on the installed LLVMConfig.cmake, which lies outside the build roots CBS confines a require to (CPDL-E4005); cmake checks LLVM_DIR itself. 21.1.8-1: Clang and libclang 21.1.8, standalone against the installed llvm 21.1.8, for bindgen (Tuwunel's RocksDB binding)."
+    }
+
+    prepare {
+        require file "${src}/llvm-project/llvm-project-21.1.8.src/clang/CMakeLists.txt" {
+            exists
+            nonempty
+        }
+        on_fail {
+            run "ls" { "-1" "${src}/llvm-project" allow_failure }
+        }
+    }
+
+    build {
+        cd "${src}/llvm-project/llvm-project-21.1.8.src" {
+            run "cmake" {
+                "-S" "clang"
+                "-B" "${build}/clang"
+                "-G" "Ninja"
+                "-DCMAKE_BUILD_TYPE=Release"
+                "-DCMAKE_INSTALL_PREFIX=/usr"
+                "-DLLVM_DIR=/usr/lib/cmake/llvm"
+                "-DLLVM_LINK_LLVM_DYLIB=ON"
+                "-DCLANG_LINK_CLANG_DYLIB=ON"
+                "-DCLANG_INCLUDE_TESTS=OFF"
+                "-DCLANG_INCLUDE_DOCS=OFF"
+                "-DCLANG_BUILD_EXAMPLES=OFF"
+                "-DLLVM_INCLUDE_TESTS=OFF"
+                "-DLLVM_INCLUDE_DOCS=OFF"
+                "-DLLVM_ENABLE_ASSERTIONS=OFF"
+                "-DLLVM_PARALLEL_LINK_JOBS=2"
+            }
+            run "cmake" {
+                "--build" "${build}/clang"
+                jobs $jobs
+            }
+        }
+    }
+
+    install {
+        run "cmake" {
+            "--install" "${build}/clang"
+            env "DESTDIR" = "${dest}"
+        }
+        require file "${dest}/usr/lib/clang/21/include/stddef.h" {
+            exists
+            nonempty
+        }
+        require symlink "${dest}/usr/lib/libclang.so" {
+            exists
+        }
+        run "${dest}/usr/bin/clang-21" {
+            "--version"
+            stdout file "${build}/clang-version.txt"
+        }
+        run "grep" { "-q" "clang version 21.1.8" "${build}/clang-version.txt" }
+        on_fail {
+            run "du" { "-sh" "${dest}/usr/lib" "${dest}/usr/bin" "${dest}/usr/include" allow_failure }
+            run "ls" { "-l" "${dest}/usr/lib" allow_failure }
+            run "ls" { "-1" "${dest}/usr/bin" allow_failure }
+        }
+    }
+}
