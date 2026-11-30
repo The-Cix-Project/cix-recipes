@@ -63,6 +63,7 @@ package "clang" {
     }
 
     metadata {
+        "artifact_sha256" "cefb9d671afc796e50326da3022c306fd490a3d52962173cff8ae6425707e538"
         "changelog" "21.1.8-3: the version gate writes clang's several-line --version to a file and greps it (CPDL needs one line for stdout contains). 21.1.8-2: no prepare gate on the installed LLVMConfig.cmake, which lies outside the build roots CBS confines a require to (CPDL-E4005); cmake checks LLVM_DIR itself. 21.1.8-1: Clang and libclang 21.1.8, standalone against the installed llvm 21.1.8, for bindgen (Tuwunel's RocksDB binding)."
     }
 
