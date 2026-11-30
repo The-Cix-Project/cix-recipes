@@ -98,6 +98,7 @@ package "kernel" {
     }
 
     metadata {
+        "artifact_sha256.kernel-modules" "e270648d462c055a9145b2e18f7d75b6b9760081aeccc4f75cc8d44c3fd8cf1f"
         "changelog" "7.3.5-9: also VHOST_MENU, which VHOST_NET sits inside (7.3.5-8 failed its VHOST_NET gate; cix ae9ca702). 7.3.5-8: KVM (KVM_INTEL, KVM_AMD), TUN and VHOST_NET as modules, with HIGH_RES_TIMERS and EVENTFD: a VM runs as QEMU in a container granted /dev/kvm."
     }
 
