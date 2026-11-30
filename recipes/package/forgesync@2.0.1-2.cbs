@@ -40,6 +40,7 @@ package "forgesync" {
     }
 
     metadata {
+        "artifact_sha256" "4857a90ce25b692d4c2133a332c1001ebb98fc392700c97cf02776e6584cfbc9"
         "changelog" "2.0.1-2: the archive's sha256, measured. 2.0.1-1: forgesync 2.0.1, which also applies per-repository branch protection, collaborators and labels from forge.json; fetched from the hibr catalogue's public mirror at the commit that published it."
     }
 
