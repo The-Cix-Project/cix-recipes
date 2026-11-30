@@ -41,6 +41,7 @@ package "liburing" {
     }
 
     metadata {
+        "artifact_sha256" "11a428e9aa12af897e11255348ff92456bb73c86df7bcf0082432846f126bdcf"
         "changelog" "2.15-4: declares gawk, which the Makefile uses to read the version (2.15-3 compiled empty version macros). 2.15-3: gcc: tcc refuses the Makefile's -MT dependency flag (2.15-2). 2.15-2: the tarball's sha256, measured. 2.15-1: liburing 2.15, for Tuwunel's RocksDB io-uring feature."
     }
 
