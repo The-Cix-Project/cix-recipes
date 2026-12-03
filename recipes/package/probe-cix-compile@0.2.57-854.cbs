@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "579249b5a3e0ea24e466da527de8a8f88b6c22eaa2a1271cc9372e223470567a"
+        "artifact_sha256.probe-cix-compile-installer-tools" "6669ff04178250cc0554d89c868502045daf8542fb52b8b994bec75b1e76b784"
+        "artifact_sha256.probe-cix-compile-cixd" "9a1a95fe15f7bdc1b231fed7e623a9419e16f6b89e76242d9d9f13dfed3c9eb7"
+        "artifact_sha256.probe-cix-compile-cixctl" "674aed7a5a725f19b2c1ecc81a718c4aaf144cb084997c198c8f4ba14a9b257c"
         "changelog" "0.2.57-854: compile probe of cix e0f11391 (ADR-0407: every container and build container gets its own IPC namespace; a console joins it)."
     }
 
