@@ -1,0 +1,11 @@
+{
+  "image": "postgresql",
+  "version": "1.0.0",
+  "notes": "1.0.0: PostgreSQL 19.0 (2026-12-03): the server (postgres, initdb, pg_ctl, pg_rewind, pg_upgrade) and the client tools (psql, pg_dump, pg_basebackup, pg_receivewal), for a primary and a streaming standby. Its data directory belongs on a volume created with nocow (ADR-0405), initialised with --data-checksums. hibr for a console. Rolling throughout.",
+  "packages": [
+    { "package": "glibc", "mode": "rolling", "version": "2.44-22" },
+    { "package": "postgresql-server", "mode": "rolling", "version": "19.0-2" },
+    { "package": "postgresql-client", "mode": "rolling", "version": "19.0-2" },
+    { "package": "hibr", "mode": "rolling", "version": "0.99.565-1" }
+  ]
+}
