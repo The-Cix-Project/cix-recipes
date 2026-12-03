@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "30ffa7426088343c927ac8b380e7be3131f5ea6797f9432126b6e6fa7895b6ab"
+        "artifact_sha256.cix-installer-tools" "c567a888a1548ef37e4698b18d27e337a753f39090f0bede9f4f87f93e04474c"
+        "artifact_sha256.cixd" "c68e61122ed09acc931b6ccd4fc46c8b85d37350f27b6fa9fe8b3535cf849fc5"
         "artifact_sha256" "781a0e3331db21cc226379bcce4cdea91553f5e1528f2c84a6b9c50c3e6d26dd"
         "changelog" "0.2.57-741: a volume can be created without copy-on-write (ADR-0405, nocow); pki_key_gid stages a container's tls.key root:<gid> 0640 for a TLS server that does not run as root (ADR-0406); staging sets each file's declared mode every time."
     }
