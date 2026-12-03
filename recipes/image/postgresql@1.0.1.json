@@ -1,0 +1,12 @@
+{
+  "image": "postgresql",
+  "version": "1.0.1",
+  "notes": "1.0.1: adds bash, which ships /bin/sh: PostgreSQL runs other programs through /bin/sh (initdb runs postgres -V through popen(), and pg_ctl, archive_command, restore_command and COPY ... PROGRAM do the same), so 1.0.0's initdb could not find postgres. 1.0.0: PostgreSQL 19.0, server and client tools, for a primary and a streaming standby; data on a nocow volume (ADR-0405) initialised with --data-checksums. hibr for a console. Rolling throughout.",
+  "packages": [
+    { "package": "glibc", "mode": "rolling", "version": "2.44-22" },
+    { "package": "bash", "mode": "rolling", "version": "5.2.37-6" },
+    { "package": "postgresql-server", "mode": "rolling", "version": "19.0-2" },
+    { "package": "postgresql-client", "mode": "rolling", "version": "19.0-2" },
+    { "package": "hibr", "mode": "rolling", "version": "0.99.565-1" }
+  ]
+}
