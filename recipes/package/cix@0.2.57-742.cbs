@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "9c28831ee82218289075a1f372b5d49c567f3bec2be9712d5e0ba502ca708e41"
         "changelog" "0.2.57-742: every container and build container gets its own IPC namespace, and a console joins it (ADR-0407); needs kernel@7.3.5-10, which enables System V IPC, POSIX message queues and IPC_NS for PostgreSQL."
     }
 
