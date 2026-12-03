@@ -98,6 +98,8 @@ package "kernel" {
     }
 
     metadata {
+        "artifact_sha256" "bb70c84d5419dc98cf6df417ccc69add19b188511777450f91dad8bb880c1834"
+        "artifact_sha256.kernel-modules" "2522880b451b15630827e7ecae7afa64aae211c178af40a38a3b0acfeeb321dc"
         "changelog" "7.3.5-10: System V IPC, POSIX message queues and IPC_NS, gated, for PostgreSQL, whose postmaster needs a System V segment (cix aaeccb20). 7.3.5-9: also VHOST_MENU, which VHOST_NET sits inside (7.3.5-8 failed its VHOST_NET gate; cix ae9ca702). 7.3.5-8: KVM (KVM_INTEL, KVM_AMD), TUN and VHOST_NET as modules, with HIGH_RES_TIMERS and EVENTFD: a VM runs as QEMU in a container granted /dev/kvm."
     }
 
