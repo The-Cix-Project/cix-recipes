@@ -62,6 +62,9 @@ package "postgresql" {
     }
 
     metadata {
+        "artifact_sha256" "15598402a84b2ec21d0769f700614b161a2ee8e8d5105a16071bef099649ac3a"
+        "artifact_sha256.postgresql-dev" "8b7f24e30f0628751823e52f76bbb9e9d3fd6618b7d94c15dfecbe6b9e65a968"
+        "artifact_sha256.postgresql-client" "9f17e8f1a28d543d4f174736a64e4b26096f4d0b2f1c71ed9cc1b9efaecfc986"
         "artifact_sha256.postgresql-server" "fdcc57155175e9422ddea3158907ea234e7c08ecb980155b776cc0fb5a2f5a9f"
         "changelog" "19.0-2: the time-zone aliases PostgreSQL's zic installs as hard links become symlinks, which CIXPKG requires (19.0-1 stopped at Africa/Abidjan, link count 14). 19.0-1: PostgreSQL 19.0 with OpenSSL, zstd and readline, no ICU, lz4 or JIT; outputs postgresql-server, postgresql-client and postgresql-dev."
     }
