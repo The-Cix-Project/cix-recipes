@@ -1,0 +1,38 @@
+#
+# probe-npm-tarball -- the sha256 of an npm registry tarball, measured by
+# the box's own fetch: the declared sha256 is all zeroes, which no bytes
+# hash to, so the fetch fails and `pkg ls` names the real hash. A build
+# never runs. Each revision measures one tarball a recipe needs to declare.
+#
+package "probe-npm-tarball" {
+    version "1"
+    release 1
+    format "cixpkg"
+
+    sources {
+        main "tarball" {
+            url "https://registry.npmjs.org/eslint/-/eslint-8.57.1.tgz"
+            sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+    }
+
+    requires {
+        build {
+            tool "bash"
+            tool "coreutils"
+        }
+    }
+
+    metadata {
+        "changelog" "1-1: the sha256 of eslint 8.57.1's npm tarball, for vaultwarden-web-vault's offline registry."
+    }
+
+    build {
+        run "false" {
+        }
+    }
+
+    install {
+        mkdir "${dest}/usr/share/probe-npm-tarball"
+    }
+}
