@@ -1,0 +1,238 @@
+#
+# postgresql -- PostgreSQL 19.0 (2026), the site's database for the forge,
+# Grafana and Vaultwarden (the owner, 2026-11-30). Built with autoconf:
+# OpenSSL, zstd and readline; no ICU (libc collation) and no lz4, neither of
+# which is packaged yet; no JIT.
+#
+# gcc, not tcc: PostgreSQL's spinlocks for x86_64 are defined only under
+# __GNUC__ (src/include/storage/s_lock.h, REL_19_0, line 92), and without
+# one it stops with "#error PostgreSQL does not have spinlock support".
+#
+# Outputs follow PostgreSQL's own pieces: the main package is the client
+# libraries (libpq and the ecpg libraries); postgresql-server carries the
+# server and the tools that work on a data directory; postgresql-client the
+# tools that talk to a server; postgresql-dev the headers.
+#
+package "postgresql" {
+    version "19.0"
+    release 3
+    format "cixpkg"
+
+    license "PostgreSQL"
+
+    sources {
+        main "postgresql" {
+            url "https://ftp.postgresql.org/pub/source/v19.0/postgresql-19.0.tar.gz"
+            sha256 "763a0da85d78278db309b7fdc63dc7f980b256507a97384f074a6c78dd6d926a"
+        }
+    }
+
+    requires {
+        build {
+            compiler "gcc"
+            tool "make"
+            tool "perl"
+            tool "bison"
+            tool "flex"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "findutils"
+            tool "diffutils"
+            tool "binutils"
+            tool "linux-headers"
+            tool "pkgconf"
+            tool "openssl"
+            tool "zstd"
+            tool "zlib"
+            tool "readline"
+            tool "ncurses"
+            tool "python"
+        }
+        runtime {
+            package "glibc"
+            package "openssl"
+        }
+    }
+
+    toolchain "gcc" {
+        reason "source: PostgreSQL 19's x86_64 spinlocks are defined only under __GNUC__ (s_lock.h, REL_19_0 line 92), so TCC reaches its #error, read 2026-12-03."
+    }
+
+    metadata {
+        "changelog" "19.0-3: postgresql-dev declares zstd and zlib at run time, which ecpg links (19.0-2's output was refused at install: ecpg links libzstd.so.1). 19.0-2: the time-zone aliases zic installs as hard links become symlinks, which CIXPKG requires."
+    }
+
+    output "postgresql-server" {
+        files {
+            "usr/bin/postgres"
+            "usr/bin/initdb"
+            "usr/bin/pg_ctl"
+            "usr/bin/pg_controldata"
+            "usr/bin/pg_resetwal"
+            "usr/bin/pg_rewind"
+            "usr/bin/pg_upgrade"
+            "usr/bin/pg_checksums"
+            "usr/bin/pg_archivecleanup"
+            "usr/bin/pg_waldump"
+            "usr/bin/pg_walsummary"
+            "usr/bin/pg_combinebackup"
+            "usr/bin/pg_createsubscriber"
+            "usr/bin/pg_test_fsync"
+            "usr/bin/pg_test_timing"
+            "usr/lib/postgresql"
+            "usr/share/postgresql"
+        }
+        requires { runtime {
+            package "postgresql"
+            package "zstd"
+            package "zlib"
+        } }
+    }
+
+    output "postgresql-client" {
+        files {
+            "usr/bin/psql"
+            "usr/bin/pg_dump"
+            "usr/bin/pg_dumpall"
+            "usr/bin/pg_restore"
+            "usr/bin/pg_basebackup"
+            "usr/bin/pg_receivewal"
+            "usr/bin/pg_recvlogical"
+            "usr/bin/pg_verifybackup"
+            "usr/bin/pg_isready"
+            "usr/bin/pg_amcheck"
+            "usr/bin/pgbench"
+            "usr/bin/createdb"
+            "usr/bin/createuser"
+            "usr/bin/dropdb"
+            "usr/bin/dropuser"
+            "usr/bin/clusterdb"
+            "usr/bin/reindexdb"
+            "usr/bin/vacuumdb"
+        }
+        requires { runtime {
+            package "postgresql"
+            package "zstd"
+            package "zlib"
+            package "readline"
+        } }
+    }
+
+    output "postgresql-dev" {
+        files {
+            "usr/include"
+            "usr/lib/pkgconfig"
+            "usr/bin/pg_config"
+            "usr/bin/ecpg"
+        }
+        requires { runtime {
+            package "postgresql"
+            package "zstd"
+            package "zlib"
+        } }
+    }
+
+    prepare {
+        require file "${src}/postgresql/postgresql-19.0/configure" {
+            exists
+        }
+        on_fail {
+            run "ls" { "-1" "${src}/postgresql" allow_failure }
+        }
+    }
+
+    build {
+        cd "${src}/postgresql/postgresql-19.0" {
+            run "./configure" {
+                "--prefix=/usr"
+                "--with-ssl=openssl"
+                "--with-zstd"
+                "--with-readline"
+                "--without-icu"
+                "--without-llvm"
+                "--without-lz4"
+                env "CC" = "/usr/bin/gcc"
+            }
+            run "make" {
+                jobs $jobs
+            }
+        }
+        on_fail {
+            run "tail" { "-n" "80" "${src}/postgresql/postgresql-19.0/config.log" allow_failure }
+        }
+    }
+
+    install {
+        cd "${src}/postgresql/postgresql-19.0" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+            }
+        }
+        # PostgreSQL's own zic installs every zone alias (a Link line)
+        # as a hard link onto its target, and CIXPKG refuses a hard link
+        # by design (cix-build-system#182): 19.0-1 stopped at
+        # usr/share/postgresql/timezone/Africa/Abidjan, link count 14.
+        # Hundreds of aliases are too many to list as perl does for its
+        # two pairs, so the same change is made mechanically: for each
+        # inode with more than one name, the first name in sorted order
+        # stays the file and every other becomes a relative symlink to it.
+        write "${build}/tz-symlinks.py" """
+import os, sys
+
+root = sys.argv[1]
+names = {}
+for d, _, fs in os.walk(root):
+    for f in fs:
+        p = os.path.join(d, f)
+        st = os.lstat(p)
+        if st.st_nlink > 1:
+            names.setdefault((st.st_dev, st.st_ino), []).append(p)
+n = 0
+for paths in names.values():
+    paths.sort()
+    keep = paths[0]
+    for p in paths[1:]:
+        os.remove(p)
+        os.symlink(os.path.relpath(keep, os.path.dirname(p)), p)
+        n += 1
+print('tz-symlinks:', n, 'hard links became symlinks over', len(names), 'files')
+"""
+        run "/usr/bin/python3" {
+            "${build}/tz-symlinks.py"
+            "${dest}/usr/share/postgresql/timezone"
+        }
+        require file "${dest}/usr/bin/postgres" {
+            exists
+            executable
+        }
+        require file "${dest}/usr/bin/initdb" {
+            exists
+            executable
+        }
+        require file "${dest}/usr/bin/psql" {
+            exists
+            executable
+        }
+        require file "${dest}/usr/bin/pg_basebackup" {
+            exists
+            executable
+        }
+        require symlink "${dest}/usr/lib/libpq.so" {
+            exists
+        }
+        run "${dest}/usr/bin/postgres" {
+            "--version"
+            stdout file "${build}/version.txt"
+        }
+        run "grep" { "-q" "PostgreSQL) 19.0" "${build}/version.txt" }
+        on_fail {
+            run "ls" { "-1" "${dest}/usr/bin" allow_failure }
+            run "ls" { "-l" "${dest}/usr/lib" allow_failure }
+            run "ls" { "-1" "${dest}/usr/share" allow_failure }
+        }
+    }
+}
