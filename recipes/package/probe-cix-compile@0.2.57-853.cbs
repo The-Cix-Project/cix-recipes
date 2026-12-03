@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "0e1702c31d47efb503f3b0f72fcb6fa3ae4616aec1efab1b8bc0c8033a51d564"
+        "artifact_sha256.probe-cix-compile-installer-tools" "01d07bc9140e170b0c99e1e12fabd31c20738b9684fd2971b935a4e78cc34e83"
+        "artifact_sha256.probe-cix-compile-cixd" "48fc081ab0f084ada2bea26385b48c3b67ad06efe6bf88d25363342c96304e03"
+        "artifact_sha256.probe-cix-compile-cixctl" "94c348e69bb86a1cd6ec8dcb8ad1cce63424076e41d0f9b6913bc53d3a5f7e89"
         "changelog" "0.2.57-853: compile probe of cix 0e89b63f (ADR-0405 nocow volumes; ADR-0406 pki_key_gid stages tls.key root:gid 0640)."
     }
 
