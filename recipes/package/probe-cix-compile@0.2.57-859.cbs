@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "749de7585d96ab9249ebf8036dce8d021450067073be479aa9b91ba9bb280f96"
+        "artifact_sha256.probe-cix-compile-installer-tools" "5e71b8921b97d81f15ec8afa04671301d03071c089994a32d987ca7a9d3bf4d4"
+        "artifact_sha256.probe-cix-compile-cixd" "ee0e3ec0b9f3cdc080f09295a108b3a7734542c032acf201526f0d6f1a342555"
+        "artifact_sha256.probe-cix-compile-cixctl" "a01d2795e2b56b727217b4a3270351f9c0836e9259a062deeea7974807b53d58"
         "changelog" "0.2.57-859: compile probe of cix e6a19c97 (#745: a role that follows its filesystem to a new name counts as appeared and is mounted)."
     }
 
