@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "825cd73327ce79b8349f76ac31843abde7456cc1d307fc4648bd0aea02df53c6"
+        "artifact_sha256.probe-cix-compile-installer-tools" "d6ef626e41a09769d885a480ba7588df3afb151c40034849807bfc10856f4ae4"
+        "artifact_sha256.probe-cix-compile-cixd" "46c67a2b025b4743fc28d6a8db2573953019bb7e21de865417c8996edd182f58"
+        "artifact_sha256.probe-cix-compile-cixctl" "952020ba2b98f4153e48336709efd8b199218a1198014e1b75acc47c819e4666"
         "changelog" "0.2.57-855: compile probe of cix 97ab047a (#745: a storage role disk that comes back under another name is followed and mounted; the backup targets follow it)."
     }
 
