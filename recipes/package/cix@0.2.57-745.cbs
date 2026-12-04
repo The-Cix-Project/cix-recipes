@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "e6c11038b5e4c971508da390f2deae491ad5733caef3c26860fefbdb9c609f9f"
+        "artifact_sha256.cix-installer-tools" "ded5ed38d19c69639eed10606a1ed7c4c01fb77463909f4309b2b6ff5fb4d102"
+        "artifact_sha256.cixd" "9a8f201a5057115bf9c46420781cac6b66ab263817051b6a44bda67b5b57f33d"
         "artifact_sha256" "7478f2b1a36d3053426f637b691274b7256361ee07acdbf7f5c166ce2bc6012d"
         "changelog" "0.2.57-745: a disk is its filesystem (ADR-0409, #745): one role record per disk; a role disk that leaves is detached so it can come back under its name; a volume on an absent disk has no path, never the default one, and its containers are failed and come back when the disk does."
     }
