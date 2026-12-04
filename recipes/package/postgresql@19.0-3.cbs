@@ -62,6 +62,8 @@ package "postgresql" {
     }
 
     metadata {
+        "artifact_sha256.postgresql-dev" "8527d98be0679df5f6dbcb1674d6c11b4eadafe1f0989e8f9fbaca225b816b50"
+        "artifact_sha256.postgresql-client" "d04be15136f95bd47ef1b533e6984181826dbdb453815a40ead8fb7e39128a35"
         "artifact_sha256.postgresql-server" "3a6e3f2fee39bcef27201239de5f2a775e4e2c2e19252458933f25daef194fdd"
         "changelog" "19.0-3: postgresql-dev declares zstd and zlib at run time, which ecpg links (19.0-2's output was refused at install: ecpg links libzstd.so.1). 19.0-2: the time-zone aliases zic installs as hard links become symlinks, which CIXPKG requires."
     }
