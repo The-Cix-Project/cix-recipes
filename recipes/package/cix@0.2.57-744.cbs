@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "5302083beb26eb01e4be535689449348c0e303baac73749eafb7d7acb023171c"
         "changelog" "0.2.57-744: container reads never return deployment secrets (#748); a second recipe sync is refused during the first one's merge (#741); converge refusals logged once (#767); /etc/hosts in every container (#772); Build ISO makes its iso-builder image (#780, ADR-0408); no owner form on an adopted volume (#746)."
     }
 
