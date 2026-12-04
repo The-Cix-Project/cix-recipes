@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "f0a269947610d51e23b4adc8cce5d27805e288264248f6645ea5cf4aa1cf3f46"
+        "artifact_sha256.cix-installer-tools" "6604bca714b53e032951a60c354439555701e1e432a3e4db03100ecd7009527f"
+        "artifact_sha256.cixd" "5f60f02f300505c59ef0ff4c72d3be67e5c722b9831aab8b8beacb8fb8f10b44"
         "artifact_sha256" "0fef266f6a1717fc34ceddebefc2d40a343677463dbabc8df28fa508fc88b350"
         "changelog" "0.2.57-747: app_password_identity_writers in the host-auth config names users whose app passwords may write identities, decided by their groups (ADR-0410, amends ADR-0370; for the lab agent, the owner's choice). Empty by default."
     }
