@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "0fef266f6a1717fc34ceddebefc2d40a343677463dbabc8df28fa508fc88b350"
         "changelog" "0.2.57-747: app_password_identity_writers in the host-auth config names users whose app passwords may write identities, decided by their groups (ADR-0410, amends ADR-0370; for the lab agent, the owner's choice). Empty by default."
     }
 
