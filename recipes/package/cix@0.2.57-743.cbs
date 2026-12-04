@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "03a5c513e150916195eb89cccf7c9a6063ddc41aa8f96bebce7dcd917d9c981d"
+        "artifact_sha256.cix-installer-tools" "d6894065581848cce5b3a1c08afc7a151865baa41178191c00df548ec2b9c2b9"
+        "artifact_sha256.cixd" "6d8dc5dd38cf3696dcae81282fc984dac16265d41570c5eb9f214b9c0117042a"
         "artifact_sha256" "953d055fefff2b03126396f1245b9da7695206a586e3cf408a7c658255c60409"
         "changelog" "0.2.57-743: a storage role disk that comes back under another kernel name is followed and mounted while the daemon runs, and the volume-backup and configuration-backup targets follow it; GET /v1/storage-roles shows the fs_uuid a role follows (#745)."
     }

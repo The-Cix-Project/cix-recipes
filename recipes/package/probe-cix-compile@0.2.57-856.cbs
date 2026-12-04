@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "b936f9825e4c75ab4b26f6ff1830a4c665565aee2c3fdcff8181d43620227f7a"
+        "artifact_sha256.probe-cix-compile-installer-tools" "a88f78f7523a2aebb7ea3ea95589676cf38533de175565006f48200ac82f96ae"
+        "artifact_sha256.probe-cix-compile-cixd" "cd744977657d5897dfdb1878456e2d0877fb705cdd3235d276e50051ef20e90d"
+        "artifact_sha256.probe-cix-compile-cixctl" "9e5f335821b9b088afe0e3ca68e9b617c6b068bef7f1a1c93714e0fd0d9c1497"
         "changelog" "0.2.57-856: compile probe of cix 585b61bb (#741 sync guard, #746, #748 secret redaction, #767 converge log, #772 /etc/hosts, #780 Build ISO prepares iso-builder)."
     }
 
