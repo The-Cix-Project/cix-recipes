@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "517310dc6913f28a8ad755b3136a55f4e34a97f642bf883d5e8feb7331d8b1ea"
+        "artifact_sha256.probe-cix-compile-installer-tools" "30016ff3bc5e4d2859ed51b7d6f983f322211e3dee5dc5a5514474d8431eb2fd"
+        "artifact_sha256.probe-cix-compile-cixd" "95c5fd47c43f842bc8f21d4818c57461261234a6a5ad77d34e62c0de0383d2b8"
+        "artifact_sha256.probe-cix-compile-cixctl" "f2b5e70303c0b3af29a84c8529e8851a9242b839c8cb9617f1732da0fa080437"
         "changelog" "0.2.57-858: compile probe of cix a6d1cf48 (#745, ADR-0409: one role per disk; a role disk that leaves is detached; a volume on an absent disk has no path and its containers wait for it)."
     }
 
