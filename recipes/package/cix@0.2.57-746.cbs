@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "47387ff5eb77438a3cbcabb39ea27d55a46058d94e660fe2d6cfb77258a6d4bb"
         "changelog" "0.2.57-746: a role disk that comes back under another disk's old name is mounted: a role that follows its filesystem to a new name counts as appeared (#745, measured with both role disks replugged at once)."
     }
 
