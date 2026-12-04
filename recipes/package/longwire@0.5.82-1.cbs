@@ -65,6 +65,8 @@ package "longwire" {
     }
 
     metadata {
+        "artifact_sha256" "94602fc007f4e07ca9043121f8d0337d50fdc2cede2d5593ae65aa05cff1be61"
+        "built_against" "hibr=17"
         "changelog" "0.5.82-1: longwire 0.5.82, sha256 483a977285bfc58a1f6b862563ed9918f7e721c8862f444dc027758d00562313, verified by origin trust: the release archive fetched from trusted origin https://git.home.arpa at 2026-12-04T11:01:24Z. Written by cixd from 0.5.81-2 (ADR-0323)."
     }
 
