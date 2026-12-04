@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "7478f2b1a36d3053426f637b691274b7256361ee07acdbf7f5c166ce2bc6012d"
         "changelog" "0.2.57-745: a disk is its filesystem (ADR-0409, #745): one role record per disk; a role disk that leaves is detached so it can come back under its name; a volume on an absent disk has no path, never the default one, and its containers are failed and come back when the disk does."
     }
 
