@@ -62,6 +62,7 @@ package "postgresql" {
     }
 
     metadata {
+        "artifact_sha256" "ce34b1453dcd6a58cce610c8f00eab693bc35b57a1cbade80dba98544c72b4d9"
         "artifact_sha256.postgresql-dev" "8527d98be0679df5f6dbcb1674d6c11b4eadafe1f0989e8f9fbaca225b816b50"
         "artifact_sha256.postgresql-client" "d04be15136f95bd47ef1b533e6984181826dbdb453815a40ead8fb7e39128a35"
         "artifact_sha256.postgresql-server" "3a6e3f2fee39bcef27201239de5f2a775e4e2c2e19252458933f25daef194fdd"
