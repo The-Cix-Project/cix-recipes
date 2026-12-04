@@ -2677,6 +2677,7 @@ package "vaultwarden" {
     }
 
     metadata {
+        "artifact_sha256" "72d7f0ebfad1c96835fb1b77a62ce33976433e7c89b41637a1924404d6a527ff"
         "changelog" "1.37.5-4: also the postgresql feature beside sqlite_system, so one binary picks its database by DATABASE_URL; links our libpq (PQ_LIB_DIR=/usr/lib), gated. 1.37.5-3: declares grep, which the install gate runs."
     }
 
