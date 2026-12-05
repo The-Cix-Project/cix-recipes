@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "b94eb941f23d687484e0749ca7d9448272f2aa1db4fe648657560de587d13e00"
+        "artifact_sha256.cix-installer-tools" "54a63d5e1141783e2f7e54cafac8d4a448542c7c61e3ae94a7cb2f05a86e49a5"
+        "artifact_sha256.cixd" "b0eac6df775045909280324c4323d6e9fc5e4519d880e85fe028888c62708380"
         "artifact_sha256" "e7a453b2efec8bd54ae046df217c72802ea724a8fe483cdc98afde93d1f4528b"
         "changelog" "0.2.57-750: protected_groups in the host-auth config (ADR-0413): an app password cannot change or join a group the owner lists, nor change one of its members."
     }
