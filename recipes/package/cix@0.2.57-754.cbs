@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "c5855e9c1e10c1c0dc4f375ed589cb706b5b49e7d59134e84e418b8dd121bb08"
+        "artifact_sha256.cix-installer-tools" "00c0af122702e9592cd64bd47cc5a25bffbeddeb85aa7f6abc20efbfea1edec9"
+        "artifact_sha256.cixd" "24b97439c610ca29fcb144548cc9dc124a3d81e5ba6dcd13232a0cb78c373d77"
         "artifact_sha256" "dbf38d35107c309517fa071531692821ada76ea451ba5d692d40ffee78700f84"
         "changelog" "0.2.57-754: a deployment apply waits (409, Retry-After) while a commit of that deployment is still running, instead of rendering stale content (#781)."
     }
