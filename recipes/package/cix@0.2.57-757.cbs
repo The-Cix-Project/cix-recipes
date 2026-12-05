@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "91897c8a66c7d1626ffa06723bd8af46eb63c30ecf5c22c6b2f936516d7e6007"
         "changelog" "0.2.57-757: a full TLS throttle table reuses its stalest unblocked entry for a new address (#751 follow-up)."
     }
 
