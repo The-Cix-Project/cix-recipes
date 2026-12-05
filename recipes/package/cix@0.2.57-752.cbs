@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "53b006b6f4f667353ffd8e0e1263cdc8f5faaf04e22ccd808c7a68687379451e"
         "changelog" "0.2.57-752: a login shell and home come from the container, else the user, else the directory default that cixd writes into glauth (ADR-0415); the container page shows the login rules."
     }
 
