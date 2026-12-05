@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "6ac3bd97bca40ca76cad73d5e60eb54bd84ffbe93506acf79efac92e423c59e8"
+        "artifact_sha256.probe-cix-compile-installer-tools" "f12550cdecfd316e45fe0afc951a48ef7583d815a53191d7b903e2185705691b"
+        "artifact_sha256.probe-cix-compile-cixd" "f8f936c5903f87b28909c7fcae355a8739ea09840e5822cc601561ea3500e6d6"
+        "artifact_sha256.probe-cix-compile-cixctl" "9391552463cd30233351e09131e7fef2043888bf5aea5373d8710754aebde42f"
         "changelog" "0.2.57-872: compile probe of cix f64df56e (#751: the TLS throttle never blocks a known client)."
     }
 
