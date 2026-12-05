@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "be4aff936a71b079e10fab49d083b98719d4ae9785fd967cf4e8b0c51c38a916"
+        "artifact_sha256.cix-installer-tools" "0b3cbbb8d75e749f5098d3c3465a8b701e676c358350631bc4ac25e793916a16"
+        "artifact_sha256.cixd" "5709077aa5cfc2c74e92e25de4d152800e8f8347fb3f79d1ed8d9e787f521446"
         "artifact_sha256" "f35f18e08fbcf0f0a2fd8aa2fdd86f22000c4edb829cf6a158c9a4bfd02ec86f"
         "changelog" "0.2.57-748: an app password, even a named user's (ADR-0410), never changes an account or group holding identity, system or config write, nor a membership of one, nor permissions or the host-auth config; those take a login session (ADR-0411)."
     }

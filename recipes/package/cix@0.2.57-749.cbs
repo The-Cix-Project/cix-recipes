@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "4546bf2e52863e4b0778f35c8be56e8184014d500e3544cc364d7ec59aaa25f1"
+        "artifact_sha256.cix-installer-tools" "f5bdc948870c61b330ae51d678d68e18c4717c2545a8c318de98db4027df5d95"
+        "artifact_sha256.cixd" "0519a68cade7d67178fc2f0a23cf65641d676690f1cf09f03868d52ca5bb0e45"
         "artifact_sha256" "b3aef47478ca6a0bdfea869dc651cb3dd830113cb18f9ecf22e0a5fccb9560b1"
         "changelog" "0.2.57-749: owner-only deployments (ADR-0412): owner_users and owner_only in the host-auth config; only an owner's login session changes a marked deployment, its container and volumes, the host-auth config or an owner's account."
     }
