@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "019a37b6596470861e4703bd73fe6c7aae83a6c7b0da29953aaac329efb66725"
+        "artifact_sha256.probe-cix-compile-installer-tools" "31caffd4ed3d2015689f044e4cb98e8a304c50856d035be326aa8b9bdd0c02eb"
+        "artifact_sha256.probe-cix-compile-cixd" "a0e9cc4cec12c20a72ce37b9139a46ad3e7ce3fff13953121fe4ceb57af48695"
+        "artifact_sha256.probe-cix-compile-cixctl" "bc3fd1f038e990413acdf9570f497f2ea09be136f357c426571ed2f29fa9f806"
         "changelog" "0.2.57-862: compile probe of cix cd4b7c01 (ADR-0411: an app password never writes an identity that can change who may do what)."
     }
 
