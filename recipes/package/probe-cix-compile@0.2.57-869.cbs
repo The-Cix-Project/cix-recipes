@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "f28a9af8756c7295ef8d518c6a3fa8f1ae0468adcbf4b9242851d4a09a54ec03"
+        "artifact_sha256.probe-cix-compile-installer-tools" "64061e0e0e5e814c660f77729d1452a41cff3dc7fe9d88cb6209074ad47489e5"
+        "artifact_sha256.probe-cix-compile-cixd" "737e03f6fa109b62c04de2af19136332317ef3470fa778be435cc6f214efb153"
+        "artifact_sha256.probe-cix-compile-cixctl" "e8df40086a5b8a1cfc38880e94e7122c9db7184a2ff695aabdd8d8ee42769e12"
         "changelog" "0.2.57-869: compile probe of cix 422a7f00 (#755: an unanswered request names its phase)."
     }
 
