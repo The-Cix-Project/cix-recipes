@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "0b1091f82cf94645483963f580fbf80cfa25e371c57ce60d8d6df6ca40701f57"
+        "artifact_sha256.probe-cix-compile-installer-tools" "c5bea695dd204d56288bfe89d27a94677762aca8dc5923782276daaea9d311b7"
+        "artifact_sha256.probe-cix-compile-cixd" "097710b21451039143da2b8b509326ac2cf75d4c06163b01e2013b793a5930d0"
+        "artifact_sha256.probe-cix-compile-cixctl" "eb8b8d698ebe55203482c3166fa5888d20544cd649fcc8ef7bb1b5d5318fbd8a"
         "changelog" "0.2.57-874: compile probe of cix 312610e6 (#751 follow-up: a full throttle table makes room)."
     }
 
