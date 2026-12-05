@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "df2b2a213d88ab7041bfffdd8e1a6a64001a9b5c2186791dc73fcf0bc6d451df"
         "changelog" "0.2.57-751: who may log in has host defaults (login_allow_groups/login_deny_groups) and per-container ldap_deny_groups; deny wins; the container read shows ldap_login and whether it is applied (ADR-0414). cixctl flags for every host-auth list."
     }
 
