@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "c7730476f6f962133b79333434657d36c83b3ebd7f25bffb6e2bc1ccea4b0964"
+        "artifact_sha256.probe-cix-compile-installer-tools" "521b61b6370a5d7190f1571997f0e45e97decf958fe50f90a7efc92988de6f9d"
+        "artifact_sha256.probe-cix-compile-cixd" "e4bd4a474b71129f4c2f3d87769fccf456e7421fe406ecaf1af61ac05cfaab23"
+        "artifact_sha256.probe-cix-compile-cixctl" "a79015fa6c53ca02aea420d6ba3c8af9a58ba5b2f482f2009d37bfc59f0e1d7d"
         "changelog" "0.2.57-868: compile probe of cix 5960b5cf (ADR-0415: login shell and home)."
     }
 
