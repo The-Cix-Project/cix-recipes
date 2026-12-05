@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "68898e0d0c08e911d867ef7517b1fcf1cfd9b17dc95e728138b37abf940b6312"
         "changelog" "0.2.57-753: a request unanswered for 10 s is logged once with the phase it is stuck in, to find the cause of #755."
     }
 
