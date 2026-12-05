@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "3f3ab8b13027dede3fa1ad99b1cea6c72e1ee1fbbe609843df634bdf5193f185"
         "changelog" "0.2.57-755: the TLS throttle never blocks an address that completed a handshake in the last hour, and a peer closing mid-handshake is not a failure (#751)."
     }
 
