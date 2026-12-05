@@ -1,0 +1,49 @@
+#
+# probe-glauthshell -- what glauth 2.4.0 (the version Cix ships) returns
+# for a user whose config has an empty loginshell or homedir, which cixd
+# renders for a user with none. ADR-0415's fill-in mode
+# ("${loginShell:-X}" in nslcd) only fires if glauth returns nothing.
+# Read from glauth's own source, on the box; the build fails on purpose.
+#
+package "probe-glauthshell" {
+    version "2"
+    release 1
+    format "cixpkg"
+
+    sources {
+        main "glauth" {
+            url "https://github.com/glauth/glauth/archive/refs/tags/v2.4.0.tar.gz"
+            sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+    }
+
+    requires {
+        build {
+            tool "bash"
+            tool "coreutils"
+            tool "grep"
+        }
+    }
+
+    metadata {
+        "changelog" "2: upstream v2.4.0 tag, checksum measured by this revision failing its fetch."
+    }
+
+    build {
+        run "false" {}
+        on_fail {
+            run "echo" {
+                "PROBE-GLAUTHSHELL-BEGIN"
+                allow_failure
+            }
+            run "grep" {
+                "-rn" "--include=*.go" "-B3" "-A6" "-E" "LoginShell|Homedir|/bin/bash|\"/home/\"" "${src}"
+                allow_failure
+            }
+            run "echo" {
+                "PROBE-GLAUTHSHELL-END"
+                allow_failure
+            }
+        }
+    }
+}
