@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "88ebab521d019b76ddcd9a04fc84da98f3ff075f44cb842221a4350a3b23edb3"
         "changelog" "0.2.57-756: a refused pkg resume names the step it failed at and its errno (#763)."
     }
 
