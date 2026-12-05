@@ -1,0 +1,53 @@
+#
+# probe-nslcdmap -- what nslcd 0.9.13 (the version Cix ships) accepts for
+# `map passwd homeDirectory|loginShell` and value expressions, and how
+# long a config line its parser reads. ADR-0414 release 2 renders these
+# into nslcd.conf, and its pam_authz_search cap (LDAP_LOGIN_AUTHZ_MAX)
+# was chosen without the parser's limit. The package ships no man pages,
+# so the answer is read from its own source, on the box.
+#
+# HOW TO READ IT. The build fails on purpose, so the log is retained:
+#   cixctl pkg build-logs --file=probe-nslcdmap-1-1-<stamp>.log
+#
+package "probe-nslcdmap" {
+    version "2"
+    release 1
+    format "cixpkg"
+
+    sources {
+        main "nss-pam-ldapd" {
+            url "https://arthurdejong.org/nss-pam-ldapd/nss-pam-ldapd-0.9.13.tar.gz"
+            sha256 "e01784e17cb533bb66bd0601e205e785263445c3c2df7a6f90232ab4131c716d"
+        }
+    }
+
+    requires {
+        build {
+            tool "bash"
+            tool "coreutils"
+            tool "grep"
+        }
+    }
+
+    metadata {
+        "changelog" "2: reads how nslcd 0.9.13 parses the word of ${attr:-word}, whether it may hold $attr itself, for ADR-0414 release 2."
+    }
+
+    build {
+        run "false" {}
+        on_fail {
+            run "echo" {
+                "PROBE-NSLCDMAP-EXPR-PARSER"
+                allow_failure
+            }
+            run "grep" {
+                "-rn" "--include=expr.c" "-B3" "-A40" "-E" "^static const char \\*parse_dollar_default|^static const char \\*parse_dollar_expression|^static const char \\*parse_dollar_alternative" "${src}"
+                allow_failure
+            }
+            run "echo" {
+                "PROBE-NSLCDMAP-END"
+                allow_failure
+            }
+        }
+    }
+}
