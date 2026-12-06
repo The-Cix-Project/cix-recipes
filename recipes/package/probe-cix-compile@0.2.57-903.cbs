@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "19fa9651ff7c4e83a0a66101476a728e0e7c44cf851ef554d4719bd0f2b48d85"
+        "artifact_sha256.probe-cix-compile-installer-tools" "ccecff54ed4eed7cd990413391365941499a38b9762659bfa6fcd3604a1e4e17"
+        "artifact_sha256.probe-cix-compile-cixd" "a18f3b1113444df5f3138a38dff91f0a4009ef522b976fca6418f5c9d08bc229"
+        "artifact_sha256.probe-cix-compile-cixctl" "af017c3ad89d7f5a850b170759da121fd100c77a701e13e3880f2682fc4cc955"
         "changelog" "0.2.57-903: compile probe of cix 4bdf9137 (ADR-0418 move, schedule read, link and help-test fixes)."
     }
 
