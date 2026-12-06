@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "082bf8be1d6de4fa792bc07e0854f75500a63c434eac5f43529dd5aea2b65186"
+        "artifact_sha256.cix-installer-tools" "70330033ca24bd5c90da9e9b755af547c3ceae6da3f6a26fd97a4daa19ee7ae8"
+        "artifact_sha256.cixd" "c85a447ed608de017fc90c092e543f80b3b89ea70fbda0429e7c1165e8a83602"
         "artifact_sha256" "d96ab4908c5ae5f05c644700ac0a69c5e0d2097fa5df898d18b989cd9cfa2cc0"
         "changelog" "0.2.57-764: config apply changes groups and directory settings through their own operations, under every identity guard (#783)"
     }
