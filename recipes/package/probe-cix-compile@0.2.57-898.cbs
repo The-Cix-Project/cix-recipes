@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "2b3cdd2defd4856895ca313c22d84b2918ada961bd2e861e5f2a4c02be623f47"
+        "artifact_sha256.probe-cix-compile-installer-tools" "637dab5b85ec7e6830d9f46a11f7bb1004a650fad686ac368348f78c73c5b06f"
+        "artifact_sha256.probe-cix-compile-cixd" "edb917f027c49de31fbe50d198ef621a17ca58d91e8f5b823a6aafff329e6275"
+        "artifact_sha256.probe-cix-compile-cixctl" "e59aea7768f0fc7a0ccd745f9ff2cd8e6a1dd82ed98215cb5a83735c68c44bb2"
         "changelog" "0.2.57-898: compile probe of cix 234baf7a (#782: PATCH for LDAP users and groups)."
     }
 
