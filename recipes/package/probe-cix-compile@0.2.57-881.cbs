@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "16db1fdfef8dd9298cc555ff42e2f416052e49b5fa64d5166e350b71f247c2ea"
+        "artifact_sha256.probe-cix-compile-installer-tools" "fdaa9614ad6fc360608435d335299e331a6c96e90452dd415eae24cf0f419e69"
+        "artifact_sha256.probe-cix-compile-cixd" "b55ead74721e59e6d59a03e8161c821d94dae92b59d2f2fe4084ed2350ecee15"
+        "artifact_sha256.probe-cix-compile-cixctl" "7d1fd93b6dc4af374fa82d2d77db941d927eec72bd180e17b6d0859d15340e95"
         "changelog" "0.2.57-881: compile probe of cix e07c9eae (ADR-0416 implemented)."
     }
 
