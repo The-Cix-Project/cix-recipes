@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "5236f28099afa337c5acc6a0ca136e52da3d1b58986e1242be477a56923433c3"
+        "artifact_sha256.cix-installer-tools" "72e4e86cbecacec37f543d8967726717ea3d761d1c353347a19f821c887acba8"
+        "artifact_sha256.cixd" "c6c2616975e12663b33cd73d9da0de787e485e5868aff6a2756ce11ebaf212d3"
         "artifact_sha256" "6a30e88b1502115e3d963cb13630ac3ed6a10146273dd29f157e71e29f1feafc"
         "changelog" "0.2.57-765: a factory reset runs before the first state load, and keeps the resolver file's inode (#699)"
     }
