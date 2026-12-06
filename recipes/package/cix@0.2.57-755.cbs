@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "44613533d927e717e28af9e99f49b1ec7ec7d32b86d99896857b9da933bcbc8e"
+        "artifact_sha256.cix-installer-tools" "18e81f28d0538ba9d0794b26d4e1b486ba6a141ca134158d7f383549653ffdfc"
+        "artifact_sha256.cixd" "3c78f33408cc0450efb1c569492ad8c1d370cc3a70bcb929db67e3e5458bfd15"
         "artifact_sha256" "3f3ab8b13027dede3fa1ad99b1cea6c72e1ee1fbbe609843df634bdf5193f185"
         "changelog" "0.2.57-755: the TLS throttle never blocks an address that completed a handshake in the last hour, and a peer closing mid-handshake is not a failure (#751)."
     }

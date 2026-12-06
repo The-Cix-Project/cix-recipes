@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "cc1419ae85c824de1aca109b2dde75cfa959b75b4b1674521ae9b520f2f15ead"
+        "artifact_sha256.cix-installer-tools" "403247d7b26d77f77a424946247410818bb8ae79ceeea22a8946adf262966cc6"
+        "artifact_sha256.cixd" "506fe575b6053aab1f21dca2c251de430481915fa16e062bf33327bdb0626c24"
         "artifact_sha256" "88ebab521d019b76ddcd9a04fc84da98f3ff075f44cb842221a4350a3b23edb3"
         "changelog" "0.2.57-756: a refused pkg resume names the step it failed at and its errno (#763)."
     }

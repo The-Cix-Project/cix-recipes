@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "959cdb9c2293888fc97f30b6ab71f396b5a2a8f4acd525bc638beb3b90b3a4be"
+        "artifact_sha256.cix-installer-tools" "564af93f46e12937001da9995773d38569d2e1d1346d61449181739698ec34ee"
+        "artifact_sha256.cixd" "d9d51f18a99b46741c2218bff4d5c6fed33895d1655c871c32b47d62500af514"
         "artifact_sha256" "91897c8a66c7d1626ffa06723bd8af46eb63c30ecf5c22c6b2f936516d7e6007"
         "changelog" "0.2.57-757: a full TLS throttle table reuses its stalest unblocked entry for a new address (#751 follow-up)."
     }

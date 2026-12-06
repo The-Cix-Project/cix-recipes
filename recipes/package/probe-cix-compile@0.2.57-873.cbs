@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "2fcce781f0c7841c6c6bd6993bd7e91b89abfa4d44dfa7a69fb0c18e281a1495"
+        "artifact_sha256.probe-cix-compile-installer-tools" "00cc78a75ab958a8402efe9865f9b2fd6e62983ffec5c9cf81ca75320c0ef1bf"
+        "artifact_sha256.probe-cix-compile-cixd" "d3829db5d059f7c784da673a69fea21e3277b5ddb52adf2a184c97e98c5b1b68"
+        "artifact_sha256.probe-cix-compile-cixctl" "2ab7459d601d72067a8a3c4676275f696e5951b6ea70d2020c0f21166134f3bb"
         "changelog" "0.2.57-873: compile probe of cix 6f6e0399 (#763: a refused resume names its step)."
     }
 
