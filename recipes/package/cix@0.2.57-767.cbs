@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "f923bae47af0f418684ccc72b8db78004ff35c038fa17f4fefedfd732dc41c3e"
+        "artifact_sha256.cix-installer-tools" "b71960d6e57adb184c7dec852ae41ec323d1e7e9883557800b6804d28717a35c"
+        "artifact_sha256.cixd" "4fef6606021fbcd97808002aecf53008af17f7e9798d0e0777075e7dfbc7d619"
         "artifact_sha256" "a9da345db38bfee835c14e21613861fc72caf1d0571a50fe4e9221e6b14cfa42"
         "changelog" "0.2.57-767: config apply changes nine more sections through their own operations (ADR-0419 stage 1)"
     }
