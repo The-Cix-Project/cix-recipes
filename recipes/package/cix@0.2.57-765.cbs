@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "6a30e88b1502115e3d963cb13630ac3ed6a10146273dd29f157e71e29f1feafc"
         "changelog" "0.2.57-765: a factory reset runs before the first state load, and keeps the resolver file's inode (#699)"
     }
 
