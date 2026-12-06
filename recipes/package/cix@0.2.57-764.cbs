@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "d96ab4908c5ae5f05c644700ac0a69c5e0d2097fa5df898d18b989cd9cfa2cc0"
         "changelog" "0.2.57-764: config apply changes groups and directory settings through their own operations, under every identity guard (#783)"
     }
 
