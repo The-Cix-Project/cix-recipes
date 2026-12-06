@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "a31c2706d335d8b56432541ba4e0e7e7bdda87cfc5e906996e6f8862f39df7e0"
+        "artifact_sha256.probe-cix-compile-installer-tools" "8682c13fa11c6e6e8a3fe9c50bd38a2d785a49f1bb93f61a038fc92be7eea119"
+        "artifact_sha256.probe-cix-compile-cixd" "3ad19cbb3c3688095db7d698eef2cda6fe10086a1a73bffaa1286433f256b089"
+        "artifact_sha256.probe-cix-compile-cixctl" "c862fdf3b34c7972081486e1c91e629af053e77c0f1979aea0790bc03f32a3e8"
         "changelog" "0.2.57-885: compile probe of cix c649ff29 (#756 retried roll creates, #757 network setup names its step)."
     }
 
