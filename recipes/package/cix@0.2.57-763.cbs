@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "55bb12f11ab7ecf5ef096a8f85169729ded46cba440e81823cc94fd800b161e0"
         "changelog" "0.2.57-763: SECURITY: a directory user with only app passwords no longer binds with any password (#784)"
     }
 
