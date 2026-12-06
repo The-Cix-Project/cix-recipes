@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "a0b2b79df7c06bf4b74d1a74ea14222ce12822707c7b01d405a8d36a2155fedc"
         "changelog" "0.2.57-766: a partial edit of an LDAP user or group is a PATCH (#782, ADR-0420)"
     }
 
