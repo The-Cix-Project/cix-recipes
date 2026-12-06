@@ -283,6 +283,7 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256.probe-cix-compile-cixctl" "d2db235e1a327f71dc2f7da7ffbecea4969b07f172b1a0d3c1ebe9918b2c69e1"
         "changelog" "0.2.57-888: compile probe of cix dc5eae5f (#760 part 1, cixctl --ptr= parse)."
     }
 
