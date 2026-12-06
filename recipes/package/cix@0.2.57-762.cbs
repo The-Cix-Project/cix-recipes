@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "5e70ae2158636875576a56022515a4888ab8e0eafacaf15760f1154075d25ba0"
+        "artifact_sha256.cix-installer-tools" "2e1858eeb2ecf39a7341dcb450f13bf641005d427ee951ecf7e6235feac705f7"
+        "artifact_sha256.cixd" "3dab01bf24d4c1858c41c9db4ebd9863f42fee9c1f34c69335900777d98d9659"
         "artifact_sha256" "ad853ab71a29722b6e0c96dfac208868fa90bf12f21322e9567c69acc01e2b6b"
         "changelog" "0.2.57-762: a factory reset wipes the state directory by its real path, keeping the site CA and signing keys (#699); a set-aside package caches its build other outputs (ADR-0416)."
     }

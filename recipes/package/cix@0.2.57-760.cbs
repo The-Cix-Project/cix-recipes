@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "715c6cc0fc0efd345323104aeabf7e8d369d89a8657d216fca6cae94697a0ae2"
+        "artifact_sha256.cix-installer-tools" "754a01ea6180dc04fc1cc6f42d5219ddfc7793231508ff64b5b54327d5a5e0ca"
+        "artifact_sha256.cixd" "d810d141caf7abc15da1735ac21ce6a2f71e97bad77e43bc9b8fe34f5c66d22c"
         "artifact_sha256" "d8606c4deabd437016e2e4583840c32b05af28a5b68e4e0585a539f0d632dfff"
         "changelog" "0.2.57-760: a job in flight shows the version it is building, and a failed upgrade is recorded under it (#744)."
     }

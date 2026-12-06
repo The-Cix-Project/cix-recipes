@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "ca119ce88fb951d664b7613216817d29ae0e005d4441a7d7e3be888d02ba33ae"
+        "artifact_sha256.cix-installer-tools" "51ea71e0236850b282db0562015c253f6ed3591eb82f9a1da190f272798cd168"
+        "artifact_sha256.cixd" "1aff435f43ab09274c0c7099585f5f830d79e9dee148be782756e97b372ebec6"
         "artifact_sha256" "13af7353adab9b11051a72dc6661d6992c6f3050fd01ba0795f6f1d99d80ee6e"
         "changelog" "0.2.57-759: a roll whose create is refused is retried, not rolled back, and clearing a bad mark rolls at once (#756, ADR-0417); a failed network setup names its interface and call (#757)."
     }

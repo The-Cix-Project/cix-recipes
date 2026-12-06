@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "8c087c3b746a7f9e0c0c2f82a87d068f2336143fe28eef0ea3c0851397ab27df"
+        "artifact_sha256.cix-installer-tools" "4cd00d813501eddc9055ed39a79480d480003c4bad3fe6cc2160a5f5fabfa9a8"
+        "artifact_sha256.cixd" "bf978fbbb2276e4e37072a96f73e821a5b053bd677082c7993d96342b16d35be"
         "artifact_sha256" "1bf713d065452ebb22764e1af6a09c45c4b035e4f5079e3012cc0ebf5af3a0a0"
         "changelog" "0.2.57-761: DNS records can be their address PTR name, and DNS aliases (CNAME records) are rendered for dnsmasq (#760)."
     }
