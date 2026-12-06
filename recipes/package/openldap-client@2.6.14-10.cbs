@@ -85,6 +85,7 @@ package "openldap-client" {
     }
 
     metadata {
+        "artifact_sha256" "ae9f11f689d5149ea342e7f108c45972af74a17935b4c5b4946ec310d9eacd9a"
         "changelog" "2.6.14-10: also builds the shared libldap.so.2 and liblber.so.2, which programs that load libldap at run time need (hibr webserve dlopens libldap.so.2); the static archives stay. 2.6.14-9: configured with --sysconfdir=/etc, so libldap reads /etc/openldap/ldap.conf. Until now it read /usr/etc/openldap/ldap.conf, and the /etc files the package shipped were ignored (measured on gibsson-1, 2026-11-22). 2.6.14-8: static archives built with --with-pic."
     }
 
