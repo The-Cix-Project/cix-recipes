@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "0f94c1355a8a08ead1d20114ae40e1d60d50cc65b1eb1b54a5a70fd34c8b7d29"
+        "artifact_sha256.cix-installer-tools" "75487b71fa945b2db39f40d258b7c21f8ce8067632312bb277a93769f00e59fc"
+        "artifact_sha256.cixd" "b289a1ca6fe8c3c1958b6363a1fd8202fe14ddc128e1e4ca8f064db01f87e12f"
         "artifact_sha256" "55bb12f11ab7ecf5ef096a8f85169729ded46cba440e81823cc94fd800b161e0"
         "changelog" "0.2.57-763: SECURITY: a directory user with only app passwords no longer binds with any password (#784)"
     }
