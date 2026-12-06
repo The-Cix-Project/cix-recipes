@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "b944eb74142e5ff29fd7d57bc4c4a5e0f8be90d890f65c6e6bdabd8f1cece4db"
+        "artifact_sha256.probe-cix-compile-installer-tools" "bd9e1d72523309934093b9195d305ec2e9a5904d020a9ffb0c78fa8ec7ccb682"
+        "artifact_sha256.probe-cix-compile-cixd" "ab3e0d5290fc74f99674361328266b40fa6dd7481d73d44ad8c7760b39594488"
+        "artifact_sha256.probe-cix-compile-cixctl" "eedd75774d7c90676da189ec994d7a4b1d75d3d69dfd7f88169696af145a0383"
         "changelog" "0.2.57-896: compile probe of cix 2cc5744c (#699: the reset before the first state load)."
     }
 
