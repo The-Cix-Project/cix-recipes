@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "a9da345db38bfee835c14e21613861fc72caf1d0571a50fe4e9221e6b14cfa42"
         "changelog" "0.2.57-767: config apply changes nine more sections through their own operations (ADR-0419 stage 1)"
     }
 
