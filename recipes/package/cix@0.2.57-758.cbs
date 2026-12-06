@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "7bacc9d4c3116cc5db7a70c35ad13b0aef4442b130908ea233ce8f2ceeadc399"
         "changelog" "0.2.57-758: an install that adds dependencies the image lacks becomes one image version after every package has built, or none if any fails (ADR-0416, #752)."
     }
 
