@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "e32af582db717d0b30640797e18249dc66315dd42c6a738567c02fad7906dc5e"
+        "artifact_sha256.probe-cix-compile-installer-tools" "f29d9cc6575e10bd273aefa3a6de6aa3927c5dcffeff5c880702c421c9918bec"
+        "artifact_sha256.probe-cix-compile-cixd" "a1bdf7e92306824815e21a8367da3147b716852defe73b9dcd54c360ac548b79"
+        "artifact_sha256.probe-cix-compile-cixctl" "93408b478a4bbfc7aa143889b888c86014939ccf5198b47ad9d39ff401e113cf"
         "changelog" "0.2.57-909: compile probe of cix 93918dec (config apply changes the daemon section through its own operation, #789)."
     }
 
