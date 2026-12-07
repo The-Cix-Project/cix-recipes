@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "4c2efb4c5562ee117925d57e08e5535d1ab29c5fe50ae5b5e7c02a678cd414c4"
+        "artifact_sha256.cix-installer-tools" "dab237c3345bdf9d8ab8ba401cbd4cd627635d234e7885a13a8949056ca6a27f"
+        "artifact_sha256.cixd" "e10ca405b8944008207498e5ebb7abd0dd0d9e34c719a0c4b953924eb6ccdd17"
         "artifact_sha256" "89c5bce8778c9f7080e2824a3f99d1b403c129f9a19ce5cc289fcfe622413664"
         "changelog" "0.2.57-768: a family is one name in the API and the CLI, Tab completes names from the box, and a never-run schedule reads the same until it runs (ADR-0418)"
     }
