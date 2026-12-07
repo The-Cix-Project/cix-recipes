@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "c6c5823fc3a6d9d561b76a83fd742c2025e373a45b0bf7ac0ae0329457c1e65d"
+        "artifact_sha256.cix-installer-tools" "ab515bbe674632b2f619b0b24dd401b3f289068cd19b6a1e347c1361a5bdaefd"
+        "artifact_sha256.cixd" "23713e25c4f3f0478662c1b95297d7433781414d6a0ebe34ea72681a44709cf2"
         "artifact_sha256" "8e9bedd6f554f4e28f0ef8621717871d1744326fc6388f3bca56a0a831522726"
         "changelog" "0.2.57-775: seven more cixctl families generated from the contract (ADR-0422 stage 2)."
     }
