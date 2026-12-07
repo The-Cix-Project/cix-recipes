@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "517144d96e8afdd4b6ffb3d8e93fcdf8c9afdac232617c3ac11dc44c75d99a27"
+        "artifact_sha256.cix-installer-tools" "b8bb40b79759edd0213daf74908fff715baac1dec63ec600028bd198b987e428"
+        "artifact_sha256.cixd" "df6c3ec1c28c3ee3de2db11672305cb861c0fb2ead3225438f68b57e9ddada50"
         "artifact_sha256" "e94575a27849bfdb9d6353a114d2edf9af3e0d9858b6ee97a4cfbc0dd57d6894"
         "changelog" "0.2.57-772: config apply changes the daemon section through putDaemonConfig, and the listening port has one owner (#789)"
     }
