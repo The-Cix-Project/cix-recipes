@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "d8e71177053e7ce8008cb791eabf52d6395a4cb2cb48de31a01d1e925914bfae"
+        "artifact_sha256.probe-cix-compile-installer-tools" "b4a3905492d0104ba1e25ad7168d49fdfea8955d99b51b2c6cc9339f791e3709"
+        "artifact_sha256.probe-cix-compile-cixd" "afa062736e7bc0eb2ded8fd8f1abe78640e216a056fdd81d3bc019fc5f8d63ea"
+        "artifact_sha256.probe-cix-compile-cixctl" "4b96e4da09201301f371fce0b63761f51fd4833edd51c800218e9f47857b8381"
         "changelog" "0.2.57-907: compile probe of cix e6632032 (the rootfs changes read says when it has no staging record)."
     }
 
