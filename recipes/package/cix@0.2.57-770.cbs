@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "ad3572791992cb71ed1fb6616b7771ae6721502ba995da12fd7dc5ab3924a1bd"
+        "artifact_sha256.cix-installer-tools" "df95cda49f5e479306edfb4fc8578e65f4725d2ae4ac92bbac38574c3f56e9ee"
+        "artifact_sha256.cixd" "8e22419f3be6a725864c32bb1f0077fabc7be1627b395cd381111143eaa90150"
         "artifact_sha256" "ca14acfbf9393238dea25ffa6a36e6cd4f5419ed9ef1872f6aab9097b0a5d860"
         "changelog" "0.2.57-770: the rootfs changes read says when a container has no staging record yet, and marks the fixed mount points itself (ADR-0421)"
     }
