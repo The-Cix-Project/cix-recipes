@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "e94575a27849bfdb9d6353a114d2edf9af3e0d9858b6ee97a4cfbc0dd57d6894"
         "changelog" "0.2.57-772: config apply changes the daemon section through putDaemonConfig, and the listening port has one owner (#789)"
     }
 
