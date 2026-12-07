@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "f6cfccc563bd9f65d3cfe38ce9b86cf70a5af2e8ded341c7e0c2d1a770cf748c"
+        "artifact_sha256.cix-installer-tools" "9814775076c036657dca4577dad655fbe871aea2f9075a8c88d80a344b142bc2"
+        "artifact_sha256.cixd" "1e7297f27ac249042fd4556327e1187b22b3a40d95d5c757772a4a553b2336cf"
         "artifact_sha256" "c27e4104af1df50a15aa8c1dc9108da0525887dbc05479bd81515f713a279839"
         "changelog" "0.2.57-769: a container may declare an ephemeral rootfs, and GET /v1/containers/{name}/rootfs/changes says what it has written outside its volumes (ADR-0421 release A)"
     }
