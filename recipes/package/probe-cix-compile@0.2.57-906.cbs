@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "33c1b2bc7a6b6e94444b100fd326f8b01060bd32df8ba69d2b899eaeda4d32b9"
+        "artifact_sha256.probe-cix-compile-installer-tools" "24d37c806b4ce18fee41324ba7cead54c5af58ef5290d440fdc720e3c0d47d51"
+        "artifact_sha256.probe-cix-compile-cixd" "a531e1d17f5261a91457aee1873c99ba13d0d75513023a9400887741421a00ef"
+        "artifact_sha256.probe-cix-compile-cixctl" "e61885cdfdd684bb8e449ed69071f8011ac35644e58358aca89662e022dda317"
         "changelog" "0.2.57-906: compile probe of cix 94b89dc9 (ADR-0421 release A, a kept /etc/hosts is staged)."
     }
 
