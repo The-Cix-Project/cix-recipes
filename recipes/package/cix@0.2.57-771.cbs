@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "9a9bbe15069d87f82d8ba6a72da5a8a3ab5598be92bad279c47fb63738c178df"
+        "artifact_sha256.cix-installer-tools" "aaeb37710acd113b70b9f5308213aa4d07bd6b35321a1e1ce200db7528539fdd"
+        "artifact_sha256.cixd" "f2cb781d0ce7ffa2baa271cd885a74e5451013529a2a4054f8fe5a907071f6d9"
         "artifact_sha256" "e04577e1fc761e0011cb0e205f0b064fe04f3b4a68db2364a6d6332ef298414a"
         "changelog" "0.2.57-771: a container starts from its image unless it declares rootfs persistent (ADR-0421 release B)"
     }
