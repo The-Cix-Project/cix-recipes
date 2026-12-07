@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "df80313022d5da5197806c39395481cf93489f76dda9e8bf6f27fa26788cb4d9"
         "changelog" "0.2.57-774: eight cixctl families generated from the contract (ADR-0422 stage 2)."
     }
 
