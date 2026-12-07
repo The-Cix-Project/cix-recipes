@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "af835c3b56b08db61b138f7b6327b254f19208e0fa1e1a827424741e127a6f3d"
         "changelog" "0.2.57-773: the generated CLI executor and the secret mark (ADR-0422 stage 1); an old CLI spelling is simply unknown."
     }
 
