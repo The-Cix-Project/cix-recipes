@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "e42fa081d45b5d9db7e865e34cc5333af86a33c7b22e587a37c91e3b98ea58f1"
+        "artifact_sha256.probe-cix-compile-installer-tools" "bd85034b4b7c0c63ed21b5542bce5f2d7b7c06e8569028a174d8b9ef63c98f99"
+        "artifact_sha256.probe-cix-compile-cixd" "9c5fea7f9d6887ea44bb0a6cc6d226f738a9b21fd3681d01ce09cbd80f5472e2"
+        "artifact_sha256.probe-cix-compile-cixctl" "ad8c3f3d81a725023a9623c984054281482fc80298d0d20eead694165ba092a0"
         "changelog" "0.2.57-915: compile probe of cix 815aafb5 (ADR-0422 stage 2: the CLI gates hold generated families whole)."
     }
 
