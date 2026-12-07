@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "e04577e1fc761e0011cb0e205f0b064fe04f3b4a68db2364a6d6332ef298414a"
         "changelog" "0.2.57-771: a container starts from its image unless it declares rootfs persistent (ADR-0421 release B)"
     }
 
