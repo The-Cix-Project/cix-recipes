@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "0e689fa91c59d702dfee5ac46ec9ba0dd3f30822b5d32084ade9c2292ad9a654"
+        "artifact_sha256.probe-cix-compile-installer-tools" "dbfcae1f32f2788f3f0c793bdb04bdcceae7c37dd898bb8c5b71a0c024857b69"
+        "artifact_sha256.probe-cix-compile-cixd" "4146bbdfce9938d44c17026d1268591262bdcfb3f153e01160a0971b3ab5faac"
+        "artifact_sha256.probe-cix-compile-cixctl" "7a72eba35d367da9b0b7ad785db63405455fc657a544c1830879f0a4be5db6f3"
         "changelog" "0.2.57-908: compile probe of cix 2ace9908 (ephemeral is the default rootfs, ADR-0421 release B)."
     }
 
