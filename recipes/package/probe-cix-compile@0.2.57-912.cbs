@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "6ec24a8fad43e8487cccd21d844258c8832105f5a329f1249c854baa397404e5"
+        "artifact_sha256.probe-cix-compile-installer-tools" "690a93ca5fc1900dedab6a96ff5b0727d538994cb363de02260e886e53985c3f"
+        "artifact_sha256.probe-cix-compile-cixd" "9754f58176ede6648029401d9ef30604f9a47c24860a5e4d1b2dbf664a7989cf"
+        "artifact_sha256.probe-cix-compile-cixctl" "bba92a20151ec432577c1defe60cad09dca009e1389668ac485b23c75ec732c3"
         "changelog" "0.2.57-912: compile probe of cix f50b54a5 (ADR-0422 stage 2, with the test_api_surfaces fix)."
     }
 
