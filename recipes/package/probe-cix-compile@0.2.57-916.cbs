@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "f367ebc264be2c871ed4d580c9e6c5c01434b53cbebfa715e33bbf44d6941547"
+        "artifact_sha256.probe-cix-compile-installer-tools" "e98a357ae004d1d64fac226bf7ea5e7c0c0978bf9517680cfa2381bf09447a7d"
+        "artifact_sha256.probe-cix-compile-cixd" "a41f7b355dd736c09b4536979d8a2eaedf37fce578f8ca32f3f8ead1ab18850f"
+        "artifact_sha256.probe-cix-compile-cixctl" "9521a8d173d6e733f807c5344444d33a9239cf49e7d3d981b17e1b5cb5a55336"
         "changelog" "0.2.57-916: compile probe of cix f63da02c (0.2.57-776: gates, ntp/syslog, #792)."
     }
 
