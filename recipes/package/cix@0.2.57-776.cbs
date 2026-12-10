@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "e3a574b85c0dc7a16cf180fdcca681f46f935ac591728bafc969c3d7b5a2ae82"
+        "artifact_sha256.cix-installer-tools" "7fe8388d0051277275ebe0c1d9f851a8ab6b960c619b1e5decc13474fd7d250f"
+        "artifact_sha256.cixd" "37f0271655d8a52d5672da9a28f118b535969504efd60e105c54e9dbfab4a5b8"
         "artifact_sha256" "364697296ef7ef1574d426fed28987b2b6f7708b35e469964991a04296bf036d"
         "changelog" "0.2.57-776: a category-only re-apply skips the create check (#792); ntp and syslog generated; CLI gates hold generated families whole (ADR-0422)."
     }
