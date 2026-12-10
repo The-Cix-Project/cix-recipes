@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "364697296ef7ef1574d426fed28987b2b6f7708b35e469964991a04296bf036d"
         "changelog" "0.2.57-776: a category-only re-apply skips the create check (#792); ntp and syslog generated; CLI gates hold generated families whole (ADR-0422)."
     }
 
