@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "696eb1687fe39e7a48a8e83771ec45b7aca44050b9b0dd86df7ab217021fcdd3"
+        "artifact_sha256.cix-installer-tools" "44c98710d00878f0911d7bf52aadc6967544e16078ab2666f00d8a7be46dc3e9"
+        "artifact_sha256.cixd" "32d5283a3c8052e54af6fecbca53ffe76a07822099e1ad4e078df6b280ea95fb"
         "artifact_sha256" "04b452563b78e4c7bf97839a28bf09c13b290d167e8f52553654ebd29ef3d0a9"
         "changelog" "0.2.57-777: a re-apply can change a container's image (#794)."
     }
