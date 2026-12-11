@@ -1,0 +1,11 @@
+{
+  "image": "tuwunel",
+  "version": "1.0.1",
+  "notes": "1.0.0: Tuwunel, the Matrix homeserver (2026-11-30), built from source with every crate and git dependency declared (ADR-0400); RocksDB built in, io_uring through liburing. hibr is there for a console. Rolling throughout. A deployment supplies tuwunel.toml (server_name, database path on a volume, LDAP, registration) and runs /usr/bin/tuwunel. 1.0.1: ca-certificates, the public roots, so the server can reach public push gateways and federate over TLS; a deployment that also needs the platform CA joins the two at start.",
+  "packages": [
+    { "package": "glibc", "mode": "rolling", "version": "2.44-22" },
+    { "package": "ca-certificates", "mode": "rolling", "version": "2026.09.03-2" },
+    { "package": "tuwunel", "mode": "rolling", "version": "2.1.0-3" },
+    { "package": "hibr", "mode": "rolling", "version": "0.99.562-1" }
+  ]
+}
