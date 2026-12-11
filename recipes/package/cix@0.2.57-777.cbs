@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "04b452563b78e4c7bf97839a28bf09c13b290d167e8f52553654ebd29ef3d0a9"
         "changelog" "0.2.57-777: a re-apply can change a container's image (#794)."
     }
 
