@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "b9f95dff132f48a2fbbc7e694830a3d18169cb77345623686b207403912dd594"
+        "artifact_sha256.cix-installer-tools" "f4ef10a1d200c85ecad1c895e564acf168d676a7c6b2174aada2c31622bbd243"
+        "artifact_sha256.cixd" "faffd4f51a54bd4051ac72b9786c717c01aa7b5b933978f72cf40163de669e75"
         "artifact_sha256" "1b8aac057490b97e2734cc6b224e1ea381031abde19e7c77cc48106fcf760e82"
         "changelog" "0.3.0-1: the 0.3 line begins, and Cix is beta (ADR-0423)."
     }
