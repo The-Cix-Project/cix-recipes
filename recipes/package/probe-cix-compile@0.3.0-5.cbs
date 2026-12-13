@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "b0c9b8599dde3f72557a80052985a9ccb7b85491650eb60ffe125e224fcd25a6"
+        "artifact_sha256.probe-cix-compile-installer-tools" "4b3ce3e838fd241e67559118d4b4ce75f8a01d8d9ce8359a6bb66e009f60c4ec"
+        "artifact_sha256.probe-cix-compile-cixd" "513ea8d35c879bc42b0b5b52ee10b27cbf3f8a89d1792f91562fa34a4d823e00"
+        "artifact_sha256.probe-cix-compile-cixctl" "a2df75efe97c799a06cd44db9f78b8e363ec002cc8cbb888eb0ac6b2ebc37cba"
         "changelog" "0.3.0-5: compile probe of cix 2cddcd83 (#797: btrfs scrub, ADR-0424)."
     }
 
