@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "5e379350c8f71c76f08eccbbe826d11559b83364cc7ad25adb95fdbab77df3ac"
+        "artifact_sha256.probe-cix-compile-installer-tools" "8adeead018b57a469b7cd5b5fb2f961cfc1c73f46617ef5e1f7a80ce8a86d133"
+        "artifact_sha256.probe-cix-compile-cixd" "954ab31f951fb670318f569d5a3c78c772818a5ccc620b72bc9ee85369de9908"
+        "artifact_sha256.probe-cix-compile-cixctl" "60c760f0987a598b414176c6792ab3d829167e25e1161cd0ebbb67ce0522cf6d"
         "changelog" "0.3.0-2: compile probe of cix 3e30b0d3 (#797: btrfs error counters)."
     }
 
