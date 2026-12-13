@@ -1,0 +1,122 @@
+#
+# probe-scrubsrc 1 -- how the btrfs scrub ioctls behave in the kernel
+# the box runs (kernel@7.3.5-9's tarball and sha256), for ADR-0424
+# (#797): whether a cancel copies progress back, whether it cancels one
+# device or the filesystem, whether a call's progress counts restart at
+# zero, the errnos for nothing running and already running, and whether
+# the scrub loop answers a fatal signal.
+#
+# Every grep also matches "#include", which cannot miss in a C file, so
+# no grep ends the phase on no match. Nothing is compiled. The phase
+# fails at the end so the log is kept and nothing is published.
+#
+package "probe-scrubsrc" {
+    version "1"
+    release 1
+    format "cixpkg"
+
+    sources {
+        main "linux" {
+            url "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.5.tar.xz"
+            sha256 "8f293f83d54f0b7b9be56863ebc5e4ea79d73e530b4ae55c572be97ef39f0990"
+        }
+    }
+
+    requires {
+        build {
+            tool "bash"
+            tool "coreutils"
+            tool "grep"
+        }
+    }
+
+    metadata {
+        "changelog" "1: reads the btrfs scrub ioctls in 7.3.5 for ADR-0424 (#797)."
+    }
+
+    build {
+        run "grep" {
+            "-n"
+            "-A"
+            "45"
+            "-e"
+            "^static long btrfs_ioctl_scrub("
+            "-e"
+            "^static long btrfs_ioctl_scrub_cancel("
+            "-e"
+            "^static long btrfs_ioctl_scrub_progress("
+            "-e"
+            "#include <linux/kernel.h>"
+            "${src}/linux/linux-7.3.5/fs/btrfs/ioctl.c"
+        }
+        run "grep" {
+            "-n"
+            "-A"
+            "40"
+            "-e"
+            "^int btrfs_scrub_cancel("
+            "-e"
+            "^int btrfs_scrub_cancel_dev("
+            "-e"
+            "^int btrfs_scrub_progress("
+            "-e"
+            "#include <linux/blkdev.h>"
+            "${src}/linux/linux-7.3.5/fs/btrfs/scrub.c"
+        }
+        run "grep" {
+            "-n"
+            "-A"
+            "170"
+            "-e"
+            "^int btrfs_scrub_dev("
+            "-e"
+            "#include <linux/blkdev.h>"
+            "${src}/linux/linux-7.3.5/fs/btrfs/scrub.c"
+        }
+        run "grep" {
+            "-n"
+            "-B"
+            "3"
+            "-A"
+            "3"
+            "-e"
+            "fatal_signal_pending"
+            "-e"
+            "ECANCELED"
+            "-e"
+            "EINPROGRESS"
+            "-e"
+            "ENOTCONN"
+            "-e"
+            "last_physical"
+            "-e"
+            "#include <linux/blkdev.h>"
+            "${src}/linux/linux-7.3.5/fs/btrfs/scrub.c"
+        }
+        run "grep" {
+            "-n"
+            "-B"
+            "2"
+            "-A"
+            "28"
+            "-e"
+            "^struct btrfs_scrub_progress"
+            "-e"
+            "^struct btrfs_ioctl_scrub_args"
+            "-e"
+            "BTRFS_SCRUB_READONLY"
+            "-e"
+            "BTRFS_IOC_SCRUB"
+            "-e"
+            "#include <linux/types.h>"
+            "${src}/linux/linux-7.3.5/include/uapi/linux/btrfs.h"
+        }
+        run "false" {
+        }
+    }
+
+    install {
+        mkdir "${dest}/usr/share/probe-scrubsrc" parents
+        write "${dest}/usr/share/probe-scrubsrc/probe" "${version}-${release}\n"
+    }
+}
