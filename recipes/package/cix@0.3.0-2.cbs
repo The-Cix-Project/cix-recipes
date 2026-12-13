@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "1b0f7d4fc58705bc8ab65d61ee7005f09df7122633e9d4fa6cbc44e2bdb8d444"
+        "artifact_sha256.cix-installer-tools" "622f574b289d0dc29a885385f97abf4da9367a842cc7a12f13ee342e84dcd950"
+        "artifact_sha256.cixd" "812342553d600d5cc4867321ab50baa2587a210145981cf76a8ae5ac02742009"
         "artifact_sha256" "ffefd94513eff9ed5f42a508beddeff99a75b1a1c1bf3328251e2fd8903cdc68"
         "changelog" "0.3.0-2: a btrfs device's error counters on its storage record (#797)."
     }
