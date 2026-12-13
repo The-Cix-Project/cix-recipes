@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "1b8aac057490b97e2734cc6b224e1ea381031abde19e7c77cc48106fcf760e82"
         "changelog" "0.3.0-1: the 0.3 line begins, and Cix is beta (ADR-0423)."
     }
 
