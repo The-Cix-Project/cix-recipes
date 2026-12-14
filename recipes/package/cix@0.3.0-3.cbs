@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "8ca465a64d9c17dd404248a34bd1006710cf7e3bbc750499db6586c2f2678cc0"
+        "artifact_sha256.cix-installer-tools" "f339e8c3e58f22be23f2e5f76e55c6f193b48d8d941597e60d54bf761293d2f8"
+        "artifact_sha256.cixd" "532951e3c3e4f95fe8aa23bd855bbaa5d98e411c5875d4fb3a47a90fea0c6a91"
         "artifact_sha256" "4726282abec855b61d828c3e2196b776e564fa8d791304d2326ef8b13d822743"
         "changelog" "0.3.0-3: a btrfs device can be scrubbed, and a scrub pauses for an in-place switch (#797, ADR-0424)."
     }
