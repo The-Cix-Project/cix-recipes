@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "3239c08ed03a4d2bc3fc0d75f364caefd7cb0342f8413ecff5c73ff58241baa5"
+        "artifact_sha256.cix-installer-tools" "c584c6cfa0fbe5b813d61ea47bffd0a5a29087ec59a1a9f9e87355b57ba641c4"
+        "artifact_sha256.cixd" "fabe06809c92be6288b3bcf0221fc8cef6c2a30f7982aeff189836471592029c"
         "artifact_sha256" "d056c2b81b8d32b2944301dea5aa22e5e494eb5a53540f4586ee5296d2529e14"
         "changelog" "0.3.0-4: a deployment is refused only by its own collection's reserved names, and a sync logs what it refused (#800)."
     }
