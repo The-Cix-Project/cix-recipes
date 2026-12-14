@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "4726282abec855b61d828c3e2196b776e564fa8d791304d2326ef8b13d822743"
         "changelog" "0.3.0-3: a btrfs device can be scrubbed, and a scrub pauses for an in-place switch (#797, ADR-0424)."
     }
 
