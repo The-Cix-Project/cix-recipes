@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "d056c2b81b8d32b2944301dea5aa22e5e494eb5a53540f4586ee5296d2529e14"
         "changelog" "0.3.0-4: a deployment is refused only by its own collection's reserved names, and a sync logs what it refused (#800)."
     }
 
