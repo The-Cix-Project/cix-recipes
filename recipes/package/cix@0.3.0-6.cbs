@@ -287,6 +287,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "9962e9040d8f68f8f41045f62da1307665db9e775a63f1c922ca83b5a4be124b"
+        "artifact_sha256.cix-installer-tools" "d915166f0577a492a7e8445493500a2a47becb1ba287bbdfc9801d62aa022111"
+        "artifact_sha256.cixd" "e8f3c9068e55c51f31ab3579a53aea48147eb2dcbec556c37d38f0b40497f873"
         "artifact_sha256" "3f2a1dbfe7dc568072fec13c6619c3c07dafe7fd1823e1ccaa3f2e0d6ba40483"
         "changelog" "0.3.0-6: the backup schedule announces itself, so selftest test_backup_config passes (#815); the kernel pipeline takes the channel of the kernel policy (#814)."
     }
