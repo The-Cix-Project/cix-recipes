@@ -287,7 +287,7 @@ package "cix" {
     }
 
     metadata {
-        "changelog" "0.3.0-6: the backup schedule announces itself, so selftest test_backup_config passes (#815); the kernel pipeline takes the channel of the kernel policy (#814). 0.3.0-5: pkg fetch resumes a non-resumable source from byte 0 instead of failing forever after one interrupted download (#807); the bare-name grant rule is pinned in a test and the teardown rename measured with dummy devices (#805); host veths no longer leak on inner-border and a container whose pid reuses one of their names is no longer refused (#795); backups run and the backup disk keeps its role across a reboot (#811)."
+        "changelog" "0.3.0-6: the backup schedule announces itself, so selftest test_backup_config passes (#815); the kernel pipeline takes the channel of the kernel policy (#814)."
     }
 
     # The selftest creates real containers, so the build container
