@@ -1,0 +1,51 @@
+#
+# probe-recipe-gates -- runs cix-recipes' own `make test` (the content
+# gates: test_recipe_hygiene, test_toolchain_policy, secrets) on a Cix
+# host, against the corpus at one commit (cix#628). THE SANDBOX RULE:
+# nothing compiles in the dev sandbox, and nothing else runs them.
+#
+# The build ends in a deliberate `false` so the gates' output is read
+# from the retained build log; nothing is published.
+#
+package "probe-recipe-gates" {
+    version "1"
+    release 12
+    format "cixpkg"
+
+    sources {
+        main "recipes" {
+            url "https://github.com/The-Cix-Project/cix-recipes/archive/9532585571be482054cc1fcf4190c8ce959a1314.tar.gz"
+            sha256 "5eee91ea7a06add3ee530196a6659bfe1bd52dd1ef8c3a8a18a9b24d91744dc4"
+        }
+    }
+
+    requires {
+        build {
+            tool "bash"
+            tool "coreutils"
+            tool "make"
+            tool "tcc"
+            tool "linux-headers"
+            tool "grep"
+            tool "sed"
+        }
+    }
+
+    metadata {
+        "changelog" "12: runs make test, test_release_source included, at cix-recipes 95325855."
+    }
+
+    build {
+        cd "${src}/recipes/cix-recipes-9532585571be482054cc1fcf4190c8ce959a1314" {
+            run "make" {
+                "test"
+            }
+        }
+        run "false" {
+        }
+    }
+
+    install {
+        mkdir "${dest}/usr/share/probe-recipe-gates" parents
+    }
+}
