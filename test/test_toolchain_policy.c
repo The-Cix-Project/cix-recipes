@@ -67,6 +67,16 @@ static const char *const g_gcc_recipes[] = {
 	"openssl", "ovmf", "perl", "pixman", "probe-edk2-build", "probe-go-race", "python",
 	"qemu", "util-linux",
 	/*
+	 * Added 2026-12-20 (#8): 25 packages already on main that declare
+	 * gcc under ADR-0226 and had not been listed, so the count read 41
+	 * while the corpus held 66. Listed here so the set is visible again.
+	 */
+	"clang", "curl-impersonate", "gnupg", "granian", "libassuan", "libgcrypt",
+	"libgpg-error", "libksba", "libsodium", "liburing", "libuuid", "libxslt",
+	"lighttpd", "llvm", "mrustc", "npth", "nss-pam-ldapd", "openldap-client",
+	"postgresql", "probe-dnsmasq-gcc", "pydantic-core", "rust", "searxng",
+	"tuwunel", "vaultwarden",
+	/*
 	 * quickjs: a JS engine's Makefile adds -fwrapv unconditionally --
 	 * its signed-overflow behaviour is load-bearing for JavaScript's
 	 * integer semantics -- and TCC does not implement it. Build-only,
