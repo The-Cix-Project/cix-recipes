@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "cf1284719d66ff28ac474e90f6748adf3dfad96c1a6be208f0a5dc2027182ce6"
+        "artifact_sha256.cix-installer-tools" "b8b9f81886f5ffb377d1484b6389236455a7325e01d70bcfd74db9d12bbafa3f"
+        "artifact_sha256.cixd" "dd3a10d084caeb5f8063d688d6ed55f88f89fa072ece3c06dff37f3ad6628145"
         "artifact_sha256" "4cfd49893bfce72ac4748f57c1e453de011b89c8af729160366cf89a80d877a9"
         "changelog" "0.3.0-8: a dashboard button drawn before the page knew its session is enabled once the session may use it, a field's help skips the reference its description opens with, and a group a login list names is refused with where that setting is (#819)."
     }
