@@ -116,6 +116,7 @@ package "gcc" {
     }
 
     metadata {
+        "artifact_sha256" "28eb55396a44724cff621469676fa1ca22d8e307ff0f1a9cdc70f2702513f594"
         "changelog" "16.2.0-23: builds libsanitizer (no --disable-libsanitizer). New output gcc-sanitizers: libasan, liblsan, libubsan and libtsan in /usr/lib with their .so links, for test images that run -fsanitize builds (hibr-intelligence#75). gcc keeps the sanitizer headers and does not require it; gcc-libs is unchanged."
     }
 
