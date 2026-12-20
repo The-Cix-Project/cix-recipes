@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "78fab345c674ff347675032c7b3a34ddbda7008517a6ebd4f6315aace246910f"
         "changelog" "0.3.0-7: one source's cached or partial download can be dropped (#808), a port that belongs to nothing can be removed from a network (#803), and the held half of a device snapshot is a tested builder (#793)."
     }
 
