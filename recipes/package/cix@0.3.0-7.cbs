@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "97ea4ac2cb035070511b2eb7cbdfe92d899aced95afd5fab5b34043029f731d0"
+        "artifact_sha256.cix-installer-tools" "ab7995faaa8ef0d1e8d3e3df947b0def4482423d4464fdfac5b1296d9dc6e5f6"
+        "artifact_sha256.cixd" "2f48d7c65caed32b84922091441a9a63e7980b36bebc4460e21bc4ea2779c330"
         "artifact_sha256" "78fab345c674ff347675032c7b3a34ddbda7008517a6ebd4f6315aace246910f"
         "changelog" "0.3.0-7: one source's cached or partial download can be dropped (#808), a port that belongs to nothing can be removed from a network (#803), and the held half of a device snapshot is a tested builder (#793)."
     }
