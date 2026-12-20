@@ -22,7 +22,7 @@ BUILD := build
 # shell recipes only -- the artifact comment above pkg_artifact_sha256=
 # and command substitution in pkg_* values -- and none exist since cix
 # ADR-0329. Its credential scan was a narrower copy of `secrets` below.
-TESTS := $(BUILD)/test_toolchain_policy
+TESTS := $(BUILD)/test_toolchain_policy $(BUILD)/test_release_source
 
 .PHONY: all test clean
 all: $(TESTS)
