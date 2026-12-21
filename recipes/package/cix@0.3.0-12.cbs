@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "12449dd1c9c478ecae4ca83600d3198899a75d2b166b64f6368b30eaa499e93a"
         "changelog" "0.3.0-12: the networks config section applies; a changed subnet, prefix or address, or a removal the delete would refuse, is blocked in the plan (ADR-0419)"
     }
 
