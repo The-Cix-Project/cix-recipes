@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "4e0bc89e7c7045ed703467c1d41236dd94147051aea0dd6ca373c1dda132a3cf"
+        "artifact_sha256.cix-installer-tools" "9d33f8946c256134021dfe76f0fb088989c0db390498bdfbda16d8e7c9d8f9a3"
+        "artifact_sha256.cixd" "7ed689cc3f78b425f6943e791996d83afc8427281f98033086b477ae3ba55f94"
         "artifact_sha256" "9489a0043ce09615029f7ee348c021b782cdacab8add65d84888e8a7493f53cd"
         "changelog" "0.3.0-10: the routes config section is the kept routes and applies, a route removal that would cut off its caller is refused unless forced (POST /v1/config?force=true for an apply), and a destination keeps a route per gateway (ADR-0419, #823)"
     }
