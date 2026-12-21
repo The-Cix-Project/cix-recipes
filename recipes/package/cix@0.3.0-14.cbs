@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "36690b18cf591e1cc8917065d318796134af50bab2822e3707ce72f0fe8bc138"
+        "artifact_sha256.cix-installer-tools" "e4cad98d159054338eed12402c168985a3967b9f52e213d902d7dbef6f455131"
+        "artifact_sha256.cixd" "bd609a8ec2f62bee87a81da07c01d9bfc6e0ef70723741a02b288688ff85a386"
         "artifact_sha256" "6948192a89ef2826aa9f101809e0825029be3a25a8500a54cde8c9a61ac109d3"
         "changelog" "0.3.0-14: ldap_users is a declared config section (password_set, the last-holder check at plan); a kept route reports in_use from a kernel route lookup (ADR-0419, #824)"
     }
