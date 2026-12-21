@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "d9881cc1e1d4de7984cb0e5ce5f39c8cdc57a871a1b5d1093893569156d5b78e"
+        "artifact_sha256.cix-installer-tools" "6ce4f3b8019a4afe3f0301c7782f25df92d8d904b808a0dd3afca1ce8c773fc4"
+        "artifact_sha256.cixd" "e3804fd6be22f48081b8e50b231f777e691cdae067b5ddcf5829ee6218541466"
         "artifact_sha256" "6bb86ff8f1a9a845730cd554a5932d48c95f642ed7636329ed2b4b42b58fd93b"
         "changelog" "0.3.0-13: DHCP config sections apply (dhcp_ranges, dhcp_reservations); the range PUT clears with null and refuses an unparseable address (ADR-0419)"
     }
