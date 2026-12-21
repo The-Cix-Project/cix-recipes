@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "4b43fb5f1570ea60fe5f9e527be8893871f65607c615a850fe8493ecab37a038"
+        "artifact_sha256.cix-installer-tools" "325deb241a0225c34d512af8fcbaccec8cd6d9810362e87cb07b39b44ed8f60a"
+        "artifact_sha256.cixd" "9d16d0352d79ad474d978366a1ecb5d2a2e8d7502bf0e37e74c7053e094a3a02"
         "artifact_sha256" "12449dd1c9c478ecae4ca83600d3198899a75d2b166b64f6368b30eaa499e93a"
         "changelog" "0.3.0-12: the networks config section applies; a changed subnet, prefix or address, or a removal the delete would refuse, is blocked in the plan (ADR-0419)"
     }
