@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "3227c4195ab458aa5c0d1971701015fdfe69df5e6d48060b0f735b82cd0090f1"
         "changelog" "0.3.0-9: cixctl help answers for every command and pkg hostbuild --deploy is gone (#820, #821, #822); every config section is declared or state, and a secret is named in the schema (ADR-0419 stage 2)."
     }
 
