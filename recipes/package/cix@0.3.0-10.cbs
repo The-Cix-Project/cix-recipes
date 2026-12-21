@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "9489a0043ce09615029f7ee348c021b782cdacab8add65d84888e8a7493f53cd"
         "changelog" "0.3.0-10: the routes config section is the kept routes and applies, a route removal that would cut off its caller is refused unless forced (POST /v1/config?force=true for an apply), and a destination keeps a route per gateway (ADR-0419, #823)"
     }
 
