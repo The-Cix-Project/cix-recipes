@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "2c943a62425824c16bf4bb5306b03ae84f758c38a1580ed73cb5e2f944fc0486"
+        "artifact_sha256.cix-installer-tools" "37c6b8fdfdf160acddc4f457c616ae9ee20e0d048a045d5955430d01e9368833"
+        "artifact_sha256.cixd" "d98f0d53d300f52e44d39eec130bcdf44ae73cef86c5aa48c3fc1a09aa8e83a3"
         "artifact_sha256" "e6ef0d1aa3fb55b0f9adf8ff46d827dd410c0939064dd2947699833a33d3b692"
         "changelog" "0.3.0-16: each process stages a recipe under its own name, so a sync and a publish no longer overwrite each other (#825)"
     }
