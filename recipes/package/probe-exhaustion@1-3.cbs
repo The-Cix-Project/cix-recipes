@@ -35,6 +35,7 @@ package "probe-exhaustion" {
     }
 
     metadata {
+        "artifact_sha256" "555bd2163a8173fb33b4382469fc8ad8359cf455c5f4db920ca36b4f5c747a86"
         "changelog" "1: the first measurement."
     }
 
