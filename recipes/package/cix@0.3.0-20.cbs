@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "99fbab3f03494d6d2e7c0f115fc4c3ac67a5ade81d32cca48d5841730cb2192b"
+        "artifact_sha256.cix-installer-tools" "9f5ff7f7ebf259e041eaa155fde81c48d879b47326a71bbdcbc6b0dd90dba6d4"
+        "artifact_sha256.cixd" "d42af96359d422aa921ac3bd4bbcd0c14d56f7764af43f5e15f53384d04e2ff1"
         "artifact_sha256" "c482eb7099fdb41cb1704927311f2a2c03b334bb29e756047808295054aba28f"
         "changelog" "0.3.0-20: a cached install closes its build log and output pipe (#810); kernel.pid_max is raised from the kernel default (#826)"
     }
