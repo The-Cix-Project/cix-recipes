@@ -1,0 +1,70 @@
+# Measures what cixd spends descriptors on, and how it behaves when
+# processes or descriptors run out (cix#810). It starts its own cixd.
+package "probe-exhaustion" {
+    version "1"
+    release 5
+    format "cixpkg"
+
+    license "GPL-3.0-or-later"
+
+    sources {
+        main "cix" {
+            url "https://github.com/The-Cix-Project/cix/archive/4890565ad765c1fa52dbe5ec5f30eadbc4008bd9.tar.gz"
+            sha256 "9129036d13b98977242ca7f21aa313cffc892965739550b2c297216b63f47556"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "binutils"
+            tool "openssl"
+            tool "libarchive"
+            tool "curl"
+            tool "cbs"
+            tool "btrfs-progs"
+            tool "util-linux"
+            tool "ca-certificates"
+        }
+    }
+
+    metadata {
+        "changelog" "1-5: test_headroom and its neighbours, of the #810 fix."
+    }
+
+    capability "CAP_SYS_ADMIN"
+
+    build {
+        cd "${src}/cix/cix-4890565ad765c1fa52dbe5ec5f30eadbc4008bd9" {
+            mkdir "${build}/tmp" parents
+            run "make" {
+                "build/cix-init"
+                "build/cixd"
+                "build/daemon_child"
+                "build/test_headroom"
+                "build/test_stallwatch_steps"
+                "build/test_slow_client"
+                "build/test_docindex"
+            }
+            run "build/test_docindex" {}
+            run "build/test_stallwatch_steps" {}
+            run "build/test_slow_client" {
+                env "TMPDIR" = "${build}/tmp"
+            }
+            run "build/test_headroom" {
+                env "TMPDIR" = "${build}/tmp"
+            }
+        }
+    }
+
+    install {
+        mkdir "${dest}/usr/share/probe-exhaustion" parents
+        copy "${src}/cix/cix-4890565ad765c1fa52dbe5ec5f30eadbc4008bd9/LICENSE" to "${dest}/usr/share/probe-exhaustion/LICENSE"
+    }
+}
