@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "e6ef0d1aa3fb55b0f9adf8ff46d827dd410c0939064dd2947699833a33d3b692"
         "changelog" "0.3.0-16: each process stages a recipe under its own name, so a sync and a publish no longer overwrite each other (#825)"
     }
 
