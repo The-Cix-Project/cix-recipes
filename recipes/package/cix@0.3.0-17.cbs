@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "eb1237a13b6a3dc683aef33f48f4112b6d5e1111164cff8b4f27cf3fd45e18f9"
+        "artifact_sha256.cix-installer-tools" "7c5d7d0d034af160e13efd8c99feaffb7c7f9cd483f534a4892a275a858c9f06"
+        "artifact_sha256.cixd" "85e71321631d06789efef24f4b7205949414ec667508bb56ba23f6a61b78d8df"
         "artifact_sha256" "8fb2067b8d30bff647b48b677f500be72855b4776300eac619b36fdb52f4aa28"
         "changelog" "0.3.0-17: a held interface keeps its record when another card takes its name; the re-apply check is tested with a held device (#793, #817)"
     }
