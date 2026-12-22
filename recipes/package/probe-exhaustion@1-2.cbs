@@ -1,0 +1,62 @@
+# Measures what cixd spends descriptors on, and how it behaves when
+# processes or descriptors run out (cix#810). It starts its own cixd.
+package "probe-exhaustion" {
+    version "1"
+    release 2
+    format "cixpkg"
+
+    license "GPL-3.0-or-later"
+
+    sources {
+        main "cix" {
+            url "https://github.com/The-Cix-Project/cix/archive/080ff016625f2a3f6fca4e7ed1c1c3639198dbba.tar.gz"
+            sha256 "5ddb3d0fb31ef9fee2c4f8cb5bcb57ae6b45a5fe46cd086b3843077962f7dc83"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "binutils"
+            tool "openssl"
+            tool "libarchive"
+            tool "curl"
+            tool "cbs"
+            tool "btrfs-progs"
+            tool "util-linux"
+            tool "ca-certificates"
+        }
+    }
+
+    metadata {
+        "changelog" "1: the first measurement."
+    }
+
+    capability "CAP_SYS_ADMIN"
+
+    build {
+        cd "${src}/cix/cix-080ff016625f2a3f6fca4e7ed1c1c3639198dbba" {
+            mkdir "${build}/tmp" parents
+            run "make" {
+                "build/cix-init"
+                "build/cixd"
+                "build/daemon_child"
+                "build/test_exhaustion"
+            }
+            run "build/test_exhaustion" {
+                env "TMPDIR" = "${build}/tmp"
+            }
+        }
+    }
+
+    install {
+        mkdir "${dest}/usr/share/probe-exhaustion" parents
+        copy "${src}/cix/cix-080ff016625f2a3f6fca4e7ed1c1c3639198dbba/LICENSE" to "${dest}/usr/share/probe-exhaustion/LICENSE"
+    }
+}
