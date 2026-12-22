@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "50133e59d414c7d47f20ddde444e4f67e462a782bac7ee8e777ffa80fb0ecd9b"
         "changelog" "0.3.0-18: cixd short of descriptors refuses clients and never spins; host stats carry headroom (#810, ADR-0427)"
     }
 
