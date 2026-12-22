@@ -35,6 +35,7 @@ package "probe-exhaustion" {
     }
 
     metadata {
+        "artifact_sha256" "8dc18e4c4a9afe51b52c8eb45b1b3783d04f74b4c868ec5622b1f2f38b860d19"
         "changelog" "1-6: what each kind of restart leaves open."
     }
 
