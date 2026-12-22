@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "c482eb7099fdb41cb1704927311f2a2c03b334bb29e756047808295054aba28f"
         "changelog" "0.3.0-20: a cached install closes its build log and output pipe (#810); kernel.pid_max is raised from the kernel default (#826)"
     }
 
