@@ -35,6 +35,7 @@ package "probe-exhaustion" {
     }
 
     metadata {
+        "artifact_sha256" "1dbfff5803985f074c3508043b4f1290ce96c1b2183b0877b0f180b9e9c56756"
         "changelog" "1-5: test_headroom and its neighbours, of the #810 fix."
     }
 
