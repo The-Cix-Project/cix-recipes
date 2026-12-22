@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "0a116554860f6c82afb53ad793fecc3799da8821a0e05ff54932afd0f829d5f9"
+        "artifact_sha256.cix-installer-tools" "64944e8f54bcb493d28d4e1f704ba5f06d2f8a2f3a9d8ffd85d94bd4fa4ce1b2"
+        "artifact_sha256.cixd" "f01cf4f682e63efd91a608c8dad78cd111ae78cec543756e2f0d270bc33c4b52"
         "artifact_sha256" "f0f7b72b601c11b97371f1fb7b04080eeb88bafde8ca2a8bd0e34d7b9701308c"
         "changelog" "0.3.0-15: a follower that is down when its image moves is rolled, watched and gone back from; every automatic start asks the bad marks first (#798)"
     }
