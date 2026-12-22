@@ -1,0 +1,78 @@
+# Runs cix's two device-grant tests with their output visible, and then
+# proves test_devicegrant detects the fault it was written for by putting
+# the fault back.
+package "probe-devgrant" {
+    version "1"
+    release 1
+    format "cixpkg"
+
+    license "GPL-3.0-or-later"
+
+    sources {
+        main "cix" {
+            url "https://github.com/The-Cix-Project/cix/archive/629abb0ce29d688ba97b6905b9fb62e6629a7f7d.tar.gz"
+            sha256 "84045d3205bcf69b3772e1c58c3261b3477461850116994668bfc2ef8a1b3ca6"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "binutils"
+            tool "openssl"
+            tool "libarchive"
+            tool "curl"
+            tool "cbs"
+            tool "btrfs-progs"
+            tool "util-linux"
+            tool "ca-certificates"
+        }
+    }
+
+    metadata {
+        "changelog" "1: test_devicegrant and test_device_hotplug of cix 629abb0c."
+    }
+
+    capability "CAP_SYS_ADMIN"
+
+    build {
+        cd "${src}/cix/cix-629abb0ce29d688ba97b6905b9fb62e6629a7f7d" {
+            mkdir "${build}/tmp" parents
+            run "make" {
+                "build/cix-init"
+                "build/cixd"
+                "build/daemon_child"
+                "build/test_devicegrant"
+                "build/test_device_hotplug"
+            }
+            run "build/test_devicegrant" {}
+            run "build/test_device_hotplug" {
+                env "TMPDIR" = "${build}/tmp"
+            }
+        }
+        replace "${src}/cix/cix-629abb0ce29d688ba97b6905b9fb62e6629a7f7d/daemon/src/devicegrantbuild.c" {
+            from "strcasecmp(s->recs[idx].mac, mac) != 0)"
+            to "strcasecmp(s->recs[idx].mac, mac) > 1000)"
+            exactly 1
+        }
+        cd "${src}/cix/cix-629abb0ce29d688ba97b6905b9fb62e6629a7f7d" {
+            run "make" {
+                "build/test_devicegrant"
+            }
+            run "build/test_devicegrant" {
+                expect exit 1
+            }
+        }
+    }
+
+    install {
+        mkdir "${dest}/usr/share/probe-devgrant" parents
+        copy "${src}/cix/cix-629abb0ce29d688ba97b6905b9fb62e6629a7f7d/LICENSE" to "${dest}/usr/share/probe-devgrant/LICENSE"
+    }
+}
