@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "85a9f877170993050637ed9ba382e7fe3a47efb675e5453a4142f1512ed54665"
+        "artifact_sha256.cix-installer-tools" "03d2411e706091b24d7d506a705d79f33a55e855992e09dad363940c1d0a92ad"
+        "artifact_sha256.cixd" "33c13e7a8924c2d10c182aad8ed269e6fc199df0f52a8b7b892eac36b1b9688a"
         "artifact_sha256" "50133e59d414c7d47f20ddde444e4f67e462a782bac7ee8e777ffa80fb0ecd9b"
         "changelog" "0.3.0-18: cixd short of descriptors refuses clients and never spins; host stats carry headroom (#810, ADR-0427)"
     }
