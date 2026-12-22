@@ -36,6 +36,7 @@ package "probe-devgrant" {
     }
 
     metadata {
+        "artifact_sha256" "84b68c3c1ee3086ad8e11eb78eeb7f4a77345ef4c7dc69f251fd1291930fd703"
         "changelog" "1: test_devicegrant and test_device_hotplug of cix 629abb0c."
     }
 
