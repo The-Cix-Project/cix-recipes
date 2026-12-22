@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "8fb2067b8d30bff647b48b677f500be72855b4776300eac619b36fdb52f4aa28"
         "changelog" "0.3.0-17: a held interface keeps its record when another card takes its name; the re-apply check is tested with a held device (#793, #817)"
     }
 
