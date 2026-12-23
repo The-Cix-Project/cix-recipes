@@ -59,6 +59,7 @@ package "libksba" {
     }
 
     metadata {
+        "artifact_sha256" "e37902476c0b5913c8ac6466279ff397284922922f1bbdb62cdff74f67a8b8b4"
         "artifact_sha256.libksba-dev" "56b4d405cce656b955e584b3bd1f512438b1165d06382617b7b8977a67e8b4d3"
         "changelog" "1.9.2-1: libksba 1.9.2, sha256 c7e7cf0fa8c556bcd80758bf2dc842bc023fd07461ea684789029db4252c1122, verified by detached signature: https://gnupg.org/ftp/gcrypt/libksba/libksba-1.9.2.tar.bz2.sig, verified under key 6DAA6E64A76D2840571B4902528897B826403ADA at 2026-12-23T18:33:24Z. Written by cixd from 1.9.1-1 (ADR-0323)."
     }
