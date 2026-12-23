@@ -35,6 +35,7 @@ package "probe-exhaustion" {
     }
 
     metadata {
+        "artifact_sha256" "7a00f06c58e6ca0ad882d5afe095c1cce41219870ed532368ef3ee267c8bd0d4"
         "changelog" "1-14: how two copies of a recipe relate (cix#828)."
     }
 
