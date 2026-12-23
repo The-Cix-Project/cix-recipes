@@ -69,6 +69,7 @@ package "btrfs-progs" {
     }
 
     metadata {
+        "artifact_sha256" "684358b5e2c3a518df3bfe49eaf59d387b629d9b47df210cb1e2c99f2430114f"
         "changelog" "7.3-1: btrfs-progs 7.3, sha256 d37b63403d25fe025704c758e6a3da0979ae50c30c5f02aa78e4410e7b346e3a, verified by signed checksums: btrfs-progs-v7.3.tar.xz in https://www.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/sha256sums.asc, verified under key B8868C80BA62A1FFFAF5FDA9632D3A06589DA6B1 at 2026-12-23T13:07:43Z. Written by cixd from 7.1-13 (ADR-0323)."
     }
 
