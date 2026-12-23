@@ -1,0 +1,77 @@
+# Measures what cixd spends descriptors on, and how it behaves when
+# processes or descriptors run out (cix#810). It starts its own cixd.
+package "probe-exhaustion" {
+    version "1"
+    release 9
+    format "cixpkg"
+
+    license "GPL-3.0-or-later"
+
+    sources {
+        main "cix" {
+            url "https://github.com/The-Cix-Project/cix/archive/463af0a843d5476677adebf5cf227ff9359e6f9f.tar.gz"
+            sha256 "f05f7ae44970dc9aebb8693743bc9b3a85d2f6fe8775efe73a5ca0052e4f83a7"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "binutils"
+            tool "openssl"
+            tool "libarchive"
+            tool "curl"
+            tool "cbs"
+            tool "btrfs-progs"
+            tool "util-linux"
+            tool "ca-certificates"
+        }
+    }
+
+    metadata {
+        "changelog" "1-7: a container port that outlives its container (cix#827)."
+    }
+
+    capability "CAP_SYS_ADMIN"
+
+    build {
+        cd "${src}/cix/cix-463af0a843d5476677adebf5cf227ff9359e6f9f" {
+            mkdir "${build}/tmp" parents
+            run "make" {
+                "build/cix-init"
+                "build/cixd"
+                "build/handoff_child"
+                "build/test_port_handoff"
+            }
+            run "build/test_port_handoff" {
+                env "TMPDIR" = "${build}/tmp"
+            }
+        }
+        # The control: with nothing announced, the quiet check must fail.
+        replace "${src}/cix/cix-463af0a843d5476677adebf5cf227ff9359e6f9f/src/container_net.c" {
+            from "write(fd, \"1\", 1) != 1"
+            to "write(fd, \"0\", 1) != 1"
+            exactly 1
+        }
+        cd "${src}/cix/cix-463af0a843d5476677adebf5cf227ff9359e6f9f" {
+            run "make" {
+                "build/cixd"
+            }
+            run "build/test_port_handoff" {
+                expect exit 1
+                env "TMPDIR" = "${build}/tmp"
+            }
+        }
+    }
+
+    install {
+        mkdir "${dest}/usr/share/probe-exhaustion" parents
+        copy "${src}/cix/cix-463af0a843d5476677adebf5cf227ff9359e6f9f/LICENSE" to "${dest}/usr/share/probe-exhaustion/LICENSE"
+    }
+}
