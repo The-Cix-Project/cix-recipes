@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "725a42acb70139607d8dfdbbcfa27280a0e2d4867ea2d69c056e790a0a7e4c94"
+        "artifact_sha256.cix-installer-tools" "15da6b0acac8bf7fcac48781ed1bbc0ea676a184e005c5755e7c581a1da8bb77"
+        "artifact_sha256.cixd" "33b0acab9a1646c4584112148bad0d94133d293cffb52a834c6c7af37e79e9ab"
         "artifact_sha256" "51478496803bab0b9f2cd60d74f1898044ce5f2d7251e911e8760579912aab5e"
         "changelog" "0.3.0-29: a container is never given somebody else's directory account (#835, ADR-0429), and its own keeps its fields at a restart (#834)."
     }
