@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "f5790a4e822c4b93be8d1b037ee36e895509fdf2a58b3d0532e7a72a84a5ff75"
+        "artifact_sha256.cix-installer-tools" "41ff20575d7d23eb48998e60ea352e2305283842a13f620b00fd76fa670e88eb"
+        "artifact_sha256.cixd" "3f1e295ea5fb94b0ec1f77d697b18bbe288ce7c4a2c7349135cb08b424c1f1fc"
         "artifact_sha256" "ebf91c9150af6083fbe5b7054723652dcfc7e7cc3b711aad6c49792063dc403b"
         "changelog" "0.3.0-21: a container's network port goes when it exits, and a new one announces its address (#827)"
     }
