@@ -1,0 +1,62 @@
+# Measures what cixd spends descriptors on, and how it behaves when
+# processes or descriptors run out (cix#810). It starts its own cixd.
+package "probe-exhaustion" {
+    version "1"
+    release 7
+    format "cixpkg"
+
+    license "GPL-3.0-or-later"
+
+    sources {
+        main "cix" {
+            url "https://github.com/The-Cix-Project/cix/archive/fda296ba6f706b340cb1e0aa6b386aff7d50233b.tar.gz"
+            sha256 "507711879237ec50ed07fc355619c65efbc2a6119b0081ba625af82e7da8ec88"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "binutils"
+            tool "openssl"
+            tool "libarchive"
+            tool "curl"
+            tool "cbs"
+            tool "btrfs-progs"
+            tool "util-linux"
+            tool "ca-certificates"
+        }
+    }
+
+    metadata {
+        "changelog" "1-7: a container port that outlives its container (cix#827)."
+    }
+
+    capability "CAP_SYS_ADMIN"
+
+    build {
+        cd "${src}/cix/cix-fda296ba6f706b340cb1e0aa6b386aff7d50233b" {
+            mkdir "${build}/tmp" parents
+            run "make" {
+                "build/cix-init"
+                "build/cixd"
+                "build/handoff_child"
+                "build/test_port_handoff"
+            }
+            run "build/test_port_handoff" {
+                env "TMPDIR" = "${build}/tmp"
+            }
+        }
+    }
+
+    install {
+        mkdir "${dest}/usr/share/probe-exhaustion" parents
+        copy "${src}/cix/cix-fda296ba6f706b340cb1e0aa6b386aff7d50233b/LICENSE" to "${dest}/usr/share/probe-exhaustion/LICENSE"
+    }
+}
