@@ -1,0 +1,119 @@
+# libxml2 -- the XML parser. First consumer: lighttpd's mod_webdav,
+# which parses PROPFIND/PROPPATCH/LOCK request bodies with it (the nas
+# container, the owner's request of 2026-11-22). Built with tcc, without
+# Python bindings, ICU or lzma: none of them is needed to parse a WebDAV
+# body. sha256 measured on gibsson-1 by probe-cix-tarball@873-1.
+#
+# Outputs as ADR-0371 asks of a library: the main package carries the
+# shared library only; libxml2-dev the headers, pkg-config/cmake files
+# and xml2-config; libxml2-tools xmllint and xmlcatalog.
+package "libxml2" {
+    version "2.14.6"
+    release 1
+    format "cixpkg"
+    license "MIT"
+
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "http-index" {
+        line "2.14"
+        source "https://download.gnome.org/sources/libxml2/2.14/libxml2-{version}.tar.xz"
+        verify origin
+    }
+
+    sources {
+        main "libxml2" {
+            url "https://download.gnome.org/sources/libxml2/2.14/libxml2-2.14.6.tar.xz"
+            sha256 "7ce458a0affeb83f0b55f1f4f9e0e55735dbfc1a9de124ee86fb4a66b597203a"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "binutils"
+            tool "zlib"
+        }
+        runtime {
+            package "zlib"
+        }
+    }
+
+    metadata {
+        "changelog" "2.14.6-1: libxml2 2.14.6, sha256 7ce458a0affeb83f0b55f1f4f9e0e55735dbfc1a9de124ee86fb4a66b597203a, verified by origin trust: the release archive fetched from trusted origin https://download.gnome.org at 2026-12-23T15:26:33Z. Written by cixd from 2.14.5-1 (ADR-0323)."
+    }
+
+    output "libxml2-dev" {
+        files {
+            "usr/include"
+            "usr/lib/pkgconfig"
+            "usr/lib/cmake"
+            "usr/bin/xml2-config"
+            "usr/share/aclocal"
+        }
+        requires { runtime { package "libxml2" } }
+    }
+    output "libxml2-tools" {
+        files {
+            "usr/bin/xmllint"
+            "usr/bin/xmlcatalog"
+            "usr/share/man"
+        }
+        requires { runtime { package "libxml2" } }
+    }
+
+    prepare {
+        require directory "${src}/libxml2/libxml2-${version}" {
+            exists
+        }
+    }
+
+    build {
+        cd "${src}/libxml2/libxml2-${version}" {
+            run "./configure" {
+                "--prefix=/usr"
+                "--libdir=/usr/lib"
+                "--disable-static"
+                "--without-python"
+                "--without-icu"
+                "--without-lzma"
+                "--with-zlib"
+                env "CC" = "tcc"
+            }
+            run "make" {
+                jobs $jobs
+            }
+        }
+        on_fail {
+            run "ls" { "-1" "${src}/libxml2" allow_failure }
+        }
+    }
+
+    install {
+        cd "${src}/libxml2/libxml2-${version}" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+            }
+        }
+        require file "${dest}/usr/lib/pkgconfig/libxml-2.0.pc" {
+            exists
+            nonempty
+        }
+        require file "${dest}/usr/include/libxml2/libxml/parser.h" {
+            exists
+            nonempty
+        }
+        require file "${dest}/usr/bin/xmllint" {
+            exists
+            executable
+        }
+    }
+}
