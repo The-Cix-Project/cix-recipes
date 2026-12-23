@@ -1,0 +1,118 @@
+# libgcrypt 1.12.4 -- GnuPG's cryptographic library
+# Part of GnuPG for sealed builds: hibr's `catalogue install --from DIR
+# --verified` checks the catalogue index's signature with gpg (the
+# owner's decision, 2026-11-28), and Cix packaged no GnuPG.
+#
+# Built with gcc: the GnuPG libraries link with a linker version script,
+# and tcc refuses --version-script (measured on libxslt@1.1.43-1,
+# gibsson-1, 2026-11-28). bzip2 is declared so CBS extracts the .tar.bz2
+# (libarchive here runs the external program). sha256 measured on a Cix
+# host by probe-cix-tarball.
+#
+# Outputs as ADR-0371 asks of a library: the main package carries the
+# shared library; libgcrypt-dev the headers, pkg-config and *-config files.
+package "libgcrypt" {
+    version "1.12.5"
+    release 1
+    format "cixpkg"
+    license "LGPL-2.1-or-later"
+
+    # GnuPG's signing key, from gnupg.org/signature_key.html, checked 2026-12-23.
+    upstream "http-index" {
+        source "https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-{version}.tar.bz2"
+        verify signature "openpgp-detached" {
+            url "https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-{version}.tar.bz2.sig"
+            key "6DAA6E64A76D2840571B4902528897B826403ADA"
+        }
+    }
+
+    sources {
+        main "src" {
+            url "https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.12.5.tar.bz2"
+            sha256 "e44f3071bd66b6b06b7982af42bef28001984f7ea240f9fa74b575202686cbdd"
+        }
+    }
+
+    requires {
+        build {
+            compiler "gcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "binutils"
+            tool "bzip2"
+            tool "pkgconf"
+            tool "libgpg-error-dev"
+        }
+        runtime {
+            package "glibc"
+            package "libgpg-error"
+        }
+    }
+
+    toolchain "gcc" {
+        reason "the library links with a linker version script, and tcc refuses --version-script (libxslt@1.1.43-1 on gibsson-1, 2026-11-28)."
+    }
+
+    metadata {
+        "changelog" "1.12.5-1: libgcrypt 1.12.5, sha256 e44f3071bd66b6b06b7982af42bef28001984f7ea240f9fa74b575202686cbdd, verified by detached signature: https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.12.5.tar.bz2.sig, verified under key 6DAA6E64A76D2840571B4902528897B826403ADA at 2026-12-23T18:33:24Z. Written by cixd from 1.12.4-1 (ADR-0323)."
+    }
+
+    output "libgcrypt-dev" {
+        files {
+            "usr/include"
+            "usr/lib/pkgconfig"
+            "usr/share/aclocal"
+            glob "usr/bin/*-config"
+        }
+        requires { runtime { package "libgcrypt" } }
+    }
+
+    prepare {
+        require directory "${src}/src/libgcrypt-${version}" {
+            exists
+        }
+        on_fail {
+            run "ls" { "-la" "${src}/src" allow_failure }
+        }
+    }
+
+    build {
+        cd "${src}/src/libgcrypt-${version}" {
+            run "./configure" {
+                "--prefix=/usr"
+                "--libdir=/usr/lib"
+                "--disable-static"
+                "--disable-doc"
+                env "CC" = "/usr/bin/gcc"
+            }
+            run "make" {
+                jobs $jobs
+            }
+        }
+    }
+
+    install {
+        cd "${src}/src/libgcrypt-${version}" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+            }
+        }
+        require file "${dest}/usr/lib/pkgconfig/libgcrypt.pc" {
+            exists
+            nonempty
+        }
+        require file "${dest}/usr/include/gcrypt.h" {
+            exists
+            nonempty
+        }
+        on_fail {
+            run "ls" { "-laR" "${dest}/usr" allow_failure }
+        }
+    }
+}
