@@ -98,6 +98,7 @@ package "btop" {
     }
 
     metadata {
+        "artifact_sha256" "2778270c06484b58f4aed6f619915ef87c1ede5ad0cb05f3ffb24d0235110bf0"
         "changelog" "1.4.8-1: btop 1.4.8, sha256 67e07c21b770a6d884c5e50ba1d2cfc90732ea57459367d8732ec7ecbeb3be5f, verified by origin trust: the release archive fetched from trusted origin https://github.com at 2026-12-23T15:26:33Z. Written by cixd from 1.4.7-3 (ADR-0323)."
     }
 
