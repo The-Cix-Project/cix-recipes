@@ -62,6 +62,7 @@ package "libtool" {
     }
 
     metadata {
+        "artifact_sha256" "6b92bcca9b26bed9a77ca4d3066da5ac7396dacb7c7a961196ba23c39e8c0308"
         "changelog" "2.6.2-2: the libltdl check no longer names its full version, which moved with this release (cix#828). 2.6.2-1 was written by cixd and did not build."
     }
 
