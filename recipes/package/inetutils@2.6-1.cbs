@@ -54,6 +54,7 @@ package "inetutils" {
     }
 
     metadata {
+        "artifact_sha256" "92e248503f76904a8f941f5d18eba7630c6540597a5e8bbafbd09f5e6fbd496a"
         "changelog" "2.6-1: inetutils 2.6, sha256 68bedbfeaf73f7d86be2a7d99bcfbd4093d829f52770893919ae174c0b2357ca, verified by detached signature: https://ftp.gnu.org/gnu/inetutils/inetutils-2.6.tar.xz.sig, verified under key A3CC9C870B9D310ABAD4CF2F51722B08FE4745A2 at 2026-12-23T14:09:24Z. Written by cixd from 2.5-5 (ADR-0323)."
     }
 
