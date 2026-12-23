@@ -33,6 +33,16 @@ package "chrony" {
     release 5
     format "cixpkg"
 
+    # The maintainer's key, the one Debian and Arch verify chrony with,
+    # checked 2026-12-23.
+    upstream "http-index" {
+        source "https://chrony-project.org/releases/chrony-{version}.tar.gz"
+        verify signature "openpgp-detached" {
+            url "https://chrony-project.org/releases/chrony-{version}-tar-gz-asc.txt"
+            key "8F375C7E8D0EE125A3D3BD51537E2B76F7680DAC"
+        }
+    }
+
     sources {
         main "chrony" {
             url "https://chrony-project.org/releases/chrony-4.8.tar.gz"
@@ -62,7 +72,7 @@ package "chrony" {
     }
 
     build {
-        cd "${src}/chrony/chrony-4.8" {
+        cd "${src}/chrony/chrony-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--disable-readline"
@@ -84,7 +94,7 @@ package "chrony" {
     }
 
     install {
-        cd "${src}/chrony/chrony-4.8" {
+        cd "${src}/chrony/chrony-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

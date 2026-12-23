@@ -18,6 +18,16 @@ package "dnsmasq" {
     release 6
     format "cixpkg"
 
+    # The maintainer's key, the one Arch verifies dnsmasq with, checked
+    # 2026-12-23.
+    upstream "http-index" {
+        source "https://thekelleys.org.uk/dnsmasq/dnsmasq-{version}.tar.xz"
+        verify signature "openpgp-detached" {
+            url "https://thekelleys.org.uk/dnsmasq/dnsmasq-{version}.tar.xz.asc"
+            key "D6EACBD6EE46B834248D111215CDDA6AE19135A2"
+        }
+    }
+
     sources {
         main "dnsmasq" {
             url "https://deb.debian.org/debian/pool/main/d/dnsmasq/dnsmasq_2.90.orig.tar.xz"
@@ -56,7 +66,7 @@ package "dnsmasq" {
     }
 
     build {
-        cd "${src}/dnsmasq/dnsmasq-2.90" {
+        cd "${src}/dnsmasq/dnsmasq-${version}" {
             run "make" {
                 jobs $jobs
                 "CC=tcc"
@@ -69,7 +79,7 @@ package "dnsmasq" {
     install {
         mkdir "${dest}/usr/sbin" chmod 0755
         mkdir "${dest}/etc" chmod 0755
-        copy "${src}/dnsmasq/dnsmasq-2.90/src/dnsmasq" to "${dest}/usr/sbin/dnsmasq"
+        copy "${src}/dnsmasq/dnsmasq-${version}/src/dnsmasq" to "${dest}/usr/sbin/dnsmasq"
         chmod 0755 "${dest}/usr/sbin/dnsmasq"
         write "${dest}/etc/passwd" "root:x:0:0:root:/root:/bin/sh\n"
         write "${dest}/etc/group" "root:x:0:\n"

@@ -56,6 +56,18 @@ package "node" {
     release 3
     format "cixpkg"
 
+    # The key that signed 24.21, 24.23 and 24.24, from the release keys in
+    # Node's own README, checked 2026-12-23. A release one of its other
+    # signers made waits, and says so.
+    upstream "http-index" {
+        line "24"
+        source "https://nodejs.org/dist/v{version}/node-v{version}.tar.gz"
+        verify checksums "openpgp-clearsigned" {
+            url "https://nodejs.org/dist/v{version}/SHASUMS256.txt.asc"
+            key "5BE8A3F6C8A5C01D106C0AD820B1A390B168D356"
+        }
+    }
+
     sources {
         # nodejs.org's own release tarball, checksum cross-checked
         # against nodejs.org's SHASUMS256.txt for v24.21.0.
@@ -103,8 +115,8 @@ package "node" {
 
     configure {
         mkdir "${build}/nodetmp"
-        cd "${src}/node/node-v24.21.0" {
-            run "${src}/node/node-v24.21.0/configure" {
+        cd "${src}/node/node-v${version}" {
+            run "${src}/node/node-v${version}/configure" {
                 "--prefix=/usr"
                 "--with-intl=small-icu"
                 "--without-corepack"
@@ -115,7 +127,7 @@ package "node" {
     }
 
     build {
-        cd "${src}/node/node-v24.21.0" {
+        cd "${src}/node/node-v${version}" {
             run "make" {
                 "-j1"
                 jobs 1
@@ -123,13 +135,13 @@ package "node" {
                 env "HOME" = "${build}"
             }
         }
-        run "${src}/node/node-v24.21.0/out/Release/node" {
+        run "${src}/node/node-v${version}/out/Release/node" {
             "--version"
             expect {
-                stdout contains "v24.21.0"
+                stdout contains "v${version}"
             }
         }
-        run "${src}/node/node-v24.21.0/out/Release/node" {
+        run "${src}/node/node-v${version}/out/Release/node" {
             "-e" "console.log(6 * 7)"
             expect {
                 stdout contains "42"
@@ -138,7 +150,7 @@ package "node" {
     }
 
     install {
-        cd "${src}/node/node-v24.21.0" {
+        cd "${src}/node/node-v${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"
