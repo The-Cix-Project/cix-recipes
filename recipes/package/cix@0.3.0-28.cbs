@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "f17c81434502d44c3e11c5667ea69b215a520879c8b3b745cfcd8739db2bb708"
         "changelog" "0.3.0-28: an unused image can be removed with its packages (#832), and a recipe's reason for its compiler may name a release (#828)."
     }
 
