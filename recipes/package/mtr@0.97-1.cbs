@@ -61,6 +61,7 @@ package "mtr" {
     }
 
     metadata {
+        "artifact_sha256" "31387fcad2c802d1a9b037559045284b7660feb46c52f5a67c58a2404181cb98"
         "changelog" "0.97-1: mtr 0.97, sha256 ac613e53c982300f3c6c1111be0e07e27271a7fec8a15d37f1c32a7a8c365d75, verified by origin trust: the release archive fetched from trusted origin https://github.com at 2026-12-23T15:26:33Z. Written by cixd from 0.96-13 (ADR-0323)."
     }
 
