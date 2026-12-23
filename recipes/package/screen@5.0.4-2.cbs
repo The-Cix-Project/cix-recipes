@@ -90,6 +90,7 @@ package "screen" {
     }
 
     metadata {
+        "artifact_sha256" "236c831679ffd35f787ca5a88119d67a032b76aaa5d8b8c3899c30da49867aaa"
         "changelog" "5.0.4-2: its Makefile passes -iquote twice now, and both become -I (cix#828). 5.0.4-1 was written by cixd and did not build."
     }
 
