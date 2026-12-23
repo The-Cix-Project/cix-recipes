@@ -69,6 +69,7 @@ package "kmod" {
     }
 
     metadata {
+        "artifact_sha256" "e8067f988bb9e30f85842ddc255872e28b8b3ea58aeb165a9151f119ad5efeb5"
         "changelog" "34.4-1: kmod 34.4, sha256 4c7942dda4793d08f975270322db582c9701438afd4d76ed9e6e7cf4094cb967, verified by signed checksums: kmod-34.4.tar.xz in https://www.kernel.org/pub/linux/utils/kernel/kmod/sha256sums.asc, verified under key B8868C80BA62A1FFFAF5FDA9632D3A06589DA6B1 at 2026-12-23T13:07:43Z. Written by cixd from 34.2-7 (ADR-0323)."
     }
 
