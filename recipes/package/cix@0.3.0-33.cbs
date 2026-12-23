@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "d86b142aafe566fd52d03c888eb11347382649b8e3e676343336e0ba9861122d"
+        "artifact_sha256.cix-installer-tools" "7e2f53b155a51449c64b5977168abf3d3bd55802f1622dfcd9703edd42937828"
+        "artifact_sha256.cixd" "248605a629df151c6df6a69ac866a4dda9603accd517061af88da3297828288f"
         "artifact_sha256" "630669e14c6132a80999604315326cac54a6971883b01053605473af442a06d7"
         "changelog" "0.3.0-33: a package whose releases are numbered by date can follow them (#828)."
     }
