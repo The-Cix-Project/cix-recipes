@@ -30,6 +30,17 @@ package "xz" {
     # getopt replacement. SPDX for the tree as shipped.
     license "0BSD AND GPL-2.0-or-later AND LGPL-2.1-or-later"
 
+    # The key is Lasse Collin's. Its fingerprint was checked against
+    # https://tukaani.org/contact.html on 2026-12-23.
+    upstream "github-tags" {
+        tag "v{version}"
+        source "https://github.com/tukaani-project/xz/releases/download/v{version}/xz-{version}.tar.gz"
+        verify signature "openpgp-detached" {
+            url "https://github.com/tukaani-project/xz/releases/download/v{version}/xz-{version}.tar.gz.sig"
+            key "3690C240CE51B4670D30AD1C38EE757D69184620"
+        }
+    }
+
     sources {
         main "xz" {
             url "https://github.com/tukaani-project/xz/releases/download/v5.8.3/xz-5.8.3.tar.gz"
@@ -85,13 +96,13 @@ package "xz" {
             "-la"
             "${src}/xz"
         }
-        require directory "${src}/xz/xz-5.8.3" {
+        require directory "${src}/xz/xz-${version}" {
             exists
         }
     }
 
     build {
-        cd "${src}/xz/xz-5.8.3" {
+        cd "${src}/xz/xz-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--disable-doc"
@@ -105,7 +116,7 @@ package "xz" {
     }
 
     install {
-        cd "${src}/xz/xz-5.8.3" {
+        cd "${src}/xz/xz-${version}" {
             run "make" {
                 "DESTDIR=${dest}"
                 "install"
@@ -121,7 +132,7 @@ package "xz" {
         # -9 asserted the soname link and failed with that message after
         # a clean `make install` (cix-build-system#175). The real file is
         # the one to assert on; the links beside it are libtool's.
-        require file "${dest}/usr/lib/liblzma.so.5.8.3" {
+        require file "${dest}/usr/lib/liblzma.so.${version}" {
             exists
             nonempty
         }
