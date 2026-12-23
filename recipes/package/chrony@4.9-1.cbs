@@ -1,0 +1,111 @@
+# chrony -- chronyd, the NTP daemon ntp-1 and ntp-2 run. Converted
+# from build.sh to build.cbs (ADR-0305 stage 4, cix#487).
+#
+# WHAT CHANGES:
+#
+#   usr/share       -- no longer deleted (ADR-0306, cix#491).
+#   the tcc-nopthread wrapper -- GONE, and this is the interesting
+#                      half. 4.8-4 wrote a shell script that stripped
+#                      a bare -pthread from the command line before
+#                      delegating to tcc, because TCC did not merely
+#                      ignore the flag, it mishandled it destructively:
+#                      `tcc -pthread foo.c -o foo` failed with
+#                      "undefined symbol 'main'", the argument parser
+#                      having silently dropped the source file. The
+#                      pinned tcc 0.9.28rc accepts -pthread and
+#                      produces the binary (ADR-0223, measured by
+#                      probe-tcc-conformance/9), so the wrapper is a
+#                      workaround for a fixed bug and CC=tcc is
+#                      enough.
+#
+# If that turns out to be wrong, the build says "undefined symbol
+# 'main'" and this revision is the one to look at -- which is a
+# better place to be than carrying a wrapper nobody re-measures.
+#
+# chronyd looks up its configured run-as user by NAME at startup even
+# though --with-user=root and no privilege dropping is compiled in,
+# so it needs an /etc/passwd with a root entry. That is supplied at
+# container-creation time as ordinary files[] content, not by this
+# package: which accounts exist is a container concern, not an image
+# baseline one.
+package "chrony" {
+    version "4.9"
+    release 1
+    format "cixpkg"
+
+    # The maintainer's key, the one Debian and Arch verify chrony with,
+    # checked 2026-12-23.
+    upstream "http-index" {
+        source "https://chrony-project.org/releases/chrony-{version}.tar.gz"
+        verify signature "openpgp-detached" {
+            url "https://chrony-project.org/releases/chrony-{version}-tar-gz-asc.txt"
+            key "8F375C7E8D0EE125A3D3BD51537E2B76F7680DAC"
+        }
+    }
+
+    sources {
+        main "chrony" {
+            url "https://chrony-project.org/releases/chrony-4.9.tar.gz"
+            sha256 "4924c6f530105bcd5b9e9e33c48a2ae1bfd889222c8480bc41601110efc864d0"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "binutils"
+            tool "findutils"
+            tool "diffutils"
+        }
+    }
+
+    metadata {
+        "changelog" "4.9-1: chrony 4.9, sha256 4924c6f530105bcd5b9e9e33c48a2ae1bfd889222c8480bc41601110efc864d0, verified by detached signature: https://chrony-project.org/releases/chrony-4.9-tar-gz-asc.txt, verified under key 8F375C7E8D0EE125A3D3BD51537E2B76F7680DAC at 2026-12-23T20:53:28Z. Written by cixd from 4.8-5 (ADR-0323)."
+    }
+
+    build {
+        cd "${src}/chrony/chrony-${version}" {
+            run "./configure" {
+                "--prefix=/usr"
+                "--disable-readline"
+                "--without-nss"
+                "--without-nettle"
+                "--without-gnutls"
+                "--without-tomcrypt"
+                "--without-libcap"
+                "--without-seccomp"
+                "--disable-nts"
+                "--with-user=root"
+                "--with-pidfile=/run/chronyd.pid"
+                env "CC" = "tcc"
+            }
+            run "make" {
+                jobs $jobs
+            }
+        }
+    }
+
+    install {
+        cd "${src}/chrony/chrony-${version}" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+            }
+        }
+        require file "${dest}/usr/sbin/chronyd" {
+            exists
+            nonempty
+        }
+        require file "${dest}/usr/bin/chronyc" {
+            exists
+            nonempty
+        }
+    }
+}
