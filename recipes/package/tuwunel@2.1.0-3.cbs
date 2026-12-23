@@ -4545,8 +4545,8 @@ package "tuwunel" {
         write "${build}/vendor/web_atoms-0.2.6/.cargo-checksum.json" """
             {"files":{},"package":"ba8b815c1b593dc0baf78dd0f4fc8fdb2de53198fb1163738093e9a311c33fb3"}
             """
-        extract $source.c0515 into "${build}/vendor" as "webpage-${version}"
-        write "${build}/vendor/webpage-${version}/.cargo-checksum.json" """
+        extract $source.c0515 into "${build}/vendor" as "webpage-2.1.0"
+        write "${build}/vendor/webpage-2.1.0/.cargo-checksum.json" """
             {"files":{},"package":"5547a459b8cab203b5bf7d1f97855b3d6ae706da7c93773328614309432c9e4c"}
             """
         extract $source.c0516 into "${build}/vendor" as "webpki-root-certs-1.0.12"
