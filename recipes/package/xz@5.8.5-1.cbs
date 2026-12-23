@@ -63,6 +63,8 @@ package "xz" {
     }
 
     metadata {
+        "artifact_sha256.xz-dev" "c378980db4c7152e307e5f006f3dfddb15d80ee18041b9b08d3b593f6c817efe"
+        "artifact_sha256.xz-tools" "040a7f136656d577077e165cbb0e22e96351fa9ca45f340ef5ee4804b73d61cc"
         "changelog" "5.8.5-1: xz 5.8.5, sha256 7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789, verified by detached signature: https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.gz.sig, verified under key 3690C240CE51B4670D30AD1C38EE757D69184620 at 2026-12-23T12:52:46Z. Written by cixd from 5.8.3-12 (ADR-0323)."
     }
 
