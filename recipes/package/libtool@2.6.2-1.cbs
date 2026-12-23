@@ -1,0 +1,102 @@
+# libtool -- libtool and libtoolize, plus libltdl. Converted from
+# build.sh to build.cbs (ADR-0305 stage 4, #487).
+#
+# WHAT CHANGES, and the middle one needed checking rather than
+# assuming:
+#
+#   usr/share/{info,man}     -- no longer deleted (ADR-0306, #491).
+#                               usr/share/{aclocal,libtool} were never
+#                               deleted and stay: aclocal macros and
+#                               the libtool build-aux scripts are what
+#                               other packages consume.
+#   usr/lib/libltdl.{a,la}   -- no longer deleted HERE. ADR-0251's
+#                               finalize drops a .la always, and drops
+#                               a .a when a shared object sits beside
+#                               it. Confirmed for this package rather
+#                               than assumed: the installed 2.4.7-3
+#                               ships libltdl.so, libltdl.so.7 and
+#                               libltdl.so.7.3.2, so the counterpart
+#                               exists and the rule applies. pkgconf
+#                               is the opposite case and keeps its own
+#                               removal, being --disable-shared.
+#   usr/include              -- STILL deleted. That is this package's
+#                               own choice, not platform policy:
+#                               nothing in this image set links
+#                               against libltdl, so ltdl.h describes
+#                               an interface no consumer uses.
+package "libtool" {
+    version "2.6.2"
+    release 1
+    format "cixpkg"
+
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/libtool/libtool-{version}.tar.xz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/libtool/libtool-{version}.tar.xz.sig"
+            key "FA26CA784BE188927F22B99F6570EA01146F7354"
+        }
+    }
+
+    sources {
+        main "libtool" {
+            url "https://ftp.gnu.org/gnu/libtool/libtool-2.6.2.tar.xz"
+            sha256 "2ef1067c16c97db930fd740cc9bc3d3ba9a583804ae5ac42cc3e8719e49e191e"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "binutils"
+            tool "m4"
+        }
+    }
+
+    metadata {
+        "changelog" "2.6.2-1: libtool 2.6.2, sha256 2ef1067c16c97db930fd740cc9bc3d3ba9a583804ae5ac42cc3e8719e49e191e, verified by detached signature: https://ftp.gnu.org/gnu/libtool/libtool-2.6.2.tar.xz.sig, verified under key FA26CA784BE188927F22B99F6570EA01146F7354 at 2026-12-23T14:09:24Z. Written by cixd from 2.4.7-4 (ADR-0323)."
+    }
+
+    build {
+        cd "${src}/libtool/libtool-${version}" {
+            run "./configure" {
+                "--prefix=/usr"
+                env "CC" = "tcc"
+            }
+            run "make" {
+                jobs $jobs
+                "MAKEINFO=true"
+            }
+        }
+    }
+
+    install {
+        cd "${src}/libtool/libtool-${version}" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+                "MAKEINFO=true"
+            }
+        }
+        remove tree "${dest}/usr/include"
+        require file "${dest}/usr/bin/libtool" {
+            exists
+            nonempty
+        }
+        # The real file, never the soname link: require file lstat()s
+        # and demands S_ISREG, so it reports a symlink as "does not
+        # exist" (cix-build-system#175).
+        require file "${dest}/usr/lib/libltdl.so.7.3.2" {
+            exists
+            nonempty
+        }
+    }
+}
