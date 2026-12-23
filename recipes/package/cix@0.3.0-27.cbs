@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "8ee17120453508d81f80f86e529cfbc9aa0e68134d60a666dae9d2d3f620e84a"
+        "artifact_sha256.cix-installer-tools" "3f3134a0c76d0c435d1931eb00287a74e78397c3fc156738558bfd0d9cbbd7b9"
+        "artifact_sha256.cixd" "574921c426d9e78df549265cec3605fe5c699a5a938e5b6f634aeb52a0dfe84c"
         "artifact_sha256" "8a9f05b13fbd8f9aca019861f393d0f5e16f8e6bf86930cb422e13f5d748a35c"
         "changelog" "0.3.0-27: any user in a container can write to its /dev/stdout and /dev/stderr (#833)."
     }
