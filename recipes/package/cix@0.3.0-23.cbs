@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "bdddb38c47b738c5dd4dad279288357a3af2fb04dedf7f1ebecd7faffc811376"
+        "artifact_sha256.cix-installer-tools" "96ef98a0d5055218902702e9956fefd5ca679bdd06391464a093710a7ceac2f6"
+        "artifact_sha256.cixd" "d6f53ba57f0da3f3889d4abaa893bc786d79fe36664065a4f0d70692aa8a6a56"
         "artifact_sha256" "60fb382a4bf140fdca26182fef27a4b8a72e1ab1e473f5d603ec8a8a232b7cd6"
         "changelog" "0.3.0-23: a package starts following its upstream without a rebuild (#828, ADR-0428)."
     }
