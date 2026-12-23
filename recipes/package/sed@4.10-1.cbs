@@ -1,0 +1,99 @@
+# sed, as a CPDL recipe (ADR-0305 stage 4).
+#
+# A translation of recipes/package/sed/4.9-5/build.sh: same tarball at
+# the same digest, the same weak __dso_handle stub, the same configure
+# and `make install`. See recipes/package/grep/3.11-7/build.cbs for why
+# the stub exists and why `$(pwd)` needs no equivalent.
+#
+# As there, the shell recipe's `rm -rf "$PKG_DESTDIR/usr/lib"/*.a` is
+# not translated: sed installs no library, so it matched nothing, and
+# CPDL's `remove glob` fails on a glob that matches nothing rather than
+# shrugging the way `rm -f` does.
+package "sed" {
+    version "4.10"
+    release 1
+    format "cixpkg"
+
+    license "GPL-3.0-or-later"
+
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/sed/sed-{version}.tar.gz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/sed/sed-{version}.tar.gz.sig"
+            key "155D3FC500C834486D1EEA677FD9FCCB000BEEEE"
+        }
+    }
+
+    sources {
+        main "sed" {
+            url "https://ftp.gnu.org/gnu/sed/sed-4.10.tar.gz"
+            sha256 "4d179ffaf92ec4dcec541f7c032be1c3b9a1856f4970adb95a505221702f5277"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "binutils"
+        }
+    }
+
+    metadata {
+        "changelog" "4.10-1: sed 4.10, sha256 4d179ffaf92ec4dcec541f7c032be1c3b9a1856f4970adb95a505221702f5277, verified by detached signature: https://ftp.gnu.org/gnu/sed/sed-4.10.tar.gz.sig, verified under key 155D3FC500C834486D1EEA677FD9FCCB000BEEEE at 2026-12-23T14:05:08Z. Written by cixd from 4.9-7 (ADR-0323)."
+    }
+
+    prepare {
+        run "ls" {
+            "-la"
+            "${src}/sed"
+        }
+        require directory "${src}/sed/sed-${version}" {
+            exists
+        }
+        write "${src}/sed/sed-${version}/dso_stub.c" "void *__dso_handle __attribute__((weak)) = (void *)0;\n"
+    }
+
+    build {
+        cd "${src}/sed/sed-${version}" {
+            run "tcc" {
+                "-c"
+                "dso_stub.c"
+                "-o"
+                "dso_stub.o"
+            }
+            run "./configure" {
+                "--prefix=/usr"
+                "LIBS=${src}/sed/sed-${version}/dso_stub.o"
+                env "CC" = "tcc"
+                env "CFLAGS" = "-D_GL_EXTERN_INLINE_STDHEADER_BUG=1"
+            }
+            run "make" {
+                "MAKEINFO=true"
+                jobs $jobs
+            }
+        }
+    }
+
+    install {
+        cd "${src}/sed/sed-${version}" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+                "MAKEINFO=true"
+            }
+        }
+        require file "${dest}/usr/bin/sed" {
+            exists
+            nonempty
+        }
+    }
+}
