@@ -47,6 +47,7 @@ package "libxml2" {
     }
 
     metadata {
+        "artifact_sha256.libxml2-tools" "2637422b8d2832691495ae9c2cac0654fb8623d97eb5c159f5c47a8c7f0ec60c"
         "artifact_sha256.libxml2-dev" "68dd3062499e6ebef7656ea26e91736e1e91b64795e3b207f56ae680b1617143"
         "artifact_sha256" "2cd80376547d2c509178bba7a9e2a41aab47033472d5ed296c55be720b6fe5c9"
         "changelog" "2.14.6-1: libxml2 2.14.6, sha256 7ce458a0affeb83f0b55f1f4f9e0e55735dbfc1a9de124ee86fb4a66b597203a, verified by origin trust: the release archive fetched from trusted origin https://download.gnome.org at 2026-12-23T15:26:33Z. Written by cixd from 2.14.5-1 (ADR-0323)."
