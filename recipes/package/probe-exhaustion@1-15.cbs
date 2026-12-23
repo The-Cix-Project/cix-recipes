@@ -35,6 +35,7 @@ package "probe-exhaustion" {
     }
 
     metadata {
+        "artifact_sha256" "97579528d41cf2af111585679212d54be8ffb33bd92a4c1471be1318af1a0144"
         "changelog" "1-15: the kernel release list on disk (cix#829)."
     }
 
