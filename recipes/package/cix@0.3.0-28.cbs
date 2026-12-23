@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "dc976f2bb49bb7e358ed5a74a9b1b98568a4bf7dcef385cd513e9bbb4833ce58"
+        "artifact_sha256.cix-installer-tools" "4b6f291d7fb861c8ad3045d10ad586a80a3f30c0c5f4d2c182c74a24c3f5fbee"
+        "artifact_sha256.cixd" "4c95732833faf49247fd280936150c01ce20b887e7dea735a3737e5a857e7317"
         "artifact_sha256" "f17c81434502d44c3e11c5667ea69b215a520879c8b3b745cfcd8739db2bb708"
         "changelog" "0.3.0-28: an unused image can be removed with its packages (#832), and a recipe's reason for its compiler may name a release (#828)."
     }
