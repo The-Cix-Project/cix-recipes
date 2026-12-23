@@ -58,6 +58,7 @@ package "gawk" {
     }
 
     metadata {
+        "artifact_sha256" "9a852264e06bbda5290d02f6115fa8aef17798a1b695fdcce3349a7dbf050e79"
         "changelog" "5.4.2-1: gawk 5.4.2, sha256 79c46f5de14401663c63c8df4fc45c3bda76f6329d73b213523a7c71f32f7243, verified by detached signature: https://ftp.gnu.org/gnu/gawk/gawk-5.4.2.tar.gz.sig, verified under key D1967C63788713177D861ED7DF597815937EC0D2 at 2026-12-23T14:09:24Z. Written by cixd from 5.3.0-11 (ADR-0323)."
     }
 
