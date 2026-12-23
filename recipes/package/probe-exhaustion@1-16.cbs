@@ -1,0 +1,57 @@
+# Measures what cixd spends descriptors on, and how it behaves when
+# processes or descriptors run out (cix#810). It starts its own cixd.
+package "probe-exhaustion" {
+    version "1"
+    release 16
+    format "cixpkg"
+
+    license "GPL-3.0-or-later"
+
+    sources {
+        main "cix" {
+            url "https://github.com/The-Cix-Project/cix/archive/be3cacb92da3f7a6c3203aba15f65d65d465de12.tar.gz"
+            sha256 "f8e94891fd5f198a6b380bf7174baeb363417077ffed7aad714fe6f70a31ac6e"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "binutils"
+            tool "openssl"
+            tool "libarchive"
+            tool "curl"
+            tool "cbs"
+            tool "btrfs-progs"
+            tool "util-linux"
+            tool "ca-certificates"
+        }
+    }
+
+    metadata {
+        "changelog" "1-16: the links in a container's dev (cix#831)."
+    }
+
+    build {
+        cd "${src}/cix/cix-be3cacb92da3f7a6c3203aba15f65d65d465de12" {
+            run "make" {
+                "build/cixd"
+                "build/test_rootfsdiff"
+                "build/test_docindex"
+            }
+            run "build/test_rootfsdiff" {}
+            run "build/test_docindex" {}
+        }
+    }
+
+    install {
+        mkdir "${dest}/usr/share/probe-exhaustion" parents
+        copy "${src}/cix/cix-be3cacb92da3f7a6c3203aba15f65d65d465de12/LICENSE" to "${dest}/usr/share/probe-exhaustion/LICENSE"
+    }
+}
