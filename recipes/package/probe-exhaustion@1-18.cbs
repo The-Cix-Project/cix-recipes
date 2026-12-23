@@ -1,0 +1,63 @@
+# Measures what cixd spends descriptors on, and how it behaves when
+# processes or descriptors run out (cix#810). It starts its own cixd.
+package "probe-exhaustion" {
+    version "1"
+    release 18
+    format "cixpkg"
+
+    license "GPL-3.0-or-later"
+
+    sources {
+        main "cix" {
+            url "https://github.com/The-Cix-Project/cix/archive/90ae5fb4943c485170b583d0f2e641045c78cd78.tar.gz"
+            sha256 "b00390639ed86448047a40e77ea43aae284488599cdf1d699d55bf64d794598d"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "binutils"
+            tool "openssl"
+            tool "libarchive"
+            tool "curl"
+            tool "cbs"
+            tool "btrfs-progs"
+            tool "util-linux"
+            tool "ca-certificates"
+        }
+    }
+
+    metadata {
+        "changelog" "1-18: an image removed with its packages (cix#832)."
+    }
+
+    build {
+        cd "${src}/cix/cix-90ae5fb4943c485170b583d0f2e641045c78cd78" {
+            run "make" {
+                "build/cixd"
+                "build/cixctl"
+                "build/test_pkg"
+                "build/test_clitree"
+                "build/test_apigen"
+                "build/test_api_surfaces"
+                "build/test_docindex"
+            }
+            run "build/test_clitree" {}
+            run "build/test_apigen" {}
+            run "build/test_api_surfaces" {}
+            run "build/test_docindex" {}
+        }
+    }
+
+    install {
+        mkdir "${dest}/usr/share/probe-exhaustion" parents
+        copy "${src}/cix/cix-90ae5fb4943c485170b583d0f2e641045c78cd78/LICENSE" to "${dest}/usr/share/probe-exhaustion/LICENSE"
+    }
+}
