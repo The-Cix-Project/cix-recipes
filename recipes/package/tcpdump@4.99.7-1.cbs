@@ -54,6 +54,7 @@ package "tcpdump" {
     }
 
     metadata {
+        "artifact_sha256" "901832db183770c58e43a072fd9978949e98d04abc10f732b9d742f447d6aa1c"
         "changelog" "4.99.7-1: tcpdump 4.99.7, sha256 39675dfa06fb0e99be8da5d4a1784acbaab58ae0870231d956ff7870cb99eec1, verified by detached signature: https://www.tcpdump.org/release/tcpdump-4.99.7.tar.xz.sig, verified under key 1F166A5742ABB9E0249A8D30E089DEF1D9C15D0D at 2026-12-23T18:33:24Z. Written by cixd from 4.99.5-1 (ADR-0323)."
     }
 
