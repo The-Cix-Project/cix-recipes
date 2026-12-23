@@ -65,6 +65,7 @@ package "diffutils" {
     }
 
     metadata {
+        "artifact_sha256" "4c31bc955a5188ee7787f0b94bc2ebaeb2b55f0451964c7d9ae7345015902a07"
         "changelog" "3.12-1: diffutils 3.12, sha256 7c8b7f9fc8609141fdea9cece85249d308624391ff61dedaf528fcb337727dfd, verified by detached signature: https://ftp.gnu.org/gnu/diffutils/diffutils-3.12.tar.xz.sig, verified under key 155D3FC500C834486D1EEA677FD9FCCB000BEEEE at 2026-12-23T14:05:08Z. Written by cixd from 3.10-10 (ADR-0323)."
     }
 
