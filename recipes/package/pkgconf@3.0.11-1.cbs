@@ -1,0 +1,109 @@
+# pkgconf, as a CPDL recipe (ADR-0305 stage 4).
+#
+# A translation of recipes/package/pkgconf/3.0.5-5/build.sh: same
+# tarball at the same digest, the same two configure switches, the same
+# `make install` plus the pkg-config compatibility symlink.
+#
+# THE REMOVALS ARE NOT ALL THE SAME, and this recipe is where that
+# stopped being a footnote. The other conversions in this batch dropped
+# `rm usr/lib/*.a` as redundant, on the grounds that ADR-0251's finalize
+# phase already removes a static archive. That is only true when the
+# archive is SUPERSEDED: cbs's `drop-static-archives` rule unlinks a
+# `.a` only when a shared object sits beside it in the same directory
+# (`same_directory_shared_object()`).
+#
+# pkgconf builds with `--disable-shared`. There is no `libpkgconf.so`,
+# so finalize will NOT drop `libpkgconf.a`, and deleting it here is
+# load-bearing rather than a restatement of platform policy. Kept.
+#
+# So of the five things the shell recipe removed:
+#
+#   usr/share/man, usr/share/doc  -- GONE (ADR-0306, #491)
+#   usr/include                   -- kept: a static-only build ships no
+#                                   usable development headers, and this
+#                                   package is a tool, not a library
+#   libpkgconf.a, libpkgconf.la   -- kept: see above; .la goes with it
+package "pkgconf" {
+    version "3.0.11"
+    release 1
+    format "cixpkg"
+
+    license "ISC"
+
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "http-index" {
+        source "https://distfiles.ariadne.space/pkgconf/pkgconf-{version}.tar.xz"
+        verify origin
+    }
+
+    sources {
+        main "pkgconf" {
+            url "https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.11.tar.xz"
+            sha256 "d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "binutils"
+            tool "findutils"
+            tool "diffutils"
+        }
+    }
+
+    metadata {
+        "changelog" "3.0.11-1: pkgconf 3.0.11, sha256 d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4, verified by origin trust: the release archive fetched from trusted origin https://distfiles.ariadne.space at 2026-12-23T15:26:33Z. Written by cixd from 3.0.5-7 (ADR-0323)."
+    }
+
+    prepare {
+        run "ls" {
+            "-la"
+            "${src}/pkgconf"
+        }
+        require directory "${src}/pkgconf/pkgconf-${version}" {
+            exists
+        }
+    }
+
+    build {
+        cd "${src}/pkgconf/pkgconf-${version}" {
+            run "./configure" {
+                "--prefix=/usr"
+                "--disable-shared"
+                env "CC" = "tcc"
+            }
+            run "make" {
+                jobs $jobs
+            }
+        }
+    }
+
+    install {
+        cd "${src}/pkgconf/pkgconf-${version}" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+            }
+        }
+        # Relative target, deliberately: the link must resolve on the
+        # installed host, where ${dest} does not exist. Operand order is
+        # target first -- the reverse of how `ln -s` reads in prose.
+        symlink "pkgconf" to "${dest}/usr/bin/pkg-config"
+        remove tree "${dest}/usr/include"
+        remove "${dest}/usr/lib/libpkgconf.a"
+        remove "${dest}/usr/lib/libpkgconf.la"
+        require file "${dest}/usr/bin/pkgconf" {
+            exists
+            nonempty
+        }
+    }
+}
