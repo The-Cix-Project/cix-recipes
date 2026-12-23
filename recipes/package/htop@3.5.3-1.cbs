@@ -71,6 +71,7 @@ package "htop" {
     }
 
     metadata {
+        "artifact_sha256" "12b46bd332c2f74906fdad14706c2eed7c7c02856e362cec6dbf21ba7179a7b8"
         "changelog" "3.5.3-1: htop 3.5.3, sha256 a8b164386494cb85bb255a415a3f5f80afe7a0c4491da5d113b3a0f951087e65, verified by origin trust: the release archive fetched from trusted origin https://github.com at 2026-12-23T15:26:33Z. Written by cixd from 3.5.2-11 (ADR-0323)."
     }
 
