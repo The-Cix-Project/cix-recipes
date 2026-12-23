@@ -55,6 +55,15 @@ package "curl" {
 
     license "curl"
 
+    # The key is Daniel Stenberg's; its fingerprint is on daniel.haxx.se, checked 2026-12-23.
+    upstream "http-index" {
+        source "https://curl.se/download/curl-{version}.tar.gz"
+        verify signature "openpgp-detached" {
+            url "https://curl.se/download/curl-{version}.tar.gz.asc"
+            key "27EDEAF22F3ABCEB50DB9A125CC908FDB71E12C2"
+        }
+    }
+
     sources {
         main "curl" {
             url "https://curl.se/download/curl-8.21.0.tar.gz"
@@ -119,13 +128,13 @@ package "curl" {
             "-la"
             "${src}/curl"
         }
-        require directory "${src}/curl/curl-8.21.0" {
+        require directory "${src}/curl/curl-${version}" {
             exists
         }
     }
 
     build {
-        cd "${src}/curl/curl-8.21.0" {
+        cd "${src}/curl/curl-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--with-openssl"
@@ -151,7 +160,7 @@ package "curl" {
     }
 
     install {
-        cd "${src}/curl/curl-8.21.0" {
+        cd "${src}/curl/curl-${version}" {
             run "make" {
                 "DESTDIR=${dest}"
                 "install"

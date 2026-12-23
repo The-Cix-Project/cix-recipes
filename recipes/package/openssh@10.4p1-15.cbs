@@ -16,6 +16,15 @@ package "openssh" {
     release 15
     format "cixpkg"
 
+    # The release key's fingerprint is the one openssh.com/portable.html publishes, checked 2026-12-23.
+    upstream "http-index" {
+        source "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-{version}.tar.gz"
+        verify signature "openpgp-detached" {
+            url "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-{version}.tar.gz.asc"
+            key "7168B983815A5EEF59A4ADFD2A3F414E736060BA"
+        }
+    }
+
     sources {
         main "openssh" {
             url "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.4p1.tar.gz"
@@ -79,7 +88,7 @@ package "openssh" {
     privileged file "${dest}/usr/libexec/ssh-keysign" mode 04711
 
     build {
-        cd "${src}/openssh/openssh-10.4p1" {
+        cd "${src}/openssh/openssh-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--sysconfdir=/etc/ssh"
@@ -96,7 +105,7 @@ package "openssh" {
     }
 
     install {
-        cd "${src}/openssh/openssh-10.4p1" {
+        cd "${src}/openssh/openssh-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

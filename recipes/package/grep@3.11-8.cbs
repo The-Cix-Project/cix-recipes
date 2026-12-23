@@ -29,6 +29,16 @@ package "grep" {
 
     license "GPL-3.0-or-later"
 
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/grep/grep-{version}.tar.gz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/grep/grep-{version}.tar.gz.sig"
+            key "155D3FC500C834486D1EEA677FD9FCCB000BEEEE"
+        }
+    }
+
     sources {
         main "grep" {
             url "https://ftp.gnu.org/gnu/grep/grep-3.11.tar.gz"
@@ -60,14 +70,14 @@ package "grep" {
             "-la"
             "${src}/grep"
         }
-        require directory "${src}/grep/grep-3.11" {
+        require directory "${src}/grep/grep-${version}" {
             exists
         }
-        write "${src}/grep/grep-3.11/dso_stub.c" "void *__dso_handle __attribute__((weak)) = (void *)0;\n"
+        write "${src}/grep/grep-${version}/dso_stub.c" "void *__dso_handle __attribute__((weak)) = (void *)0;\n"
     }
 
     build {
-        cd "${src}/grep/grep-3.11" {
+        cd "${src}/grep/grep-${version}" {
             run "tcc" {
                 "-c"
                 "dso_stub.c"
@@ -79,7 +89,7 @@ package "grep" {
             # shell form passed it and what autoconf reads.
             run "./configure" {
                 "--prefix=/usr"
-                "LIBS=${src}/grep/grep-3.11/dso_stub.o"
+                "LIBS=${src}/grep/grep-${version}/dso_stub.o"
                 env "CC" = "tcc"
                 env "CFLAGS" = "-D_GL_EXTERN_INLINE_STDHEADER_BUG=1"
             }
@@ -91,7 +101,7 @@ package "grep" {
     }
 
     install {
-        cd "${src}/grep/grep-3.11" {
+        cd "${src}/grep/grep-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

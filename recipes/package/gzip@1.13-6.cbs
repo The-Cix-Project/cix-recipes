@@ -11,6 +11,16 @@ package "gzip" {
 
     license "GPL-3.0-or-later"
 
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/gzip/gzip-{version}.tar.xz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/gzip/gzip-{version}.tar.xz.sig"
+            key "155D3FC500C834486D1EEA677FD9FCCB000BEEEE"
+        }
+    }
+
     sources {
         main "gzip" {
             url "https://ftp.gnu.org/gnu/gzip/gzip-1.13.tar.xz"
@@ -42,13 +52,13 @@ package "gzip" {
             "-la"
             "${src}/gzip"
         }
-        require directory "${src}/gzip/gzip-1.13" {
+        require directory "${src}/gzip/gzip-${version}" {
             exists
         }
     }
 
     build {
-        cd "${src}/gzip/gzip-1.13" {
+        cd "${src}/gzip/gzip-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 env "CC" = "tcc"
@@ -61,7 +71,7 @@ package "gzip" {
     }
 
     install {
-        cd "${src}/gzip/gzip-1.13" {
+        cd "${src}/gzip/gzip-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

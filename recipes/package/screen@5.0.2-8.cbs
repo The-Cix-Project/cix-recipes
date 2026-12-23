@@ -41,6 +41,16 @@ package "screen" {
     release 8
     format "cixpkg"
 
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/screen/screen-{version}.tar.gz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/screen/screen-{version}.tar.gz.sig"
+            key "7832918905C6D316DFB54313898D726C87C5AFE3"
+        }
+    }
+
     sources {
         main "screen" {
             url "https://ftp.gnu.org/gnu/screen/screen-5.0.2.tar.gz"
@@ -85,7 +95,7 @@ package "screen" {
     }
 
     build {
-        cd "${src}/screen/screen-5.0.2" {
+        cd "${src}/screen/screen-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--disable-pam"
@@ -109,7 +119,7 @@ package "screen" {
             # edit expected 1 matches but found N", which is the
             # documented way to learn it and a better guard than the
             # sed ever had.
-            replace "${src}/screen/screen-5.0.2/Makefile" {
+            replace "${src}/screen/screen-${version}/Makefile" {
                 from "-iquote."
                 to "-I."
                 exactly 1
@@ -121,16 +131,16 @@ package "screen" {
     }
 
     install {
-        cd "${src}/screen/screen-5.0.2" {
+        cd "${src}/screen/screen-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"
             }
         }
-        chmod 0755 "${dest}/usr/bin/screen-5.0.2"
+        chmod 0755 "${dest}/usr/bin/screen-${version}"
         remove "${dest}/usr/bin/screen"
-        symlink "screen-5.0.2" to "${dest}/usr/bin/screen"
-        require file "${dest}/usr/bin/screen-5.0.2" {
+        symlink "screen-${version}" to "${dest}/usr/bin/screen"
+        require file "${dest}/usr/bin/screen-${version}" {
             exists
             nonempty
         }

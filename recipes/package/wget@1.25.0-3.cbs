@@ -34,6 +34,16 @@ package "wget" {
 
     license "GPL-3.0-or-later"
 
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://mirrors.kernel.org/gnu/wget/wget-{version}.tar.gz"
+        verify signature "openpgp-detached" {
+            url "https://mirrors.kernel.org/gnu/wget/wget-{version}.tar.gz.sig"
+            key "6B98F637D879C5236E277C5C64FF90AAE8C70AF9"
+        }
+    }
+
     sources {
         main "wget" {
             url "https://mirrors.kernel.org/gnu/wget/wget-1.25.0.tar.gz"
@@ -74,7 +84,7 @@ package "wget" {
             "-la"
             "${src}/wget"
         }
-        require directory "${src}/wget/wget-1.25.0" {
+        require directory "${src}/wget/wget-${version}" {
             exists
         }
     }
@@ -91,7 +101,7 @@ package "wget" {
         #
         # AR and RANLIB are named explicitly because configure's probe
         # for them is not reliable in this sandbox.
-        cd "${src}/wget/wget-1.25.0" {
+        cd "${src}/wget/wget-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--with-ssl=openssl"
@@ -117,7 +127,7 @@ package "wget" {
     }
 
     install {
-        cd "${src}/wget/wget-1.25.0" {
+        cd "${src}/wget/wget-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"
