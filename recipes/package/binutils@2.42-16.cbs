@@ -81,6 +81,16 @@ package "binutils" {
     release 16
     format "cixpkg"
 
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/binutils/binutils-{version}.tar.xz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/binutils/binutils-{version}.tar.xz.sig"
+            key "3A24BC1E8FB409FA9F14371813FCEF89DD9E3C4F"
+        }
+    }
+
     sources {
         main "binutils" {
             url "https://ftp.gnu.org/gnu/binutils/binutils-2.42.tar.xz"
@@ -166,8 +176,8 @@ package "binutils" {
     # lookup with a misleading "posix_spawnp: No such file or
     # directory" (recorded in CLAUDE.md).
     build {
-        mkdir "${src}/binutils/binutils-2.42/build"
-        cd "${src}/binutils/binutils-2.42/build" {
+        mkdir "${src}/binutils/binutils-${version}/build"
+        cd "${src}/binutils/binutils-${version}/build" {
             run "../configure" {
                 "--prefix=/usr"
                 "--enable-targets=x86_64-pep"
@@ -186,7 +196,7 @@ package "binutils" {
     }
 
     install {
-        cd "${src}/binutils/binutils-2.42/build" {
+        cd "${src}/binutils/binutils-${version}/build" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

@@ -75,6 +75,16 @@ package "gettext" {
     release 22
     format "cixpkg"
 
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://mirrors.kernel.org/gnu/gettext/gettext-{version}.tar.xz"
+        verify signature "openpgp-detached" {
+            url "https://mirrors.kernel.org/gnu/gettext/gettext-{version}.tar.xz.sig"
+            key "E0FFBD975397F77A32AB76ECB6301D9E1BBEAC08"
+        }
+    }
+
     sources {
         main "gettext" {
             url "https://mirrors.kernel.org/gnu/gettext/gettext-1.0.tar.xz"
@@ -142,13 +152,13 @@ package "gettext" {
         # failed to link on a dozen gnulib symbols. Upstream gets away
         # with it for a shared build, where libgettextsrc.so records
         # the dependency; a .a records nothing.
-        insert "${src}/gettext/gettext-1.0/gettext-tools/src/Makefile.in" {
+        insert "${src}/gettext/gettext-${version}/gettext-tools/src/Makefile.in" {
             after "_LDADD = libgettextsrc.la"
             write " $(LDADD)"
             exactly 16
         }
 
-        cd "${src}/gettext/gettext-1.0" {
+        cd "${src}/gettext/gettext-${version}" {
             # gl_cv_libcroco_use_included is truthful rather than
             # forced: the bundled libcroco genuinely is the one to use
             # here, because this platform has no other.
@@ -238,7 +248,7 @@ package "gettext" {
             cd "${build}/absorb" {
                 run "ar" {
                     "x"
-                    "${src}/gettext/gettext-1.0/libtextstyle/lib/.libs/libtextstyle.a"
+                    "${src}/gettext/gettext-${version}/libtextstyle/lib/.libs/libtextstyle.a"
                     "rpl_la-cr-parser.o"
                 }
             }
@@ -302,14 +312,14 @@ package "gettext" {
         # moved: gettext 0.x had gettext-tools/misc/autopoint, 1.0 has
         # gettext-tools/autotools/autopoint.in. 1.0-16 built completely
         # and failed here, on a path from an older release.
-        require file "${src}/gettext/gettext-1.0/gettext-tools/autotools/autopoint" {
+        require file "${src}/gettext/gettext-${version}/gettext-tools/autotools/autopoint" {
             exists
             executable
         }
     }
 
     install {
-        cd "${src}/gettext/gettext-1.0" {
+        cd "${src}/gettext/gettext-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

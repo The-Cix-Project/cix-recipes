@@ -51,6 +51,16 @@ package "coreutils" {
     release 9
     format "cixpkg"
 
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/coreutils/coreutils-{version}.tar.xz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/coreutils/coreutils-{version}.tar.xz.sig"
+            key "6C37DC12121A5006BC1DB804DF6FD971306037D9"
+        }
+    }
+
     sources {
         main "coreutils" {
             url "https://ftp.gnu.org/gnu/coreutils/coreutils-9.11.tar.xz"
@@ -94,8 +104,8 @@ package "coreutils" {
     }
 
     build {
-        cd "${src}/coreutils/coreutils-9.11" {
-            write "${src}/coreutils/coreutils-9.11/dso_stub.c" "void *__dso_handle __attribute__((weak)) = (void *)0;\n"
+        cd "${src}/coreutils/coreutils-${version}" {
+            write "${src}/coreutils/coreutils-${version}/dso_stub.c" "void *__dso_handle __attribute__((weak)) = (void *)0;\n"
             run "tcc" {
                 "-c"
                 "dso_stub.c"
@@ -104,7 +114,7 @@ package "coreutils" {
             }
             run "./configure" {
                 "--prefix=/usr"
-                "LIBS=${src}/coreutils/coreutils-9.11/dso_stub.o"
+                "LIBS=${src}/coreutils/coreutils-${version}/dso_stub.o"
                 env "CC" = "tcc"
                 env "FORCE_UNSAFE_CONFIGURE" = "1"
                 env "CFLAGS" = "-D_FORTIFY_SOURCE=0 -D_GL_EXTERN_INLINE_STDHEADER_BUG=1"
@@ -117,7 +127,7 @@ package "coreutils" {
     }
 
     install {
-        cd "${src}/coreutils/coreutils-9.11" {
+        cd "${src}/coreutils/coreutils-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

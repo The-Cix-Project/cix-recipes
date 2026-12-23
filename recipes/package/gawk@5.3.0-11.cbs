@@ -25,6 +25,16 @@ package "gawk" {
 
     license "GPL-3.0-or-later"
 
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/gawk/gawk-{version}.tar.gz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/gawk/gawk-{version}.tar.gz.sig"
+            key "D1967C63788713177D861ED7DF597815937EC0D2"
+        }
+    }
+
     sources {
         main "gawk" {
             url "https://ftp.gnu.org/gnu/gawk/gawk-5.3.0.tar.gz"
@@ -57,14 +67,14 @@ package "gawk" {
             "-la"
             "${src}/gawk"
         }
-        require directory "${src}/gawk/gawk-5.3.0" {
+        require directory "${src}/gawk/gawk-${version}" {
             exists
         }
-        write "${src}/gawk/gawk-5.3.0/dso_stub.c" "void *__dso_handle __attribute__((weak)) = (void *)0;\n"
+        write "${src}/gawk/gawk-${version}/dso_stub.c" "void *__dso_handle __attribute__((weak)) = (void *)0;\n"
     }
 
     build {
-        cd "${src}/gawk/gawk-5.3.0" {
+        cd "${src}/gawk/gawk-${version}" {
             run "tcc" {
                 "-c"
                 "dso_stub.c"
@@ -74,7 +84,7 @@ package "gawk" {
             run "./configure" {
                 "--prefix=/usr"
                 "--without-readline"
-                "LIBS=${src}/gawk/gawk-5.3.0/dso_stub.o"
+                "LIBS=${src}/gawk/gawk-${version}/dso_stub.o"
                 env "CC" = "tcc"
             }
             run "make" {
@@ -85,7 +95,7 @@ package "gawk" {
     }
 
     install {
-        cd "${src}/gawk/gawk-5.3.0" {
+        cd "${src}/gawk/gawk-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"
@@ -118,13 +128,13 @@ package "gawk" {
         # usr/bin/awk is untouched: it is already a symlink, which
         # is why the link count on gawk was 2 and not 3.
         #
-        remove "${dest}/usr/bin/gawk-5.3.0"
-        symlink "gawk" to "${dest}/usr/bin/gawk-5.3.0"
+        remove "${dest}/usr/bin/gawk-${version}"
+        symlink "gawk" to "${dest}/usr/bin/gawk-${version}"
         require file "${dest}/usr/bin/gawk" {
             exists
             nonempty
         }
-        require symlink "${dest}/usr/bin/gawk-5.3.0" {
+        require symlink "${dest}/usr/bin/gawk-${version}" {
             exists
             target "gawk"
         }

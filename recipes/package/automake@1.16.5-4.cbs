@@ -39,6 +39,16 @@ package "automake" {
     release 4
     format "cixpkg"
 
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/automake/automake-{version}.tar.xz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/automake/automake-{version}.tar.xz.sig"
+            key "D5D527E7E338A682CBADB1C1217FCF7314636C07"
+        }
+    }
+
     sources {
         main "automake" {
             url "https://ftp.gnu.org/gnu/automake/automake-1.16.5.tar.xz"
@@ -77,7 +87,7 @@ package "automake" {
     }
 
     build {
-        cd "${src}/automake/automake-1.16.5" {
+        cd "${src}/automake/automake-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 env "CC" = "tcc"
@@ -90,7 +100,7 @@ package "automake" {
     }
 
     install {
-        cd "${src}/automake/automake-1.16.5" {
+        cd "${src}/automake/automake-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

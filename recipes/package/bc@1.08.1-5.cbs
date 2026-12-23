@@ -11,6 +11,16 @@ package "bc" {
 
     license "GPL-3.0-or-later"
 
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/bc/bc-{version}.tar.gz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/bc/bc-{version}.tar.gz.sig"
+            key "325B54E4653F935A25CF32BDA186278D426A38E9"
+        }
+    }
+
     sources {
         main "bc" {
             url "https://ftp.gnu.org/gnu/bc/bc-1.08.1.tar.gz"
@@ -42,13 +52,13 @@ package "bc" {
             "-la"
             "${src}/bc"
         }
-        require directory "${src}/bc/bc-1.08.1" {
+        require directory "${src}/bc/bc-${version}" {
             exists
         }
     }
 
     build {
-        cd "${src}/bc/bc-1.08.1" {
+        cd "${src}/bc/bc-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 env "CC" = "tcc"
@@ -61,7 +71,7 @@ package "bc" {
     }
 
     install {
-        cd "${src}/bc/bc-1.08.1" {
+        cd "${src}/bc/bc-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

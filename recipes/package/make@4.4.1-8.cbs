@@ -11,6 +11,16 @@ package "make" {
 
     license "GPL-3.0-or-later"
 
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/make/make-{version}.tar.gz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/make/make-{version}.tar.gz.sig"
+            key "B2508A90102F8AE3B12A0090DEACCAAEDB78137A"
+        }
+    }
+
     sources {
         main "make" {
             url "https://ftp.gnu.org/gnu/make/make-4.4.1.tar.gz"
@@ -42,13 +52,13 @@ package "make" {
             "-la"
             "${src}/make"
         }
-        require directory "${src}/make/make-4.4.1" {
+        require directory "${src}/make/make-${version}" {
             exists
         }
     }
 
     build {
-        cd "${src}/make/make-4.4.1" {
+        cd "${src}/make/make-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 env "CC" = "tcc"
@@ -61,7 +71,7 @@ package "make" {
     }
 
     install {
-        cd "${src}/make/make-4.4.1" {
+        cd "${src}/make/make-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

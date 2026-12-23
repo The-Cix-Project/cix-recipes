@@ -44,6 +44,16 @@ package "m4" {
     release 6
     format "cixpkg"
 
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://mirrors.kernel.org/gnu/m4/m4-{version}.tar.xz"
+        verify signature "openpgp-detached" {
+            url "https://mirrors.kernel.org/gnu/m4/m4-{version}.tar.xz.sig"
+            key "71C2CC22B1C4602927D2F3AAA7A16B4A2527436A"
+        }
+    }
+
     sources {
         main "m4" {
             url "https://mirrors.kernel.org/gnu/m4/m4-1.4.20.tar.xz"
@@ -73,7 +83,7 @@ package "m4" {
     prepare {
         # gnulib's bundled obstack.in.h writes (OBSTACK_CPTR) where
         # it means (_OBSTACK_CPTR).
-        replace "${src}/m4/m4-1.4.20/lib/obstack.in.h" {
+        replace "${src}/m4/m4-${version}/lib/obstack.in.h" {
             from "(OBSTACK_CPTR)"
             to "(_OBSTACK_CPTR)"
             exactly 1
@@ -81,8 +91,8 @@ package "m4" {
     }
 
     build {
-        cd "${src}/m4/m4-1.4.20" {
-            write "${src}/m4/m4-1.4.20/dso_stub.c" "void *__dso_handle __attribute__((weak)) = (void *)0;\n"
+        cd "${src}/m4/m4-${version}" {
+            write "${src}/m4/m4-${version}/dso_stub.c" "void *__dso_handle __attribute__((weak)) = (void *)0;\n"
             run "tcc" {
                 "-c"
                 "dso_stub.c"
@@ -91,7 +101,7 @@ package "m4" {
             }
             run "./configure" {
                 "--prefix=/usr"
-                "LIBS=${src}/m4/m4-1.4.20/dso_stub.o"
+                "LIBS=${src}/m4/m4-${version}/dso_stub.o"
                 env "CC" = "tcc"
                 env "AR" = "ar"
                 env "RANLIB" = "ranlib"
@@ -101,7 +111,7 @@ package "m4" {
             # Proof the cache variable was read and gnulib took the
             # REPLACE branch. Without it a silently-ignored variable
             # would fail much later, inside a generated header.
-            require file "${src}/m4/m4-1.4.20/lib/Makefile" {
+            require file "${src}/m4/m4-${version}/lib/Makefile" {
                 exists
                 contains "REPLACE_POSIX_SPAWN_FILE_ACTIONS_ADDCHDIR = 1"
             }
@@ -114,7 +124,7 @@ package "m4" {
     }
 
     install {
-        cd "${src}/m4/m4-1.4.20" {
+        cd "${src}/m4/m4-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

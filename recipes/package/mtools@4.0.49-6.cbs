@@ -29,6 +29,16 @@ package "mtools" {
     release 6
     format "cixpkg"
 
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/mtools/mtools-{version}.tar.gz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/mtools/mtools-{version}.tar.gz.sig"
+            key "51A23D9D7C4DF41AA48FA893E99CF5537790B839"
+        }
+    }
+
     sources {
         main "mtools" {
             url "https://ftp.gnu.org/gnu/mtools/mtools-4.0.49.tar.gz"
@@ -56,7 +66,7 @@ package "mtools" {
     }
 
     build {
-        cd "${src}/mtools/mtools-4.0.49" {
+        cd "${src}/mtools/mtools-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 env "CC" = "tcc"
@@ -69,7 +79,7 @@ package "mtools" {
     }
 
     install {
-        cd "${src}/mtools/mtools-4.0.49" {
+        cd "${src}/mtools/mtools-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

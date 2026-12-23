@@ -11,6 +11,16 @@ package "patch" {
 
     license "GPL-3.0-or-later"
 
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/patch/patch-{version}.tar.xz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/patch/patch-{version}.tar.xz.sig"
+            key "259B3792B3D6D319212CC4DCD5BF9FEB0313653A"
+        }
+    }
+
     sources {
         main "patch" {
             url "https://ftp.gnu.org/gnu/patch/patch-2.8.tar.xz"
@@ -42,13 +52,13 @@ package "patch" {
             "-la"
             "${src}/patch"
         }
-        require directory "${src}/patch/patch-2.8" {
+        require directory "${src}/patch/patch-${version}" {
             exists
         }
     }
 
     build {
-        cd "${src}/patch/patch-2.8" {
+        cd "${src}/patch/patch-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 env "CC" = "tcc"
@@ -60,7 +70,7 @@ package "patch" {
     }
 
     install {
-        cd "${src}/patch/patch-2.8" {
+        cd "${src}/patch/patch-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"
