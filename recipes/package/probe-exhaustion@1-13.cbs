@@ -35,6 +35,7 @@ package "probe-exhaustion" {
     }
 
     metadata {
+        "artifact_sha256" "4081fd074fdcb2da2cb3fd5d65e73de114084bb139a9fd47521a4cab4b83dbdb"
         "changelog" "1-13: release feeds and lines (cix#828)."
     }
 
