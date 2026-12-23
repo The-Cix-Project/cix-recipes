@@ -1,0 +1,82 @@
+# probe-ed25519-check -- three OpenPGP Ed25519 signatures, checked with
+# openssl instead of cixd's own reader (cix#828): the document hash is the
+# message. The fourth pairs one signature with another document's hash and
+# must fail.
+package "probe-ed25519-check" {
+    version "1"
+    release 2
+    format "cixpkg"
+
+    license "MIT"
+
+    sources {
+        main "cix" {
+            url "https://github.com/The-Cix-Project/cix/archive/0.3.0-30.tar.gz"
+            sha256 "dd045e82d183af3ee66eeffece4f65b6b1fd9fcc073a8fdb9656e2e26fa9582f"
+        }
+    }
+
+    requires {
+        build {
+            tool "bash"
+            tool "coreutils"
+            tool "openssl"
+        }
+    }
+
+    metadata {
+        "changelog" "1-2: is a release signature cixd refuses valid by another verifier."
+    }
+
+    build {
+        write "${build}/k.pem" "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAo/yU+MutacFmmn0CEX495goNrBxR24235XLMcvHYjfo=\n-----END PUBLIC KEY-----\n"
+        write "${build}/a.d64" "VTgc1s4qEHXAAQh2lzy4EIl0rQTxvTXx7i4uYIzgCzA=\n"
+        write "${build}/a.s64" "iT1cj3OGY4rGAAvJXwY9hpDFfXtWn1fmbRE9BdaGi7pZ3tAINyBvcNDnQ2DdF2Zai3jGqRnQE6RC5jAE9OVtAQ==\n"
+        write "${build}/b.d64" "WGlLBrLMuJFhFYHkrZKbbQ2Tl4p1r4n5g22J9wjueow=\n"
+        write "${build}/b.s64" "dkoFeCTlpWegkPnFZXK+OJ4n2kLXFOuSl2kzLgJG93w1prO0B/ujlWkxu4Ia7dhGp/fly6FkWrK5D2ddAtozDQ==\n"
+        write "${build}/c.d64" "/vpqm+Cj3BKgMDhCdq4HN/l5R8/xO9yRmh7n/7u5nIk=\n"
+        write "${build}/c.s64" "s1E2gAuKLAicxlVfsbWqoAOb+bVoZ91sCcHkhRih8VNSwsa90ija0aRtPJQBYiCv+nd8VAzmB0CHbxda829yBA==\n"
+        run "base64" {
+            "-d"
+            "${build}/a.d64"
+            stdout file "${build}/a.d"
+        }
+        run "base64" {
+            "-d"
+            "${build}/a.s64"
+            stdout file "${build}/a.s"
+        }
+        run "base64" {
+            "-d"
+            "${build}/b.d64"
+            stdout file "${build}/b.d"
+        }
+        run "base64" {
+            "-d"
+            "${build}/b.s64"
+            stdout file "${build}/b.s"
+        }
+        run "base64" {
+            "-d"
+            "${build}/c.d64"
+            stdout file "${build}/c.d"
+        }
+        run "base64" {
+            "-d"
+            "${build}/c.s64"
+            stdout file "${build}/c.s"
+        }
+        run "false" {
+        }
+        on_fail {
+            run "echo" { "== signature a, document a" allow_failure }
+            run "openssl" { "pkeyutl" "-verify" "-pubin" "-inkey" "${build}/k.pem" "-rawin" "-in" "${build}/a.d" "-sigfile" "${build}/a.s" allow_failure }
+            run "echo" { "== signature b, document b" allow_failure }
+            run "openssl" { "pkeyutl" "-verify" "-pubin" "-inkey" "${build}/k.pem" "-rawin" "-in" "${build}/b.d" "-sigfile" "${build}/b.s" allow_failure }
+            run "echo" { "== signature c, document c" allow_failure }
+            run "openssl" { "pkeyutl" "-verify" "-pubin" "-inkey" "${build}/k.pem" "-rawin" "-in" "${build}/c.d" "-sigfile" "${build}/c.s" allow_failure }
+            run "echo" { "== signature a, document b" allow_failure }
+            run "openssl" { "pkeyutl" "-verify" "-pubin" "-inkey" "${build}/k.pem" "-rawin" "-in" "${build}/b.d" "-sigfile" "${build}/a.s" allow_failure }
+        }
+    }
+}
