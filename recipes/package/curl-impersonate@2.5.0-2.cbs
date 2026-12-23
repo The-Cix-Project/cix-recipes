@@ -106,6 +106,7 @@ package "curl-impersonate" {
     }
 
     metadata {
+        "artifact_sha256" "b4f283d98d77f6d3ce91dac30ae9c6f6d18e2494ee745d2e3fb11ecd68d2b9e5"
         "changelog" "2.5.0-2: zlib 1.4 and zstd 1.6.0, which 2.5.0 pins in its CMakeLists.txt; 2.5.0-1 still carried the old ones and did not build (cix#828)."
     }
 
