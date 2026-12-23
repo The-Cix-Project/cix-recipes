@@ -101,6 +101,7 @@ package "libuv" {
     }
 
     metadata {
+        "artifact_sha256" "cf5ec148bc1d6d026c522ebad2adbe279c16e684ff15c1835280e344bff978e9"
         "changelog" "1.51.0-6: libuv's own signed archive instead of GitHub's copy, so its releases are followed (cix#828)."
     }
 
