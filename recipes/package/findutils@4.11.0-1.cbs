@@ -1,0 +1,90 @@
+# findutils -- find, xargs, locate, updatedb. Converted from build.sh
+# to build.cbs (ADR-0305 stage 4, #487).
+#
+# WHAT CHANGES: usr/share/{man,info,locale} is no longer deleted
+# (ADR-0306, #491) -- exactly the withdrawn categories and nothing
+# else, so there is no package-specific judgement to preserve here.
+#
+# The TCC define carries over unchanged and is not optional:
+# _GL_EXTERN_INLINE_STDHEADER_BUG=1 forces gnulib onto its own
+# designed-in `static _GL_UNUSED` fallback. Without it TCC's C99
+# inline gap makes gnulib emit globally-visible definitions of its
+# helpers in every translation unit and the link fails with dozens of
+# "defined twice" -- the same failure m4, sed, grep, coreutils and
+# bison all document.
+#
+# No hard links: the installed 4.10.0-5 lists four distinct tools
+# with no versioned or aliased twin, checked before writing rather
+# than discovered in a failed build (cix-build-system#182).
+package "findutils" {
+    version "4.11.0"
+    release 1
+    format "cixpkg"
+
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/findutils/findutils-{version}.tar.xz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/findutils/findutils-{version}.tar.xz.sig"
+            key "0CF4E8D871593224842832B888DD9E08C5DDACB9"
+        }
+    }
+
+    sources {
+        main "findutils" {
+            url "https://ftp.gnu.org/gnu/findutils/findutils-4.11.0.tar.xz"
+            sha256 "bfd19cb06cc71f3352d567e90284d8cdac02ac89774bbeadf0b533b0c11432fd"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "binutils"
+        }
+    }
+
+    metadata {
+        "changelog" "4.11.0-1: findutils 4.11.0, sha256 bfd19cb06cc71f3352d567e90284d8cdac02ac89774bbeadf0b533b0c11432fd, verified by detached signature: https://ftp.gnu.org/gnu/findutils/findutils-4.11.0.tar.xz.sig, verified under key 0CF4E8D871593224842832B888DD9E08C5DDACB9 at 2026-12-23T14:09:24Z. Written by cixd from 4.10.0-6 (ADR-0323)."
+    }
+
+    build {
+        cd "${src}/findutils/findutils-${version}" {
+            run "./configure" {
+                "--prefix=/usr"
+                env "CC" = "tcc"
+                env "CFLAGS" = "-D_GL_EXTERN_INLINE_STDHEADER_BUG=1"
+            }
+            run "make" {
+                jobs $jobs
+                "MAKEINFO=true"
+            }
+        }
+    }
+
+    install {
+        cd "${src}/findutils/findutils-${version}" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+                "MAKEINFO=true"
+            }
+        }
+        require file "${dest}/usr/bin/find" {
+            exists
+            nonempty
+        }
+        require file "${dest}/usr/bin/xargs" {
+            exists
+            nonempty
+        }
+    }
+}
