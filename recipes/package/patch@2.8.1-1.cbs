@@ -43,6 +43,7 @@ package "patch" {
     }
 
     metadata {
+        "artifact_sha256" "e1b641cce5928d5a5c49bc1cc4bd18d55a6772e18306c8f93abea1815c72784c"
         "changelog" "2.8.1-1: patch 2.8.1, sha256 3240c7959c5347c8ed347e3c4201c0337bf4240d5cf09d68889e58eeaba30e17, verified by detached signature: https://ftp.gnu.org/gnu/patch/patch-2.8.1.tar.xz.sig, verified under key 259B3792B3D6D319212CC4DCD5BF9FEB0313653A at 2026-12-23T14:09:24Z. Written by cixd from 2.8-7 (ADR-0323)."
     }
 
