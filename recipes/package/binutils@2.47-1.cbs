@@ -153,6 +153,7 @@ package "binutils" {
     }
 
     metadata {
+        "artifact_sha256" "93166a812a5533eaafe5bcbff1c4787ce8cf3647cc43f891fe896fe310870be4"
         "changelog" "2.47-1: binutils 2.47, sha256 154ab23b60070e8f27013c22977f1129425d67d1e8acd6e13010e617811e4cff, verified by detached signature: https://ftp.gnu.org/gnu/binutils/binutils-2.47.tar.xz.sig, verified under key 3A24BC1E8FB409FA9F14371813FCEF89DD9E3C4F at 2026-12-23T14:09:24Z. Written by cixd from 2.42-17 (ADR-0323)."
     }
 
