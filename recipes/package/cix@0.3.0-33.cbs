@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "630669e14c6132a80999604315326cac54a6971883b01053605473af442a06d7"
         "changelog" "0.3.0-33: a package whose releases are numbered by date can follow them (#828)."
     }
 
