@@ -35,6 +35,7 @@ package "probe-exhaustion" {
     }
 
     metadata {
+        "artifact_sha256" "74ba794334aaa8c139e0d3f57118e7d1d141c820a6296aa8adb9b3c2a9245176"
         "changelog" "1-12: detached and Ed25519 release signatures (cix#828)."
     }
 
