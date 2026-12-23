@@ -67,6 +67,7 @@ package "chrony" {
     }
 
     metadata {
+        "artifact_sha256" "cde285d9dab04279b4fbfcc59156967acb779f1b9c706ee5187d5da948f3b4b6"
         "changelog" "4.9-1: chrony 4.9, sha256 4924c6f530105bcd5b9e9e33c48a2ae1bfd889222c8480bc41601110efc864d0, verified by detached signature: https://chrony-project.org/releases/chrony-4.9-tar-gz-asc.txt, verified under key 8F375C7E8D0EE125A3D3BD51537E2B76F7680DAC at 2026-12-23T20:53:28Z. Written by cixd from 4.8-5 (ADR-0323)."
     }
 
