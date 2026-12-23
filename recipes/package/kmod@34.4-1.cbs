@@ -1,0 +1,109 @@
+# 34.2-6 named six removals in its header and coded three. This
+# revision codes all six. The three it dropped -- usr/share/fish,
+# usr/share/zsh, usr/share/pkgconfig -- took the artifact from 7 files
+# to 14, and the build did not care: nothing gates a package against
+# the file list of the revision it replaces. The file-for-file compare
+# is what found it, which is exactly the check ADR-0307 asks for.
+#
+# kmod -- modprobe, insmod, lsmod and friends, which are symlinks to
+# the one kmod binary. Converted from build.sh to build.cbs (ADR-0305
+# stage 4, #487).
+#
+# NOTHING TO RESTORE under #491, and that is worth stating rather
+# than leaving implicit: every removal this recipe makes is its own
+# judgement about what a package should ship, not the withdrawn
+# documentation policy. They all stay:
+#
+#   usr/share/{bash-completion,fish,zsh}  completions for shells this
+#                                         platform does not package
+#   usr/share/pkgconfig, usr/include, usr/lib
+#                                         libkmod's development side.
+#                                         Nothing here links libkmod;
+#                                         cixd talks to the kernel
+#                                         directly (daemon/src/kmod.c)
+#
+# --disable-manpages means there are no man pages to have deleted in
+# the first place.
+package "kmod" {
+    version "34.4"
+    release 1
+    format "cixpkg"
+
+    # kernel.org's checksum list for this directory, signed by the key the kernel recipe pins.
+    upstream "http-index" {
+        source "https://www.kernel.org/pub/linux/utils/kernel/kmod/kmod-{version}.tar.xz"
+        verify checksums "openpgp-clearsigned" {
+            url "https://www.kernel.org/pub/linux/utils/kernel/kmod/sha256sums.asc"
+            key "B8868C80BA62A1FFFAF5FDA9632D3A06589DA6B1"
+        }
+    }
+
+    sources {
+        main "kmod" {
+            url "https://www.kernel.org/pub/linux/utils/kernel/kmod/kmod-34.4.tar.xz"
+            sha256 "4c7942dda4793d08f975270322db582c9701438afd4d76ed9e6e7cf4094cb967"
+        }
+    }
+
+    requires {
+        build {
+            compiler "gcc"
+            tool "make"
+            tool "bash"
+            tool "coreutils"
+            tool "binutils"
+            tool "linux-headers"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "findutils"
+            tool "diffutils"
+            tool "pkgconf"
+            tool "zlib"
+            tool "xz"
+        }
+    }
+
+    toolchain "gcc" {
+        reason "carried from the shell revision and NOT re-measured against the pinned tcc 0.9.28rc -- ADR-0226 says a reason is a measurement with a date on it, and this one has neither, so it is a candidate for re-measuring rather than a settled fact"
+    }
+
+    metadata {
+        "changelog" "34.4-1: kmod 34.4, sha256 4c7942dda4793d08f975270322db582c9701438afd4d76ed9e6e7cf4094cb967, verified by signed checksums: kmod-34.4.tar.xz in https://www.kernel.org/pub/linux/utils/kernel/kmod/sha256sums.asc, verified under key B8868C80BA62A1FFFAF5FDA9632D3A06589DA6B1 at 2026-12-23T13:07:43Z. Written by cixd from 34.2-7 (ADR-0323)."
+    }
+
+    build {
+        cd "${src}/kmod/kmod-${version}" {
+            run "./configure" {
+                "--prefix=/usr"
+                "--sbindir=/usr/bin"
+                "--disable-manpages"
+                env "CC" = "/usr/bin/gcc"
+            }
+            run "make" {
+                jobs $jobs
+            }
+        }
+    }
+
+    install {
+        cd "${src}/kmod/kmod-${version}" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+            }
+        }
+        remove tree "${dest}/usr/share/bash-completion"
+        remove tree "${dest}/usr/share/fish"
+        remove tree "${dest}/usr/share/zsh"
+        remove tree "${dest}/usr/share/pkgconfig"
+        remove tree "${dest}/usr/include"
+        remove tree "${dest}/usr/lib"
+        # The real binary; modprobe, insmod and the rest are symlinks
+        # to it, which require file rejects (cix-build-system#175).
+        require file "${dest}/usr/bin/kmod" {
+            exists
+            nonempty
+        }
+    }
+}
