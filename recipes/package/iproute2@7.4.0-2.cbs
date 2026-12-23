@@ -91,6 +91,7 @@ package "iproute2" {
     }
 
     metadata {
+        "artifact_sha256" "78e26cbfa452d23ac5b4151f77c3e28e37096288a90c1f3e7cc1feabd8393dc1"
         "changelog" "7.4.0-2: declares zstd, which libelf.pc requires; without it pkg-config finds no libelf (cix#828). 7.4.0-1 was written by cixd and did not build."
     }
 
