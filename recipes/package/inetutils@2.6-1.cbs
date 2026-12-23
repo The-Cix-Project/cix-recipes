@@ -1,0 +1,93 @@
+# inetutils, as a CPDL recipe (ADR-0305 stage 4).
+#
+# A translation of recipes/package/inetutils/2.5-3/build.sh: same
+# tarball at the same digest, the same three configure switches, and the
+# same single binary copied out.
+#
+# Nothing is dropped here -- this is one of the recipes that never
+# pruned its own usr/share, because it never runs `make install` at all.
+# It builds the whole tree and takes one file, which is why the package
+# is one binary and no documentation: `--disable-servers
+# --disable-clients --enable-telnet` builds telnet and nothing else.
+package "inetutils" {
+    version "2.6"
+    release 1
+    format "cixpkg"
+
+    license "GPL-3.0-or-later"
+
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/inetutils/inetutils-{version}.tar.xz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/inetutils/inetutils-{version}.tar.xz.sig"
+            key "A3CC9C870B9D310ABAD4CF2F51722B08FE4745A2"
+        }
+    }
+
+    sources {
+        main "inetutils" {
+            url "https://ftp.gnu.org/gnu/inetutils/inetutils-2.6.tar.xz"
+            sha256 "68bedbfeaf73f7d86be2a7d99bcfbd4093d829f52770893919ae174c0b2357ca"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "binutils"
+            tool "findutils"
+            tool "diffutils"
+            tool "ncurses"
+        }
+        runtime {
+            package "ncurses"
+        }
+    }
+
+    metadata {
+        "changelog" "2.6-1: inetutils 2.6, sha256 68bedbfeaf73f7d86be2a7d99bcfbd4093d829f52770893919ae174c0b2357ca, verified by detached signature: https://ftp.gnu.org/gnu/inetutils/inetutils-2.6.tar.xz.sig, verified under key A3CC9C870B9D310ABAD4CF2F51722B08FE4745A2 at 2026-12-23T14:09:24Z. Written by cixd from 2.5-5 (ADR-0323)."
+    }
+
+    prepare {
+        run "ls" {
+            "-la"
+            "${src}/inetutils"
+        }
+        require directory "${src}/inetutils/inetutils-${version}" {
+            exists
+        }
+    }
+
+    build {
+        cd "${src}/inetutils/inetutils-${version}" {
+            run "./configure" {
+                "--prefix=/usr"
+                "--disable-servers"
+                "--disable-clients"
+                "--enable-telnet"
+                env "CC" = "tcc"
+            }
+            run "make" {
+                jobs $jobs
+            }
+        }
+    }
+
+    install {
+        mkdir "${dest}/usr/bin" chmod 0755
+        copy "${src}/inetutils/inetutils-${version}/telnet/telnet" to "${dest}/usr/bin/telnet"
+        require file "${dest}/usr/bin/telnet" {
+            exists
+            nonempty
+        }
+    }
+}
