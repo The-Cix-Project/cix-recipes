@@ -1,0 +1,125 @@
+# NO_INSTALL_HARDLINKS=1 ON INSTALL, and it is not a preference.
+# 2.55.0-10 built and was refused at packaging:
+#
+#   manifest: usr/bin/git is a hard link (link count 150);
+#   CIXPKG entries must have exactly one link
+#
+# git installs its ~150 builtins as hard links to one binary, and
+# CIXPKG refuses a regular file whose link count is not 1
+# (cix-build-system#182). binutils and automake hit the same wall
+# and were fixed by removing the duplicate name and re-creating it
+# as a symlink -- viable for two names, absurd for 150.
+#
+# git ships the switch: NO_INSTALL_HARDLINKS makes `make install`
+# create symlinks instead. That is upstream's own supported option
+# for exactly this situation rather than anything this platform
+# invented, and it is why git needs no per-name surgery.
+#
+# git. Converted from build.sh to build.cbs (ADR-0305 stage 4,
+# cix#487).
+#
+# NOTHING TO RESTORE under cix#491: this recipe never deleted
+# anything.
+#
+# FUZZ_OBJS= on make's command line empties the list of fuzz-test
+# objects, which `make all` otherwise compiles and nothing installs. An
+# edit used to delete the Makefile's own FUZZ_OBJS lines and named how
+# many there were, so 2.98.0 adding a tenth stopped its first build. A
+# command-line value wins over every += in the Makefile, however many.
+#
+# -D__STDC_NO_VLA__=1: glibc's regex.h sizes regexec()'s match array
+# with a C99 VLA-in-prototype expression TCC's parser rejects, and
+# the header has an explicit branch for a compiler without VLA
+# support, which TCC genuinely is.
+package "git" {
+    version "2.98.0"
+    release 2
+    format "cixpkg"
+
+    # kernel.org's checksum list for this directory, signed by the key the kernel recipe pins.
+    upstream "http-index" {
+        source "https://www.kernel.org/pub/software/scm/git/git-{version}.tar.xz"
+        verify checksums "openpgp-clearsigned" {
+            url "https://www.kernel.org/pub/software/scm/git/sha256sums.asc"
+            key "B8868C80BA62A1FFFAF5FDA9632D3A06589DA6B1"
+        }
+    }
+
+    sources {
+        main "git" {
+            url "https://www.kernel.org/pub/software/scm/git/git-2.98.0.tar.xz"
+            sha256 "e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "binutils"
+            tool "findutils"
+            tool "diffutils"
+            tool "pkgconf"
+            tool "zlib"
+            tool "perl"
+            tool "tar"
+            tool "curl"
+            tool "openssl"
+        }
+        runtime {
+            package "zlib"
+            package "curl"
+        }
+    }
+
+    metadata {
+        "changelog" "2.98.0-2: the fuzz-test objects are left out on make's command line, not by editing its Makefile (cix#828). 2.98.0-1 was written by cixd and did not build."
+    }
+
+    build {
+        cd "${src}/git/git-${version}" {
+            run "./configure" {
+                "--prefix=/usr"
+                env "CC" = "tcc"
+                env "CPPFLAGS" = "-D__STDC_NO_VLA__=1"
+            }
+            run "make" {
+                jobs $jobs
+                "FUZZ_OBJS="
+                "NO_RUST=1"
+                "NO_GETTEXT=1"
+                "NO_TCLTK=1"
+                "CURL_LDFLAGS=-lcurl"
+            }
+        }
+    }
+
+    install {
+        cd "${src}/git/git-${version}" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+                "prefix=/usr"
+                "FUZZ_OBJS="
+                "NO_RUST=1"
+                "NO_GETTEXT=1"
+                "NO_TCLTK=1"
+                "CURL_LDFLAGS=-lcurl"
+                "NO_INSTALL_HARDLINKS=1"
+            }
+        }
+        require file "${dest}/usr/libexec/git-core/git-remote-http" {
+            exists
+        }
+        require file "${dest}/usr/bin/git" {
+            exists
+            nonempty
+        }
+    }
+}
