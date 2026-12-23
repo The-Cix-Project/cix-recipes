@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "1607baa9b7cd50171215655ec42a56197028d6cd33b3da93bb47cbefd00e164c"
+        "artifact_sha256.cix-installer-tools" "5d0e061f16f36356e3968000ba0855ead8f174da007dd94122a209e941d76c49"
+        "artifact_sha256.cixd" "908904b10d6e18fb71d9faadef1bf97665cb4f31c818b4ae4251ace005225bef"
         "artifact_sha256" "52e81af033e0d0ee1c341fc6daf9ab26a37807c6b57ad3fcaff99a9a3498b09a"
         "changelog" "0.3.0-31: the disk of an owner-only volume and of its backups is the owner's (#838), an outdated copy of a tool does not keep an image (#832), and a signed list that ends in an empty line verifies (#828)."
     }
