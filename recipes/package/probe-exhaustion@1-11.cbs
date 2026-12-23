@@ -35,6 +35,7 @@ package "probe-exhaustion" {
     }
 
     metadata {
+        "artifact_sha256" "2f89288a730e6d0bac716a73a4acf7f6ab1d95daf230e365eff53d8f0fa4e5e4"
         "changelog" "1-7: a container port that outlives its container (cix#827)."
     }
 
