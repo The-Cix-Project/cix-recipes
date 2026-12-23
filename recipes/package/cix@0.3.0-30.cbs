@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "7c96f099f6975f69a0813acaebb5bd43628bca4ee61bee3669200c0ddbe73df7"
         "changelog" "0.3.0-30: a volume backup, restore or snapshot removal runs in a helper child, so cixd keeps answering while it copies (#836)."
     }
 
