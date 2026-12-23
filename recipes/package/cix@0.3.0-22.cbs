@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "9ce6a2a0fa2ceeef70e4faf907a7942764d15857f0799b3236cb1f3e7e54cb9a"
         "changelog" "0.3.0-22: releases are found on GitHub and in web directories and checked by their signatures, and a package stays on its release line (#828, ADR-0428)."
     }
 
