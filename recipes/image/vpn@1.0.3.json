@@ -1,0 +1,14 @@
+{
+  "image": "vpn",
+  "version": "1.0.3",
+  "notes": "vpn -- hibr, and longwire joining a network to the site's other sites over its switchboard.\n\nglibc is named because hibr and longwire link it. bash is longwire's runtime dependency: its launchers are /bin/sh scripts. openssl is hibr's, which loads libssl at run time. tcpdump captures on the container's own interface. nftables is what longwire's exit feature needs.\n\n1.0.3: openssl rolls, so a security fix arrives by itself. bash and nftables stay pinned.",
+  "packages": [
+    { "package": "glibc", "mode": "rolling", "version": "2.44" },
+    { "package": "bash", "mode": "pinned", "version": "5.2.37-6" },
+    { "package": "openssl", "mode": "rolling", "version": "3.0.22-1" },
+    { "package": "hibr", "mode": "rolling", "version": "0.99.560" },
+    { "package": "longwire", "mode": "rolling", "version": "0.5.5" },
+    { "package": "tcpdump", "mode": "rolling", "version": "4.99.5" },
+    { "package": "nftables", "mode": "pinned", "version": "1.1.1-5" }
+  ]
+}
