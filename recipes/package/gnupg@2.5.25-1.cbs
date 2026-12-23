@@ -73,6 +73,7 @@ package "gnupg" {
     }
 
     metadata {
+        "artifact_sha256" "908c8ab5d9a91830f425bbe003fe24b14d19f636f71a680285d016e7030adb20"
         "changelog" "2.5.25-1: gnupg 2.5.25, sha256 cb92f9dd4815d2206682a0eb93e9dec884cf9bcead374ae6a7ca91df9f250091, verified by detached signature: https://gnupg.org/ftp/gcrypt/gnupg/gnupg-2.5.25.tar.bz2.sig, verified under key 6DAA6E64A76D2840571B4902528897B826403ADA at 2026-12-23T18:33:24Z. Written by cixd from 2.5.24-2 (ADR-0323)."
     }
 
