@@ -64,6 +64,7 @@ package "sysklogd" {
     }
 
     metadata {
+        "artifact_sha256" "993b0d258b9eeaebd6bb258e7051221efa74b2deca0f6abb256434d7e24ad688"
         "changelog" "2.8.0-1: sysklogd 2.8.0, sha256 67f49c6b2e9d75ce15202db815112719f4af0db8901032f0c3a0cec1b9f65551, verified by origin trust: the release archive fetched from trusted origin https://github.com at 2026-12-23T15:26:33Z. Written by cixd from 2.7.0-7 (ADR-0323)."
     }
 
