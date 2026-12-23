@@ -61,6 +61,7 @@ package "dnsmasq" {
     }
 
     metadata {
+        "artifact_sha256" "e2ae012572c1176efd30b2dc2778adbad636b976400f409717dd8fe006a312c9"
         "changelog" "2.93-1: dnsmasq 2.93, sha256 0c00d4e5c97c8306e5fb932b348b34269c9c29a0e7df0e8e82958b407092bc19, verified by detached signature: https://thekelleys.org.uk/dnsmasq/dnsmasq-2.93.tar.xz.asc, verified under key D6EACBD6EE46B834248D111215CDDA6AE19135A2 at 2026-12-23T21:02:41Z. Written by cixd from 2.90-7 (ADR-0323)."
     }
 
