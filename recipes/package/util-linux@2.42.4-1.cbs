@@ -84,6 +84,7 @@ package "util-linux" {
     }
 
     metadata {
+        "artifact_sha256" "d8a4728fccf2274868e1af3b203acd021ff9a0eaa399ec988ba8daa5e447dac3"
         "changelog" "2.42.4-1: util-linux 2.42.4, sha256 fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec, verified by signed checksums: util-linux-2.42.4.tar.xz in https://www.kernel.org/pub/linux/utils/util-linux/v2.42/sha256sums.asc, verified under key B8868C80BA62A1FFFAF5FDA9632D3A06589DA6B1 at 2026-12-23T13:07:43Z. Written by cixd from 2.42.2-4 (ADR-0323)."
     }
 
