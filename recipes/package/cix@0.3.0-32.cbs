@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "6650b4815dd5fd948e86f78f4ea55c9de371e188b818e08ada2b28e59fd2ca39"
+        "artifact_sha256.cix-installer-tools" "62d19a28c63c1254a6497fb9e95f845c71468a79c6d6a89cf72838b5190df86c"
+        "artifact_sha256.cixd" "01ccc1035c635bdc1b3f85575fabb4e02755d006a31fdf8afcaefca3ea05daa9"
         "artifact_sha256" "258bb65c9357f0a4e04b7e4edd5dcb4f54769080bf8c83ae02ca4d8e28e6f28e"
         "changelog" "0.3.0-32: a recipe sync never takes a deployment back to a lower version (#839)."
     }
