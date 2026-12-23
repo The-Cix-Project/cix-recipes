@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "e4c973267dad539df060919e12c0b0b9f9b4ffe2a85fbbef86b8cf1043adc0bb"
+        "artifact_sha256.cix-installer-tools" "b52ca9aefdc280f5cf0d70682916067c64d0272a9bd2e9cdce8a640b8418e640"
+        "artifact_sha256.cixd" "2a082c99e60a7b5abb23f7a21191f446266aa6d7a1647c9aad663a1b3b989e53"
         "artifact_sha256" "c7429e39d2d4931826075a83b01b194973adaccd66e2a4b12ac601538f98d657"
         "changelog" "0.3.0-26: every container has /dev/fd, /dev/stdin, /dev/stdout and /dev/stderr (#831)."
     }
