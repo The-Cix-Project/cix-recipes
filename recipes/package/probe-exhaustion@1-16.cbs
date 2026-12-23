@@ -35,6 +35,7 @@ package "probe-exhaustion" {
     }
 
     metadata {
+        "artifact_sha256" "aa027ffd0a5b7ec7a28c09aa2157b9701ed440e016b3c66a90913c2bf6730818"
         "changelog" "1-16: the links in a container's dev (cix#831)."
     }
 
