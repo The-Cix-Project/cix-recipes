@@ -85,6 +85,7 @@ package "go" {
     }
 
     metadata {
+        "artifact_sha256" "9357687fbf3eab03c49bd1dbfeeea77dccbaccf0bd3b6778f413f6e80219ce6e"
         "changelog" "1.27.5-1: Go 1.27.5, which victoriametrics 1.159.0 requires; sha256 from go.dev/dl. It follows Go's releases from here on (cix#828)."
     }
 
