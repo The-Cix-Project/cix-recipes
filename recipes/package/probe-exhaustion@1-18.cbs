@@ -35,6 +35,7 @@ package "probe-exhaustion" {
     }
 
     metadata {
+        "artifact_sha256" "b0ee5d683b5162525942adb12d14999965d03ef34775b0929b374318b99a75f3"
         "changelog" "1-18: an image removed with its packages (cix#832)."
     }
 
