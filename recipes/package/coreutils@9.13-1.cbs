@@ -1,0 +1,149 @@
+# coreutils -- ls, cp, rm, install, nproc and the other ~100 tools
+# every recipe here declares. Converted from build.sh to build.cbs
+# (ADR-0305 stage 4, #487).
+#
+# WHAT CHANGES, and the first one is the largest single restoration
+# this conversion effort has made:
+#
+#   usr/share  -- no longer deleted (ADR-0306, #491). The shell recipe
+#                 removed the whole tree, which for coreutils is
+#                 info, man AND the full locale set. The artifact
+#                 grows accordingly, and the licence text this
+#                 platform lost across every GPL package comes back
+#                 with it.
+#
+#   the library staging loop -- twelve lines of first-match search
+#                 over three multiarch directories, plus a guard and
+#                 a cp -a, become three `stage library` operations
+#                 (cix-build-system#178). The hardcoded directory
+#                 list goes with them, which is the point: the shell
+#                 version searched a fixed set precisely BECAUSE
+#                 openssl and glibc move under this recipe's feet as
+#                 the platform collapses onto one library directory,
+#                 and the operation that knows how to look is a
+#                 better answer than a list that has to be maintained.
+#
+# WHY THOSE THREE LIBRARIES. Measured with ldd across all 102
+# binaries this build produces: every one links libc and nothing
+# else, except `ls`, which links libcap.so.2 for its file-capability
+# display, and the sha*sum family, which links libcrypto.so.3 for
+# OpenSSL-backed digests. libcap is staged as its soname plus the
+# versioned target it points at; libcrypto's filename already IS its
+# soname, so it needs no second name.
+#
+# usr/libexec/coreutils/libstdbuf.so is kept -- it is stdbuf's real
+# LD_PRELOAD buffering helper, not documentation.
+#
+# The __dso_handle stub: a direct tcc link with no libtool driving it
+# can leave __dso_handle undefined, since glibc's static-destructor
+# bookkeeping expects a symbol the normal CRT path supplies. Declared
+# weak, so a toolchain that already provides one silently wins, and
+# handed to configure through LIBS so every link gets it.
+#
+# FORCE_UNSAFE_CONFIGURE=1 because the build runs as root in the
+# sandbox and coreutils' configure refuses that by default.
+# _GL_EXTERN_INLINE_STDHEADER_BUG=1 is gnulib's own designed-in
+# escape hatch for a compiler whose C99 inline linkage it cannot
+# detect as broken -- it forces `static _GL_UNUSED`, so the
+# "defined twice" collision across translation units cannot happen.
+package "coreutils" {
+    version "9.13"
+    release 1
+    format "cixpkg"
+
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/coreutils/coreutils-{version}.tar.xz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/coreutils/coreutils-{version}.tar.xz.sig"
+            key "6C37DC12121A5006BC1DB804DF6FD971306037D9"
+        }
+    }
+
+    sources {
+        main "coreutils" {
+            url "https://ftp.gnu.org/gnu/coreutils/coreutils-9.13.tar.xz"
+            sha256 "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "binutils"
+            tool "findutils"
+            tool "diffutils"
+            # The two libraries coreutils links (#510). They were
+            # reached undeclared, through whatever else the composed
+            # environment carried; now the build names them.
+            tool "libcap"
+            tool "openssl"
+        }
+        # libcap and libcrypto are dependencies, not contents (#510).
+        # Up to 9.11-8 coreutils shipped its own copies of both, so two
+        # packages owned the same files, and the libcap copy rotted: it
+        # named libcap.so.2.66 while the image carried 2.78.
+        runtime {
+            package "libcap"
+            package "openssl"
+        }
+    }
+
+
+    metadata {
+        "changelog" "9.13-1: coreutils 9.13, sha256 10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9, verified by detached signature: https://ftp.gnu.org/gnu/coreutils/coreutils-9.13.tar.xz.sig, verified under key 6C37DC12121A5006BC1DB804DF6FD971306037D9 at 2026-12-23T21:53:43Z. Written by cixd from 9.12-1 (ADR-0323)."
+    }
+
+    build {
+        cd "${src}/coreutils/coreutils-${version}" {
+            write "${src}/coreutils/coreutils-${version}/dso_stub.c" "void *__dso_handle __attribute__((weak)) = (void *)0;\n"
+            run "tcc" {
+                "-c"
+                "dso_stub.c"
+                "-o"
+                "dso_stub.o"
+            }
+            run "./configure" {
+                "--prefix=/usr"
+                "LIBS=${src}/coreutils/coreutils-${version}/dso_stub.o"
+                env "CC" = "tcc"
+                env "FORCE_UNSAFE_CONFIGURE" = "1"
+                env "CFLAGS" = "-D_FORTIFY_SOURCE=0 -D_GL_EXTERN_INLINE_STDHEADER_BUG=1"
+            }
+            run "make" {
+                "MAKEINFO=true"
+                jobs $jobs
+            }
+        }
+    }
+
+    install {
+        cd "${src}/coreutils/coreutils-${version}" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+                "MAKEINFO=true"
+            }
+        }
+        require file "${dest}/usr/bin/ls" {
+            exists
+            nonempty
+        }
+        require file "${dest}/usr/bin/sha256sum" {
+            exists
+            nonempty
+        }
+        require file "${dest}/usr/libexec/coreutils/libstdbuf.so" {
+            exists
+            nonempty
+        }
+    }
+}
