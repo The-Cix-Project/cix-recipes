@@ -79,6 +79,7 @@ package "git" {
     }
 
     metadata {
+        "artifact_sha256" "c9f325241af5ec5189171e89cc80451b7723cc484eb1724351e0a69b86d1ca5b"
         "changelog" "2.98.0-2: the fuzz-test objects are left out on make's command line, not by editing its Makefile (cix#828). 2.98.0-1 was written by cixd and did not build."
     }
 
