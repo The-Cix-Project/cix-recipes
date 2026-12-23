@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "258bb65c9357f0a4e04b7e4edd5dcb4f54769080bf8c83ae02ca4d8e28e6f28e"
         "changelog" "0.3.0-32: a recipe sync never takes a deployment back to a lower version (#839)."
     }
 
