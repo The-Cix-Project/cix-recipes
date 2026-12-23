@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "c7429e39d2d4931826075a83b01b194973adaccd66e2a4b12ac601538f98d657"
         "changelog" "0.3.0-26: every container has /dev/fd, /dev/stdin, /dev/stdout and /dev/stderr (#831)."
     }
 
