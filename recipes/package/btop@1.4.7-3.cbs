@@ -60,6 +60,14 @@ package "btop" {
     release 3
     format "cixpkg"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "github-tags" {
+        tag "v{version}"
+        source "https://github.com/aristocratos/btop/archive/refs/tags/v{version}.tar.gz"
+        verify origin
+    }
+
     sources {
         main "btop" {
             url "https://github.com/aristocratos/btop/archive/refs/tags/v1.4.7.tar.gz"
@@ -105,7 +113,7 @@ package "btop" {
     # compute a relative installation prefix and fail cc1plus lookup
     # with a misleading "posix_spawnp: No such file or directory".
     build {
-        cd "${src}/btop/btop-1.4.7" {
+        cd "${src}/btop/btop-${version}" {
             run "make" {
                 "CXX=/usr/bin/g++"
                 "VERBOSE=true"
@@ -124,7 +132,7 @@ package "btop" {
     }
 
     install {
-        cd "${src}/btop/btop-1.4.7" {
+        cd "${src}/btop/btop-${version}" {
             run "make" {
                 "DESTDIR=${dest}"
                 "PREFIX=/usr"

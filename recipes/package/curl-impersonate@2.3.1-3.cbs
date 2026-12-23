@@ -27,6 +27,14 @@ package "curl-impersonate" {
 
     license "MIT"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "github-tags" {
+        tag "v{version}"
+        source "https://github.com/lexiforest/curl-impersonate/archive/refs/tags/v{version}.tar.gz"
+        verify origin
+    }
+
     sources {
         main "ci" {
             url "https://github.com/lexiforest/curl-impersonate/archive/refs/tags/v2.3.1.tar.gz"
@@ -103,7 +111,7 @@ package "curl-impersonate" {
     }
 
     prepare {
-        require file "${src}/ci/curl-impersonate-2.3.1/CMakeLists.txt" {
+        require file "${src}/ci/curl-impersonate-${version}/CMakeLists.txt" {
             exists
         }
         mkdir "${build}/cmk/cares-prefix/src" parents
@@ -131,7 +139,7 @@ package "curl-impersonate" {
 
     build {
         run "cmake" {
-            "-S" "${src}/ci/curl-impersonate-2.3.1"
+            "-S" "${src}/ci/curl-impersonate-${version}"
             "-B" "${build}/cmk"
             "-DCMAKE_BUILD_TYPE=Release"
             "-DCMAKE_INSTALL_PREFIX=/usr/lib/curl-impersonate"

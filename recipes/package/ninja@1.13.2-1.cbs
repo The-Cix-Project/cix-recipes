@@ -32,6 +32,14 @@ package "ninja" {
 
     license "Apache-2.0"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "github-tags" {
+        tag "v{version}"
+        source "https://github.com/ninja-build/ninja/archive/refs/tags/v{version}.tar.gz"
+        verify origin
+    }
+
     sources {
         main "ninja" {
             url "https://github.com/ninja-build/ninja/archive/refs/tags/v1.13.2.tar.gz"
@@ -63,13 +71,13 @@ package "ninja" {
     }
 
     prepare {
-        require directory "${src}/ninja/ninja-1.13.2" {
+        require directory "${src}/ninja/ninja-${version}" {
             exists
         }
     }
 
     build {
-        cd "${src}/ninja/ninja-1.13.2" {
+        cd "${src}/ninja/ninja-${version}" {
             run "cmake" {
                 "-S"
                 "."
@@ -90,7 +98,7 @@ package "ninja" {
 
     install {
         mkdir "${dest}/usr/bin" chmod 0755
-        copy "${src}/ninja/ninja-1.13.2/build/ninja" to "${dest}/usr/bin/ninja"
+        copy "${src}/ninja/ninja-${version}/build/ninja" to "${dest}/usr/bin/ninja"
         chmod 0755 "${dest}/usr/bin/ninja"
         require file "${dest}/usr/bin/ninja" {
             exists

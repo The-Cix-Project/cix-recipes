@@ -60,6 +60,13 @@ package "bird" {
     release 13
     format "cixpkg"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "http-index" {
+        source "https://bird.nic.cz/download/bird-{version}.tar.gz"
+        verify origin
+    }
+
     sources {
         main "bird" {
             url "https://bird.nic.cz/download/bird-2.19.1.tar.gz"
@@ -105,7 +112,7 @@ package "bird" {
     }
 
     build {
-        cd "${src}/bird/bird-2.19.1" {
+        cd "${src}/bird/bird-${version}" {
             run "autoreconf" {
                 "-fi"
             }
@@ -131,14 +138,14 @@ package "bird" {
             run "./bird" {
                 "--version"
                 expect {
-                    stderr contains "2.19.1"
+                    stderr contains "${version}"
                 }
             }
         }
     }
 
     install {
-        cd "${src}/bird/bird-2.19.1" {
+        cd "${src}/bird/bird-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

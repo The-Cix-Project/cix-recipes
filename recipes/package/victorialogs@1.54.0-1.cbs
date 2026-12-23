@@ -24,6 +24,14 @@ package "victorialogs" {
     format "cixpkg"
     license "Apache-2.0"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "github-tags" {
+        tag "v{version}"
+        source "https://github.com/VictoriaMetrics/VictoriaLogs/archive/refs/tags/v{version}.tar.gz"
+        verify origin
+    }
+
     sources {
         main "victorialogs" {
             url "https://github.com/VictoriaMetrics/VictoriaLogs/archive/refs/tags/v1.54.0.tar.gz"
@@ -48,16 +56,16 @@ package "victorialogs" {
     }
 
     prepare {
-        require file "${src}/victorialogs/VictoriaLogs-1.54.0/vendor/modules.txt" {
+        require file "${src}/victorialogs/VictoriaLogs-${version}/vendor/modules.txt" {
             exists
             nonempty
         }
-        require directory "${src}/victorialogs/VictoriaLogs-1.54.0/app/victoria-logs" {
+        require directory "${src}/victorialogs/VictoriaLogs-${version}/app/victoria-logs" {
             exists
         }
         on_fail {
             run "ls" { "-1" "${src}/victorialogs" allow_failure }
-            run "ls" { "-1" "${src}/victorialogs/VictoriaLogs-1.54.0" allow_failure }
+            run "ls" { "-1" "${src}/victorialogs/VictoriaLogs-${version}" allow_failure }
         }
     }
 
@@ -70,11 +78,11 @@ package "victorialogs" {
                 stdout contains "go1.27"
             }
         }
-        cd "${src}/victorialogs/VictoriaLogs-1.54.0" {
+        cd "${src}/victorialogs/VictoriaLogs-${version}" {
             run "go" {
                 "build"
                 "-trimpath"
-                "-ldflags" "-s -w -X github.com/VictoriaMetrics/VictoriaMetrics/lib/buildinfo.Version=victoria-logs-cix-tags-v1.54.0"
+                "-ldflags" "-s -w -X github.com/VictoriaMetrics/VictoriaMetrics/lib/buildinfo.Version=victoria-logs-cix-tags-v${version}"
                 "-o" "victoria-logs"
                 "./app/victoria-logs"
                 env "GOWORK" = "off"
@@ -92,7 +100,7 @@ package "victorialogs" {
             run "./victoria-logs" {
                 "-version"
                 expect {
-                    stdout contains "v1.54.0"
+                    stdout contains "v${version}"
                 }
             }
         }
@@ -100,7 +108,7 @@ package "victorialogs" {
 
     install {
         mkdir "${dest}/usr/bin" parents
-        copy "${src}/victorialogs/VictoriaLogs-1.54.0/victoria-logs" to "${dest}/usr/bin/victoria-logs"
+        copy "${src}/victorialogs/VictoriaLogs-${version}/victoria-logs" to "${dest}/usr/bin/victoria-logs"
         require file "${dest}/usr/bin/victoria-logs" {
             exists
             executable

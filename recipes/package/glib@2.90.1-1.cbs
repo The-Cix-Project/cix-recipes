@@ -33,6 +33,14 @@ package "glib" {
 
     license "LGPL-2.1-or-later"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "http-index" {
+        line "2.90"
+        source "https://download.gnome.org/sources/glib/2.90/glib-{version}.tar.xz"
+        verify origin
+    }
+
     sources {
         main "glib" {
             url "https://download.gnome.org/sources/glib/2.90/glib-2.90.1.tar.xz"
@@ -75,17 +83,17 @@ package "glib" {
     }
 
     prepare {
-        require directory "${src}/glib/glib-2.90.1" {
+        require directory "${src}/glib/glib-${version}" {
             exists
         }
-        require file "${src}/glib/glib-2.90.1/meson.build" {
+        require file "${src}/glib/glib-${version}/meson.build" {
             exists
             nonempty
         }
     }
 
     build {
-        cd "${src}/glib/glib-2.90.1" {
+        cd "${src}/glib/glib-${version}" {
             run "meson" {
                 "setup"
                 "build"
@@ -104,7 +112,7 @@ package "glib" {
     }
 
     install {
-        cd "${src}/glib/glib-2.90.1" {
+        cd "${src}/glib/glib-${version}" {
             run "meson" {
                 "install"
                 "-C"

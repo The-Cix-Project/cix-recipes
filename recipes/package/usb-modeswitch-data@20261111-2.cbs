@@ -26,6 +26,13 @@ package "usb-modeswitch-data" {
 
     license "GPL-2.0-or-later"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "http-index" {
+        source "https://www.draisberghof.de/usb_modeswitch/usb-modeswitch-data-{version}.tar.bz2"
+        verify origin
+    }
+
     sources {
         main "data" {
             url "https://www.draisberghof.de/usb_modeswitch/usb-modeswitch-data-20261111.tar.bz2"
@@ -49,9 +56,9 @@ package "usb-modeswitch-data" {
 
     install {
         mkdir "${dest}/usr/share" parents
-        move "${src}/data/usb-modeswitch-data-20261111/usb_modeswitch.d" to "${dest}/usr/share/usb_modeswitch"
+        move "${src}/data/usb-modeswitch-data-${version}/usb_modeswitch.d" to "${dest}/usr/share/usb_modeswitch"
         mkdir "${dest}/usr/share/licenses/usb-modeswitch-data" parents
-        copy "${src}/data/usb-modeswitch-data-20261111/COPYING" to "${dest}/usr/share/licenses/usb-modeswitch-data/COPYING"
+        copy "${src}/data/usb-modeswitch-data-${version}/COPYING" to "${dest}/usr/share/licenses/usb-modeswitch-data/COPYING"
         require file "${dest}/usr/share/usb_modeswitch/0bda:1a2b:uMa=Realtek" {
             exists
             nonempty

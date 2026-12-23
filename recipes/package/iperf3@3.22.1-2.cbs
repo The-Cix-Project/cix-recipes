@@ -24,6 +24,14 @@ package "iperf3" {
 
     license "BSD-3-Clause"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "github-tags" {
+        tag "{version}"
+        source "https://github.com/esnet/iperf/releases/download/{version}/iperf-{version}.tar.gz"
+        verify origin
+    }
+
     sources {
         main "iperf" {
             url "https://github.com/esnet/iperf/releases/download/3.22.1/iperf-3.22.1.tar.gz"
@@ -55,7 +63,7 @@ package "iperf3" {
     }
 
     prepare {
-        require directory "${src}/iperf/iperf-3.22.1" {
+        require directory "${src}/iperf/iperf-${version}" {
             exists
         }
         on_fail {
@@ -64,7 +72,7 @@ package "iperf3" {
     }
 
     build {
-        cd "${src}/iperf/iperf-3.22.1" {
+        cd "${src}/iperf/iperf-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--disable-shared"
@@ -79,7 +87,7 @@ package "iperf3" {
     }
 
     install {
-        cd "${src}/iperf/iperf-3.22.1" {
+        cd "${src}/iperf/iperf-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"
@@ -93,7 +101,7 @@ package "iperf3" {
             "--version"
             stdout file "${build}/version.txt"
         }
-        run "grep" { "-q" "iperf 3.22.1" "${build}/version.txt" }
+        run "grep" { "-q" "iperf ${version}" "${build}/version.txt" }
         on_fail {
             run "cat" { "${build}/version.txt" allow_failure }
             run "ls" { "-laR" "${dest}/usr" allow_failure }

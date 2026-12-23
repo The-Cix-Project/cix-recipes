@@ -36,6 +36,14 @@ package "htop" {
 
     license "GPL-2.0-or-later"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "github-tags" {
+        tag "{version}"
+        source "https://github.com/htop-dev/htop/releases/download/{version}/htop-{version}.tar.xz"
+        verify origin
+    }
+
     sources {
         main "htop" {
             url "https://github.com/htop-dev/htop/releases/download/3.5.2/htop-3.5.2.tar.xz"
@@ -72,7 +80,7 @@ package "htop" {
             "-la"
             "${src}/htop"
         }
-        require directory "${src}/htop/htop-3.5.2" {
+        require directory "${src}/htop/htop-${version}" {
             exists
         }
     }
@@ -96,7 +104,7 @@ package "htop" {
         # variable that has to reach a `make` or a sub-configure, which
         # is why the issue asks for the rule rather than working around
         # it everywhere.
-        cd "${src}/htop/htop-3.5.2" {
+        cd "${src}/htop/htop-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--with-curses=ncursesw"
@@ -117,18 +125,18 @@ package "htop" {
         # The binary runs, and it is the version this recipe says it is.
         # A non-zero exit fails the run; output without the version
         # fails the assertion.
-        cd "${src}/htop/htop-3.5.2" {
+        cd "${src}/htop/htop-${version}" {
             run "./htop" {
                 "--version"
                 expect {
-                    stdout contains "3.5.2"
+                    stdout contains "${version}"
                 }
             }
         }
     }
 
     install {
-        cd "${src}/htop/htop-3.5.2" {
+        cd "${src}/htop/htop-${version}" {
             run "make" {
                 "DESTDIR=${dest}"
                 "install"

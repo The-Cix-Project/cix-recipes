@@ -31,6 +31,14 @@ package "sysklogd" {
     release 7
     format "cixpkg"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "github-tags" {
+        tag "v{version}"
+        source "https://github.com/troglobit/sysklogd/releases/download/v{version}/sysklogd-{version}.tar.gz"
+        verify origin
+    }
+
     sources {
         main "sysklogd" {
             url "https://github.com/troglobit/sysklogd/releases/download/v2.7.0/sysklogd-2.7.0.tar.gz"
@@ -61,14 +69,14 @@ package "sysklogd" {
     }
 
     build {
-        cd "${src}/sysklogd/sysklogd-2.7.0" {
+        cd "${src}/sysklogd/sysklogd-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--disable-shared"
                 env "CC" = "tcc"
                 env "CFLAGS" = "-D__STDC_NO_VLA__=1"
             }
-            write "${src}/sysklogd/sysklogd-2.7.0/dso_stub.c" "void *__dso_handle __attribute__((weak)) = (void *)0;\n"
+            write "${src}/sysklogd/sysklogd-${version}/dso_stub.c" "void *__dso_handle __attribute__((weak)) = (void *)0;\n"
             run "tcc" {
                 "-c"
                 "dso_stub.c"
@@ -225,8 +233,8 @@ package "sysklogd" {
         mkdir "${dest}/usr/bin" chmod 0755
         mkdir "${dest}/etc" chmod 0755
         mkdir "${dest}/var/log" chmod 0755
-        copy "${src}/sysklogd/sysklogd-2.7.0/syslogd" to "${dest}/usr/sbin/syslogd"
-        copy "${src}/sysklogd/sysklogd-2.7.0/logger" to "${dest}/usr/bin/logger"
+        copy "${src}/sysklogd/sysklogd-${version}/syslogd" to "${dest}/usr/sbin/syslogd"
+        copy "${src}/sysklogd/sysklogd-${version}/logger" to "${dest}/usr/bin/logger"
         chmod 0755 "${dest}/usr/sbin/syslogd"
         chmod 0755 "${dest}/usr/bin/logger"
         write "${dest}/etc/syslog.conf" "*.*\t/var/log/messages\n"

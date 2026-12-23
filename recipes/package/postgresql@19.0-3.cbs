@@ -20,6 +20,13 @@ package "postgresql" {
 
     license "PostgreSQL"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "http-index" {
+        source "https://ftp.postgresql.org/pub/source/v{version}/postgresql-{version}.tar.gz"
+        verify origin
+    }
+
     sources {
         main "postgresql" {
             url "https://ftp.postgresql.org/pub/source/v19.0/postgresql-19.0.tar.gz"
@@ -140,7 +147,7 @@ package "postgresql" {
     }
 
     prepare {
-        require file "${src}/postgresql/postgresql-19.0/configure" {
+        require file "${src}/postgresql/postgresql-${version}/configure" {
             exists
         }
         on_fail {
@@ -149,7 +156,7 @@ package "postgresql" {
     }
 
     build {
-        cd "${src}/postgresql/postgresql-19.0" {
+        cd "${src}/postgresql/postgresql-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--with-ssl=openssl"
@@ -165,12 +172,12 @@ package "postgresql" {
             }
         }
         on_fail {
-            run "tail" { "-n" "80" "${src}/postgresql/postgresql-19.0/config.log" allow_failure }
+            run "tail" { "-n" "80" "${src}/postgresql/postgresql-${version}/config.log" allow_failure }
         }
     }
 
     install {
-        cd "${src}/postgresql/postgresql-19.0" {
+        cd "${src}/postgresql/postgresql-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"
@@ -232,7 +239,7 @@ print('tz-symlinks:', n, 'hard links became symlinks over', len(names), 'files')
             "--version"
             stdout file "${build}/version.txt"
         }
-        run "grep" { "-q" "PostgreSQL) 19.0" "${build}/version.txt" }
+        run "grep" { "-q" "PostgreSQL) ${version}" "${build}/version.txt" }
         on_fail {
             run "ls" { "-1" "${dest}/usr/bin" allow_failure }
             run "ls" { "-l" "${dest}/usr/lib" allow_failure }

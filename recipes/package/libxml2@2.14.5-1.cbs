@@ -13,6 +13,14 @@ package "libxml2" {
     format "cixpkg"
     license "MIT"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "http-index" {
+        line "2.14"
+        source "https://download.gnome.org/sources/libxml2/2.14/libxml2-{version}.tar.xz"
+        verify origin
+    }
+
     sources {
         main "libxml2" {
             url "https://download.gnome.org/sources/libxml2/2.14/libxml2-2.14.5.tar.xz"
@@ -65,13 +73,13 @@ package "libxml2" {
     }
 
     prepare {
-        require directory "${src}/libxml2/libxml2-2.14.5" {
+        require directory "${src}/libxml2/libxml2-${version}" {
             exists
         }
     }
 
     build {
-        cd "${src}/libxml2/libxml2-2.14.5" {
+        cd "${src}/libxml2/libxml2-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--libdir=/usr/lib"
@@ -92,7 +100,7 @@ package "libxml2" {
     }
 
     install {
-        cd "${src}/libxml2/libxml2-2.14.5" {
+        cd "${src}/libxml2/libxml2-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

@@ -62,6 +62,14 @@ package "fastfetch" {
     release 7
     format "cixpkg"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "github-tags" {
+        tag "{version}"
+        source "https://github.com/fastfetch-cli/fastfetch/archive/refs/tags/{version}.tar.gz"
+        verify origin
+    }
+
     sources {
         main "fastfetch" {
             url "https://github.com/fastfetch-cli/fastfetch/archive/refs/tags/2.68.1.tar.gz"
@@ -96,7 +104,7 @@ package "fastfetch" {
     }
 
     build {
-        cd "${src}/fastfetch/fastfetch-2.68.1" {
+        cd "${src}/fastfetch/fastfetch-${version}" {
             run "cmake" {
                 "-S"
                 "."
@@ -136,8 +144,8 @@ package "fastfetch" {
             # after a complete, successful cmake build. The shell
             # form's `mkdir -p` was load-bearing and easy to read as
             # defensive.
-            mkdir "${src}/fastfetch/fastfetch-2.68.1/cixlogo"
-            write "${src}/fastfetch/fastfetch-2.68.1/cixlogo/cix.txt" """
+            mkdir "${src}/fastfetch/fastfetch-${version}/cixlogo"
+            write "${src}/fastfetch/fastfetch-${version}/cixlogo/cix.txt" """
             $1           ▄▄▄▄
             $1      ▄▄███████████▄
             $1    ▄██████▀▀▀▀▀██████▄           ▄▄██████▄
@@ -154,7 +162,7 @@ package "fastfetch" {
             """
             run "./build/fastfetch" {
                 "--logo"
-                "${src}/fastfetch/fastfetch-2.68.1/cixlogo/cix.txt"
+                "${src}/fastfetch/fastfetch-${version}/cixlogo/cix.txt"
                 "--structure"
                 "Title"
                 "--pipe"
@@ -183,7 +191,7 @@ package "fastfetch" {
     }
 
     install {
-        cd "${src}/fastfetch/fastfetch-2.68.1" {
+        cd "${src}/fastfetch/fastfetch-${version}" {
             run "cmake" {
                 "--install"
                 "build"
@@ -257,7 +265,7 @@ package "fastfetch" {
         # Run the binary against the config it is about to ship. The
         # failure this catches is silent: a config that parses and
         # selects nothing.
-        run "${src}/fastfetch/fastfetch-2.68.1/build/fastfetch" {
+        run "${src}/fastfetch/fastfetch-${version}/build/fastfetch" {
             "--pipe"
             "--logo"
             "none"

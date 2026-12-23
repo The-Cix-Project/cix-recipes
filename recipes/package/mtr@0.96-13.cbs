@@ -17,6 +17,14 @@ package "mtr" {
 
     license "GPL-2.0-only"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "github-tags" {
+        tag "v{version}"
+        source "https://github.com/traviscross/mtr/archive/refs/tags/v{version}.tar.gz"
+        verify origin
+    }
+
     sources {
         main "mtr" {
             url "https://github.com/traviscross/mtr/archive/refs/tags/v0.96.tar.gz"
@@ -62,14 +70,14 @@ package "mtr" {
             "-la"
             "${src}/mtr"
         }
-        require directory "${src}/mtr/mtr-0.96" {
+        require directory "${src}/mtr/mtr-${version}" {
             exists
         }
-        write "${src}/mtr/mtr-0.96/dso_stub.c" "void *__dso_handle __attribute__((weak)) = (void *)0;\n"
+        write "${src}/mtr/mtr-${version}/dso_stub.c" "void *__dso_handle __attribute__((weak)) = (void *)0;\n"
     }
 
     build {
-        cd "${src}/mtr/mtr-0.96" {
+        cd "${src}/mtr/mtr-${version}" {
             run "tcc" {
                 "-c"
                 "dso_stub.c"
@@ -85,7 +93,7 @@ package "mtr" {
                 "--without-gtk"
                 "--without-jansson"
                 "--without-ipinfo"
-                "LIBS=${src}/mtr/mtr-0.96/dso_stub.o"
+                "LIBS=${src}/mtr/mtr-${version}/dso_stub.o"
                 env "CC" = "tcc"
             }
             #
@@ -130,7 +138,7 @@ package "mtr" {
     }
 
     install {
-        cd "${src}/mtr/mtr-0.96" {
+        cd "${src}/mtr/mtr-${version}" {
             run "make" {
                 "DESTDIR=${dest}"
                 "install"

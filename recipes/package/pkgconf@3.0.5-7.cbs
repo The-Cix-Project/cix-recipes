@@ -30,6 +30,13 @@ package "pkgconf" {
 
     license "ISC"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "http-index" {
+        source "https://distfiles.ariadne.space/pkgconf/pkgconf-{version}.tar.xz"
+        verify origin
+    }
+
     sources {
         main "pkgconf" {
             url "https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.5.tar.xz"
@@ -63,13 +70,13 @@ package "pkgconf" {
             "-la"
             "${src}/pkgconf"
         }
-        require directory "${src}/pkgconf/pkgconf-3.0.5" {
+        require directory "${src}/pkgconf/pkgconf-${version}" {
             exists
         }
     }
 
     build {
-        cd "${src}/pkgconf/pkgconf-3.0.5" {
+        cd "${src}/pkgconf/pkgconf-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--disable-shared"
@@ -82,7 +89,7 @@ package "pkgconf" {
     }
 
     install {
-        cd "${src}/pkgconf/pkgconf-3.0.5" {
+        cd "${src}/pkgconf/pkgconf-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

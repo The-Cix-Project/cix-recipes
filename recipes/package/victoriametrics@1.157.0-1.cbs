@@ -24,6 +24,14 @@ package "victoriametrics" {
     format "cixpkg"
     license "Apache-2.0"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "github-tags" {
+        tag "v{version}"
+        source "https://github.com/VictoriaMetrics/VictoriaMetrics/archive/refs/tags/v{version}.tar.gz"
+        verify origin
+    }
+
     sources {
         main "victoriametrics" {
             url "https://github.com/VictoriaMetrics/VictoriaMetrics/archive/refs/tags/v1.157.0.tar.gz"
@@ -48,16 +56,16 @@ package "victoriametrics" {
     }
 
     prepare {
-        require file "${src}/victoriametrics/VictoriaMetrics-1.157.0/vendor/modules.txt" {
+        require file "${src}/victoriametrics/VictoriaMetrics-${version}/vendor/modules.txt" {
             exists
             nonempty
         }
-        require directory "${src}/victoriametrics/VictoriaMetrics-1.157.0/app/victoria-metrics" {
+        require directory "${src}/victoriametrics/VictoriaMetrics-${version}/app/victoria-metrics" {
             exists
         }
         on_fail {
             run "ls" { "-1" "${src}/victoriametrics" allow_failure }
-            run "ls" { "-1" "${src}/victoriametrics/VictoriaMetrics-1.157.0" allow_failure }
+            run "ls" { "-1" "${src}/victoriametrics/VictoriaMetrics-${version}" allow_failure }
         }
     }
 
@@ -70,11 +78,11 @@ package "victoriametrics" {
                 stdout contains "go1.27"
             }
         }
-        cd "${src}/victoriametrics/VictoriaMetrics-1.157.0" {
+        cd "${src}/victoriametrics/VictoriaMetrics-${version}" {
             run "go" {
                 "build"
                 "-trimpath"
-                "-ldflags" "-s -w -X github.com/VictoriaMetrics/VictoriaMetrics/lib/buildinfo.Version=victoria-metrics-cix-tags-v1.157.0"
+                "-ldflags" "-s -w -X github.com/VictoriaMetrics/VictoriaMetrics/lib/buildinfo.Version=victoria-metrics-cix-tags-v${version}"
                 "-o" "victoria-metrics"
                 "./app/victoria-metrics"
                 env "GOWORK" = "off"
@@ -92,7 +100,7 @@ package "victoriametrics" {
             run "./victoria-metrics" {
                 "-version"
                 expect {
-                    stdout contains "v1.157.0"
+                    stdout contains "v${version}"
                 }
             }
         }
@@ -100,7 +108,7 @@ package "victoriametrics" {
 
     install {
         mkdir "${dest}/usr/bin" parents
-        copy "${src}/victoriametrics/VictoriaMetrics-1.157.0/victoria-metrics" to "${dest}/usr/bin/victoria-metrics"
+        copy "${src}/victoriametrics/VictoriaMetrics-${version}/victoria-metrics" to "${dest}/usr/bin/victoria-metrics"
         require file "${dest}/usr/bin/victoria-metrics" {
             exists
             executable

@@ -61,6 +61,14 @@ package "perl" {
     release 10
     format "cixpkg"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "http-index" {
+        line "5.40"
+        source "https://www.cpan.org/src/5.0/perl-{version}.tar.gz"
+        verify origin
+    }
+
     sources {
         main "perl" {
             url "https://www.cpan.org/src/5.0/perl-5.40.1.tar.gz"
@@ -98,7 +106,7 @@ package "perl" {
     }
 
     build {
-        cd "${src}/perl/perl-5.40.1" {
+        cd "${src}/perl/perl-${version}" {
             # -des is "use every default, ask nothing", which is why
             # the shell form's </dev/null is not needed: Configure
             # never reads stdin under it.
@@ -111,11 +119,11 @@ package "perl" {
             # Configure must have recorded both preprocessor
             # commands. See the header for the half of this check
             # that CPDL cannot express.
-            require file "${src}/perl/perl-5.40.1/config.sh" {
+            require file "${src}/perl/perl-${version}/config.sh" {
                 exists
                 contains "cpprun='"
             }
-            require file "${src}/perl/perl-5.40.1/config.sh" {
+            require file "${src}/perl/perl-${version}/config.sh" {
                 exists
                 contains "cppstdin='"
             }
@@ -149,7 +157,7 @@ package "perl" {
     }
 
     install {
-        cd "${src}/perl/perl-5.40.1" {
+        cd "${src}/perl/perl-${version}" {
             run "make" {
                 "install.perl"
                 "DESTDIR=${dest}"
@@ -176,9 +184,9 @@ package "perl" {
         # were the same inode, so which one becomes the link is
         # arbitrary; perl is the name everything invokes, so that
         # stays the file.
-        remove "${dest}/usr/bin/perl5.40.1"
-        symlink "perl" to "${dest}/usr/bin/perl5.40.1"
-        require symlink "${dest}/usr/bin/perl5.40.1" {
+        remove "${dest}/usr/bin/perl${version}"
+        symlink "perl" to "${dest}/usr/bin/perl${version}"
+        require symlink "${dest}/usr/bin/perl${version}" {
             exists
             target "perl"
         }

@@ -44,6 +44,14 @@ package "squashfs-tools" {
     release 16
     format "cixpkg"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "github-tags" {
+        tag "{version}"
+        source "https://github.com/plougher/squashfs-tools/archive/refs/tags/{version}.tar.gz"
+        verify origin
+    }
+
     sources {
         main "squashfs-tools" {
             url "https://github.com/plougher/squashfs-tools/archive/refs/tags/4.7.5.tar.gz"
@@ -104,7 +112,7 @@ package "squashfs-tools" {
     }
 
     build {
-        cd "${src}/squashfs-tools/squashfs-tools-4.7.5/squashfs-tools" {
+        cd "${src}/squashfs-tools/squashfs-tools-${version}/squashfs-tools" {
             # -Dlinux=1 is load-bearing and not cosmetic. TCC never
             # predefines the bare "linux" macro GCC always does on a
             # Linux target, and endian_compat.h branches its entire
@@ -167,10 +175,10 @@ package "squashfs-tools" {
 
     install {
         mkdir "${dest}/usr/bin"
-        copy "${src}/squashfs-tools/squashfs-tools-4.7.5/squashfs-tools/mksquashfs" to "${dest}/usr/bin/mksquashfs"
-        copy "${src}/squashfs-tools/squashfs-tools-4.7.5/squashfs-tools/unsquashfs" to "${dest}/usr/bin/unsquashfs"
-        copy "${src}/squashfs-tools/squashfs-tools-4.7.5/squashfs-tools/sqfscat" to "${dest}/usr/bin/sqfscat"
-        copy "${src}/squashfs-tools/squashfs-tools-4.7.5/squashfs-tools/sqfstar" to "${dest}/usr/bin/sqfstar"
+        copy "${src}/squashfs-tools/squashfs-tools-${version}/squashfs-tools/mksquashfs" to "${dest}/usr/bin/mksquashfs"
+        copy "${src}/squashfs-tools/squashfs-tools-${version}/squashfs-tools/unsquashfs" to "${dest}/usr/bin/unsquashfs"
+        copy "${src}/squashfs-tools/squashfs-tools-${version}/squashfs-tools/sqfscat" to "${dest}/usr/bin/sqfscat"
+        copy "${src}/squashfs-tools/squashfs-tools-${version}/squashfs-tools/sqfstar" to "${dest}/usr/bin/sqfstar"
         require file "${dest}/usr/bin/mksquashfs" {
             exists
             executable
