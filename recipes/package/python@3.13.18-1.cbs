@@ -101,6 +101,7 @@ package "python" {
     }
 
     metadata {
+        "artifact_sha256" "6849ed1fdf7d11e0d1fccd8361139dd6a6c0bdc39d4e7d4498ad5c53b1eba127"
         "changelog" "3.13.18-1: python 3.13.18, sha256 99dbc847fb6a3fb26358370fb4c591215864116ebb584f2b89ab0b74c51dfa2a, verified by detached signature: https://www.python.org/ftp/python/3.13.18/Python-3.13.18.tgz.asc, verified under key 7169605F62C751356D054A26A821E680E5FA6305 at 2026-12-23T18:33:24Z. Written by cixd from 3.13.5-15 (ADR-0323)."
     }
 
