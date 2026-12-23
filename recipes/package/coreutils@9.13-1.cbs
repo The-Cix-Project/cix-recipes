@@ -99,6 +99,7 @@ package "coreutils" {
 
 
     metadata {
+        "artifact_sha256" "236c4e7ee188ff796384a9afc88ae8d870b97049bc39bbce8c759cfaca6225c9"
         "changelog" "9.13-1: coreutils 9.13, sha256 10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9, verified by detached signature: https://ftp.gnu.org/gnu/coreutils/coreutils-9.13.tar.xz.sig, verified under key 6C37DC12121A5006BC1DB804DF6FD971306037D9 at 2026-12-23T21:53:43Z. Written by cixd from 9.12-1 (ADR-0323)."
     }
 
