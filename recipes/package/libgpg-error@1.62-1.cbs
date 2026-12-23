@@ -57,6 +57,7 @@ package "libgpg-error" {
     }
 
     metadata {
+        "artifact_sha256" "34e85ad72e9c1d2984923e007eba5fc24d9affae639f4ae06f9e19eace9d42b7"
         "artifact_sha256.libgpg-error-dev" "7f988fb0f264bf5b1043fda3a7bb7c94c6a14ec838e9061f2cd9b8dcb5ff4ab8"
         "changelog" "1.62-1: libgpg-error 1.62, sha256 d83366a8b18ed79fcd8225bf5711bf7091edde40728b6a490b8ad0a7c012efd7, verified by detached signature: https://gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.62.tar.bz2.sig, verified under key 6DAA6E64A76D2840571B4902528897B826403ADA at 2026-12-23T18:33:24Z. Written by cixd from 1.61-1 (ADR-0323)."
     }

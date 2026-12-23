@@ -101,6 +101,8 @@ package "openssl" {
     }
 
     metadata {
+        "artifact_sha256" "52b4631b5ca2c441bb2925a2e6ed5aa90c0e46a43dfef2dbae332b7727987036"
+        "artifact_sha256.openssl-tools" "048027164d1bcc16377cbe981db8e25d76eb74ee6bfb7b537d07a355512ae705"
         "artifact_sha256.openssl-dev" "046150dca7f7da8d113545280aad84a4c52c34ebbf0e4208a849e2b4d4efedda"
         "changelog" "3.0.22-1: openssl 3.0.22, sha256 67ebca7e50d17383028045486653492195b83db95f8558709701bb47b5c1ef81, verified by detached signature: https://github.com/openssl/openssl/releases/download/openssl-3.0.22/openssl-3.0.22.tar.gz.asc, verified under key C46ED3F2CBEFDA1FDAADA44264ED7B1DCCE71CB2 at 2026-12-23T18:33:24Z. Written by cixd from 3.0.20-9 (ADR-0323)."
     }
