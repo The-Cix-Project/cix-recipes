@@ -1,0 +1,73 @@
+# Measures what cixd spends descriptors on, and how it behaves when
+# processes or descriptors run out (cix#810). It starts its own cixd.
+package "probe-exhaustion" {
+    version "1"
+    release 12
+    format "cixpkg"
+
+    license "GPL-3.0-or-later"
+
+    sources {
+        main "cix" {
+            url "https://github.com/The-Cix-Project/cix/archive/416071e3dbdb37b985386d09508b61d5cb566043.tar.gz"
+            sha256 "7588c1233dd57d2025c1c5b5ceb63c6f236212f201ff850d33a9a0d761a00e57"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "binutils"
+            tool "openssl"
+            tool "libarchive"
+            tool "curl"
+            tool "cbs"
+            tool "btrfs-progs"
+            tool "util-linux"
+            tool "ca-certificates"
+        }
+    }
+
+    metadata {
+        "changelog" "1-12: detached and Ed25519 release signatures (cix#828)."
+    }
+
+    build {
+        cd "${src}/cix/cix-416071e3dbdb37b985386d09508b61d5cb566043" {
+            run "make" {
+                "build/cixd"
+                "build/test_pgpverify"
+                "build/test_upstreamkeys"
+                "build/test_srcresolve"
+            }
+            run "build/test_pgpverify" {}
+            run "build/test_upstreamkeys" {}
+            run "build/test_srcresolve" {}
+        }
+        # The control: without the padding, a short number must fail.
+        replace "${src}/cix/cix-416071e3dbdb37b985386d09508b61d5cb566043/daemon/src/pgpverify.c" {
+            from "memcpy(out + width - len, v, len);"
+            to "memcpy(out, v, len);"
+            exactly 1
+        }
+        cd "${src}/cix/cix-416071e3dbdb37b985386d09508b61d5cb566043" {
+            run "make" {
+                "build/test_pgpverify"
+            }
+            run "build/test_pgpverify" {
+                expect exit 1
+            }
+        }
+    }
+
+    install {
+        mkdir "${dest}/usr/share/probe-exhaustion" parents
+        copy "${src}/cix/cix-416071e3dbdb37b985386d09508b61d5cb566043/LICENSE" to "${dest}/usr/share/probe-exhaustion/LICENSE"
+    }
+}
