@@ -17,6 +17,15 @@ package "libksba" {
     format "cixpkg"
     license "LGPL-2.1-or-later"
 
+    # GnuPG's signing key, from gnupg.org/signature_key.html, checked 2026-12-23.
+    upstream "http-index" {
+        source "https://gnupg.org/ftp/gcrypt/libksba/libksba-{version}.tar.bz2"
+        verify signature "openpgp-detached" {
+            url "https://gnupg.org/ftp/gcrypt/libksba/libksba-{version}.tar.bz2.sig"
+            key "6DAA6E64A76D2840571B4902528897B826403ADA"
+        }
+    }
+
     sources {
         main "src" {
             url "https://gnupg.org/ftp/gcrypt/libksba/libksba-1.9.1.tar.bz2"
@@ -66,7 +75,7 @@ package "libksba" {
     }
 
     prepare {
-        require directory "${src}/src/libksba-1.9.1" {
+        require directory "${src}/src/libksba-${version}" {
             exists
         }
         on_fail {
@@ -75,7 +84,7 @@ package "libksba" {
     }
 
     build {
-        cd "${src}/src/libksba-1.9.1" {
+        cd "${src}/src/libksba-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--libdir=/usr/lib"
@@ -89,7 +98,7 @@ package "libksba" {
     }
 
     install {
-        cd "${src}/src/libksba-1.9.1" {
+        cd "${src}/src/libksba-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

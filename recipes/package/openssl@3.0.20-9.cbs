@@ -58,6 +58,17 @@ package "openssl" {
     release 9
     format "cixpkg"
 
+    # The current signing subkey of the certificate openssl-library.org/source names, from its pubkeys.asc, checked 2026-12-23.
+    upstream "github-tags" {
+        tag "openssl-{version}"
+        line "3.0"
+        source "https://github.com/openssl/openssl/releases/download/openssl-{version}/openssl-{version}.tar.gz"
+        verify signature "openpgp-detached" {
+            url "https://github.com/openssl/openssl/releases/download/openssl-{version}/openssl-{version}.tar.gz.asc"
+            key "C46ED3F2CBEFDA1FDAADA44264ED7B1DCCE71CB2"
+        }
+    }
+
     sources {
         main "openssl" {
             url "https://github.com/openssl/openssl/releases/download/openssl-3.0.20/openssl-3.0.20.tar.gz"
@@ -125,7 +136,7 @@ package "openssl" {
     }
 
     build {
-        cd "${src}/openssl/openssl-3.0.20" {
+        cd "${src}/openssl/openssl-${version}" {
             run "perl" {
                 "./Configure"
                 "--prefix=/usr"
@@ -140,7 +151,7 @@ package "openssl" {
     }
 
     install {
-        cd "${src}/openssl/openssl-3.0.20" {
+        cd "${src}/openssl/openssl-${version}" {
             run "make" {
                 "DESTDIR=${dest}"
                 "install_sw"

@@ -65,6 +65,16 @@ package "bind-utils" {
     release 10
     format "cixpkg"
 
+    # ISC's code-signing key, from isc.org/pgpkey, checked 2026-12-23.
+    upstream "http-index" {
+        line "9.18"
+        source "https://downloads.isc.org/isc/bind9/{version}/bind-{version}.tar.xz"
+        verify signature "openpgp-detached" {
+            url "https://downloads.isc.org/isc/bind9/{version}/bind-{version}.tar.xz.asc"
+            key "D99CCEAF879747014F038D63182E23579462EFAA"
+        }
+    }
+
     sources {
         main "bind" {
             url "https://downloads.isc.org/isc/bind9/9.18.30/bind-9.18.30.tar.xz"
@@ -114,7 +124,7 @@ package "bind-utils" {
     }
 
     build {
-        cd "${src}/bind/bind-9.18.30" {
+        cd "${src}/bind/bind-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--without-python"
@@ -144,9 +154,9 @@ package "bind-utils" {
 
     install {
         mkdir "${dest}/usr/bin" chmod 0755
-        copy "${src}/bind/bind-9.18.30/bin/dig/.libs/dig" to "${dest}/usr/bin/dig"
-        copy "${src}/bind/bind-9.18.30/bin/dig/.libs/host" to "${dest}/usr/bin/host"
-        copy "${src}/bind/bind-9.18.30/bin/dig/.libs/nslookup" to "${dest}/usr/bin/nslookup"
+        copy "${src}/bind/bind-${version}/bin/dig/.libs/dig" to "${dest}/usr/bin/dig"
+        copy "${src}/bind/bind-${version}/bin/dig/.libs/host" to "${dest}/usr/bin/host"
+        copy "${src}/bind/bind-${version}/bin/dig/.libs/nslookup" to "${dest}/usr/bin/nslookup"
         chmod 0755 "${dest}/usr/bin/dig"
         chmod 0755 "${dest}/usr/bin/host"
         chmod 0755 "${dest}/usr/bin/nslookup"
@@ -163,7 +173,7 @@ package "bind-utils" {
         # upstream allows.
         mkdir "${dest}/usr/lib" chmod 0755
         run "find" {
-            "${src}/bind/bind-9.18.30/lib"
+            "${src}/bind/bind-${version}/lib"
             "-name" "lib*.so*" "-type" "f"
             "-exec" "cp" "{}" "${dest}/usr/lib/" ";"
         }

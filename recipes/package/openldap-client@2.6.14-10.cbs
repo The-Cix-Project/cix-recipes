@@ -52,6 +52,16 @@ package "openldap-client" {
 
     license "OLDAP-2.8"
 
+    # The key in openldap.org's gpg-pubkey.txt, checked 2026-12-23.
+    upstream "http-index" {
+        line "2.6"
+        source "https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-{version}.tgz"
+        verify signature "openpgp-detached" {
+            url "https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-{version}.tgz.asc"
+            key "3CE269B5398BC8B785645E987F67D5FD1CE1CBCE"
+        }
+    }
+
     sources {
         main "openldap" {
             url "https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-2.6.14.tgz"
@@ -94,13 +104,13 @@ package "openldap-client" {
             "-la"
             "${src}/openldap"
         }
-        require directory "${src}/openldap/openldap-2.6.14" {
+        require directory "${src}/openldap/openldap-${version}" {
             exists
         }
     }
 
     build {
-        cd "${src}/openldap/openldap-2.6.14" {
+        cd "${src}/openldap/openldap-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--sysconfdir=/etc"
@@ -140,7 +150,7 @@ package "openldap-client" {
     }
 
     install {
-        cd "${src}/openldap/openldap-2.6.14" {
+        cd "${src}/openldap/openldap-${version}" {
             run "make" {
                 "-C"
                 "include"

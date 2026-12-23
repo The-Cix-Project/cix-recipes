@@ -26,6 +26,16 @@ package "python" {
     release 15
     format "cixpkg"
 
+    # The 3.13 release manager's key, by the id python.org/downloads/metadata/pgp gives, checked 2026-12-23.
+    upstream "http-index" {
+        line "3.13"
+        source "https://www.python.org/ftp/python/{version}/Python-{version}.tgz"
+        verify signature "openpgp-detached" {
+            url "https://www.python.org/ftp/python/{version}/Python-{version}.tgz.asc"
+            key "7169605F62C751356D054A26A821E680E5FA6305"
+        }
+    }
+
     sources {
         main "python" {
             url "https://www.python.org/ftp/python/3.13.5/Python-3.13.5.tgz"
@@ -96,7 +106,7 @@ package "python" {
     }
 
     build {
-        cd "${src}/python/Python-3.13.5" {
+        cd "${src}/python/Python-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--enable-shared"
@@ -110,7 +120,7 @@ package "python" {
     }
 
     install {
-        cd "${src}/python/Python-3.13.5" {
+        cd "${src}/python/Python-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

@@ -30,6 +30,14 @@ package "libffi" {
 
     license "MIT"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "github-tags" {
+        tag "v{version}"
+        source "https://github.com/libffi/libffi/releases/download/v{version}/libffi-{version}.tar.gz"
+        verify origin
+    }
+
     sources {
         main "libffi" {
             url "https://github.com/libffi/libffi/releases/download/v3.8.0/libffi-3.8.0.tar.gz"
@@ -61,13 +69,13 @@ package "libffi" {
     }
 
     prepare {
-        require directory "${src}/libffi/libffi-3.8.0" {
+        require directory "${src}/libffi/libffi-${version}" {
             exists
         }
     }
 
     build {
-        cd "${src}/libffi/libffi-3.8.0" {
+        cd "${src}/libffi/libffi-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--libdir=/usr/lib"
@@ -83,7 +91,7 @@ package "libffi" {
     }
 
     install {
-        cd "${src}/libffi/libffi-3.8.0" {
+        cd "${src}/libffi/libffi-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

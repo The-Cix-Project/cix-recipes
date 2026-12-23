@@ -36,6 +36,15 @@ package "ncurses" {
 
     license "X11"
 
+    # The maintainer's key, from invisible-island.net/public, checked 2026-12-23.
+    upstream "http-index" {
+        source "https://invisible-island.net/archives/ncurses/ncurses-{version}.tar.gz"
+        verify signature "openpgp-detached" {
+            url "https://invisible-island.net/archives/ncurses/ncurses-{version}.tar.gz.asc"
+            key "19882D92DDA4C400C22C0D56CC2AF4472167BE03"
+        }
+    }
+
     sources {
         main "ncurses" {
             url "https://invisible-island.net/archives/ncurses/ncurses-6.6.tar.gz"
@@ -128,13 +137,13 @@ package "ncurses" {
             "-la"
             "${src}/ncurses"
         }
-        require directory "${src}/ncurses/ncurses-6.6" {
+        require directory "${src}/ncurses/ncurses-${version}" {
             exists
         }
     }
 
     build {
-        cd "${src}/ncurses/ncurses-6.6" {
+        cd "${src}/ncurses/ncurses-${version}" {
             run "./configure" {
                 "CC=tcc"
                 "--prefix=/usr"
@@ -196,12 +205,12 @@ package "ncurses" {
         # `grep -rlq ... || exit 1` guard could not make: if upstream
         # emits the flag in a fifth Makefile, this fails loudly instead
         # of leaving one behind.
-        replace glob "${src}/ncurses/ncurses-6.6/**/Makefile" {
+        replace glob "${src}/ncurses/ncurses-${version}/**/Makefile" {
             from ",-stats,-lc"
             to ""
             exactly 4
         }
-        cd "${src}/ncurses/ncurses-6.6" {
+        cd "${src}/ncurses/ncurses-${version}" {
             run "make" {
                 jobs $jobs
             }
@@ -209,7 +218,7 @@ package "ncurses" {
     }
 
     install {
-        cd "${src}/ncurses/ncurses-6.6" {
+        cd "${src}/ncurses/ncurses-${version}" {
             run "make" {
                 "DESTDIR=${dest}"
                 "install"
@@ -230,7 +239,7 @@ package "ncurses" {
         # The real file, not one of the soname links above: `require
         # file` lstat()s and demands a regular file, so it reports a
         # symlink as "does not exist" (cix-build-system#175).
-        require file "${dest}/usr/lib/libncursesw.so.6.6" {
+        require file "${dest}/usr/lib/libncursesw.so.${version}" {
             exists
             nonempty
         }

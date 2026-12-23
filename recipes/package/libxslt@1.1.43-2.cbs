@@ -16,6 +16,14 @@ package "libxslt" {
     format "cixpkg"
     license "MIT"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "http-index" {
+        line "1.1"
+        source "https://download.gnome.org/sources/libxslt/1.1/libxslt-{version}.tar.xz"
+        verify origin
+    }
+
     sources {
         main "libxslt" {
             url "https://download.gnome.org/sources/libxslt/1.1/libxslt-1.1.43.tar.xz"
@@ -74,13 +82,13 @@ package "libxslt" {
     }
 
     prepare {
-        require directory "${src}/libxslt/libxslt-1.1.43" {
+        require directory "${src}/libxslt/libxslt-${version}" {
             exists
         }
     }
 
     build {
-        cd "${src}/libxslt/libxslt-1.1.43" {
+        cd "${src}/libxslt/libxslt-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--libdir=/usr/lib"
@@ -99,7 +107,7 @@ package "libxslt" {
     }
 
     install {
-        cd "${src}/libxslt/libxslt-1.1.43" {
+        cd "${src}/libxslt/libxslt-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

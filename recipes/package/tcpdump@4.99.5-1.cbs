@@ -19,6 +19,15 @@ package "tcpdump" {
 
     license "BSD-3-Clause"
 
+    # The key tcpdump.org links as its RSA signing key, checked 2026-12-23.
+    upstream "http-index" {
+        source "https://www.tcpdump.org/release/tcpdump-{version}.tar.xz"
+        verify signature "openpgp-detached" {
+            url "https://www.tcpdump.org/release/tcpdump-{version}.tar.xz.sig"
+            key "1F166A5742ABB9E0249A8D30E089DEF1D9C15D0D"
+        }
+    }
+
     sources {
         main "tcpdump" {
             url "https://www.tcpdump.org/release/tcpdump-4.99.5.tar.xz"
@@ -50,13 +59,13 @@ package "tcpdump" {
     }
 
     prepare {
-        require directory "${src}/tcpdump/tcpdump-4.99.5" {
+        require directory "${src}/tcpdump/tcpdump-${version}" {
             exists
         }
     }
 
     build {
-        cd "${src}/tcpdump/tcpdump-4.99.5" {
+        cd "${src}/tcpdump/tcpdump-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--without-crypto"
@@ -71,7 +80,7 @@ package "tcpdump" {
     }
 
     install {
-        cd "${src}/tcpdump/tcpdump-4.99.5" {
+        cd "${src}/tcpdump/tcpdump-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

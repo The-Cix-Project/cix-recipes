@@ -21,6 +21,15 @@ package "gnupg" {
     format "cixpkg"
     license "GPL-3.0-or-later"
 
+    # GnuPG's signing key, from gnupg.org/signature_key.html, checked 2026-12-23.
+    upstream "http-index" {
+        source "https://gnupg.org/ftp/gcrypt/gnupg/gnupg-{version}.tar.bz2"
+        verify signature "openpgp-detached" {
+            url "https://gnupg.org/ftp/gcrypt/gnupg/gnupg-{version}.tar.bz2.sig"
+            key "6DAA6E64A76D2840571B4902528897B826403ADA"
+        }
+    }
+
     sources {
         main "src" {
             url "https://gnupg.org/ftp/gcrypt/gnupg/gnupg-2.5.24.tar.bz2"
@@ -69,13 +78,13 @@ package "gnupg" {
     }
 
     prepare {
-        require directory "${src}/src/gnupg-2.5.24" {
+        require directory "${src}/src/gnupg-${version}" {
             exists
         }
     }
 
     build {
-        cd "${src}/src/gnupg-2.5.24" {
+        cd "${src}/src/gnupg-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--libdir=/usr/lib"
@@ -101,12 +110,12 @@ package "gnupg" {
             }
         }
         on_fail {
-            run "tail" { "-40" "${src}/src/gnupg-2.5.24/config.log" allow_failure }
+            run "tail" { "-40" "${src}/src/gnupg-${version}/config.log" allow_failure }
         }
     }
 
     install {
-        cd "${src}/src/gnupg-2.5.24" {
+        cd "${src}/src/gnupg-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"
@@ -125,7 +134,7 @@ package "gnupg" {
             env "GNUPGHOME" = "${build}/gnupghome"
             stdout file "${build}/gpg-version.txt"
         }
-        run "grep" { "-q" "^gpg (GnuPG) 2.5.24" "${build}/gpg-version.txt" }
+        run "grep" { "-q" "^gpg (GnuPG) ${version}" "${build}/gpg-version.txt" }
         on_fail {
             run "cat" { "${build}/gpg-version.txt" allow_failure }
             run "ls" { "-la" "${dest}/usr/bin" allow_failure }

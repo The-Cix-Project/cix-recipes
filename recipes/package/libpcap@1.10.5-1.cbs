@@ -21,6 +21,15 @@ package "libpcap" {
 
     license "BSD-3-Clause"
 
+    # The key tcpdump.org links as its RSA signing key, checked 2026-12-23.
+    upstream "http-index" {
+        source "https://www.tcpdump.org/release/libpcap-{version}.tar.xz"
+        verify signature "openpgp-detached" {
+            url "https://www.tcpdump.org/release/libpcap-{version}.tar.xz.sig"
+            key "1F166A5742ABB9E0249A8D30E089DEF1D9C15D0D"
+        }
+    }
+
     sources {
         main "libpcap" {
             url "https://www.tcpdump.org/release/libpcap-1.10.5.tar.xz"
@@ -50,13 +59,13 @@ package "libpcap" {
     }
 
     prepare {
-        require directory "${src}/libpcap/libpcap-1.10.5" {
+        require directory "${src}/libpcap/libpcap-${version}" {
             exists
         }
     }
 
     build {
-        cd "${src}/libpcap/libpcap-1.10.5" {
+        cd "${src}/libpcap/libpcap-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--libdir=/usr/lib"
@@ -77,13 +86,13 @@ package "libpcap" {
     }
 
     install {
-        cd "${src}/libpcap/libpcap-1.10.5" {
+        cd "${src}/libpcap/libpcap-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"
             }
         }
-        require file "${dest}/usr/lib/libpcap.so.1.10.5" {
+        require file "${dest}/usr/lib/libpcap.so.${version}" {
             exists
             nonempty
         }

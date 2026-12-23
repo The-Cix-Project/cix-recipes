@@ -11,6 +11,14 @@ package "liburing" {
 
     license "LGPL-2.1-or-later OR MIT"
 
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "github-tags" {
+        tag "liburing-{version}"
+        source "https://github.com/axboe/liburing/archive/refs/tags/liburing-{version}.tar.gz"
+        verify origin
+    }
+
     sources {
         main "liburing" {
             url "https://github.com/axboe/liburing/archive/refs/tags/liburing-2.15.tar.gz"
@@ -46,7 +54,7 @@ package "liburing" {
     }
 
     prepare {
-        require file "${src}/liburing/liburing-liburing-2.15/configure" {
+        require file "${src}/liburing/liburing-liburing-${version}/configure" {
             exists
         }
         on_fail {
@@ -55,7 +63,7 @@ package "liburing" {
     }
 
     build {
-        cd "${src}/liburing/liburing-liburing-2.15" {
+        cd "${src}/liburing/liburing-liburing-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--libdir=/usr/lib"
@@ -72,7 +80,7 @@ package "liburing" {
     }
 
     install {
-        cd "${src}/liburing/liburing-liburing-2.15" {
+        cd "${src}/liburing/liburing-liburing-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"
