@@ -1,0 +1,141 @@
+# gawk, as a CPDL recipe (ADR-0305 stage 4).
+#
+# A translation of recipes/package/gawk/5.3.0-9/build.sh: same tarball
+# at the same digest, the same weak __dso_handle stub, the same
+# configure and `make install`. See recipes/package/grep/3.11-7 for why
+# the stub exists.
+#
+# The three removals split, and gawk is the case where the split is
+# worth more than usual:
+#
+#   usr/share    -- GONE (ADR-0306, #491). This one is not just
+#                   documentation: gawk installs its own awk library
+#                   files under usr/share/awk, and `rm -rf usr/share`
+#                   took those with the man pages. Anything doing
+#                   `@include` of a shipped library was relying on a
+#                   file this package deleted.
+#   usr/include  -- kept. gawkapi.h is for building gawk extensions,
+#                   which nothing here does, and a header is neither
+#                   documentation nor something finalize handles.
+#   usr/etc      -- kept, same reasoning.
+package "gawk" {
+    version "5.4.2"
+    release 1
+    format "cixpkg"
+
+    license "GPL-3.0-or-later"
+
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/gawk/gawk-{version}.tar.gz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/gawk/gawk-{version}.tar.gz.sig"
+            key "D1967C63788713177D861ED7DF597815937EC0D2"
+        }
+    }
+
+    sources {
+        main "gawk" {
+            url "https://ftp.gnu.org/gnu/gawk/gawk-5.4.2.tar.gz"
+            sha256 "79c46f5de14401663c63c8df4fc45c3bda76f6329d73b213523a7c71f32f7243"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "binutils"
+            tool "ncurses"
+        }
+    }
+
+    metadata {
+        "changelog" "5.4.2-1: gawk 5.4.2, sha256 79c46f5de14401663c63c8df4fc45c3bda76f6329d73b213523a7c71f32f7243, verified by detached signature: https://ftp.gnu.org/gnu/gawk/gawk-5.4.2.tar.gz.sig, verified under key D1967C63788713177D861ED7DF597815937EC0D2 at 2026-12-23T14:09:24Z. Written by cixd from 5.3.0-11 (ADR-0323)."
+    }
+
+    prepare {
+        run "ls" {
+            "-la"
+            "${src}/gawk"
+        }
+        require directory "${src}/gawk/gawk-${version}" {
+            exists
+        }
+        write "${src}/gawk/gawk-${version}/dso_stub.c" "void *__dso_handle __attribute__((weak)) = (void *)0;\n"
+    }
+
+    build {
+        cd "${src}/gawk/gawk-${version}" {
+            run "tcc" {
+                "-c"
+                "dso_stub.c"
+                "-o"
+                "dso_stub.o"
+            }
+            run "./configure" {
+                "--prefix=/usr"
+                "--without-readline"
+                "LIBS=${src}/gawk/gawk-${version}/dso_stub.o"
+                env "CC" = "tcc"
+            }
+            run "make" {
+                "MAKEINFO=true"
+                jobs $jobs
+            }
+        }
+    }
+
+    install {
+        cd "${src}/gawk/gawk-${version}" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+                "MAKEINFO=true"
+            }
+        }
+        remove tree "${dest}/usr/include"
+        remove tree "${dest}/usr/etc"
+        #
+        # THE VERSIONED NAME BECOMES A SYMLINK (cix#497).
+        #
+        # gawk's install-exec-hook links gawk-5.3.0 to gawk with
+        # `ln`, and CIXPKG refuses a hard link outright:
+        #
+        #     usr/bin/gawk is a hard link (link count 2);
+        #     CIXPKG entries must have exactly one link
+        #
+        # which is what kept gawk on a .tar.gz while the rest of the
+        # corpus moved to .cixpkg. Same fix as automake@1.16.5-4 and
+        # gzip@1.13-6; cbs refuses hard links by design
+        # (cix-build-system#182), and building to that contract is
+        # not a workaround.
+        #
+        # WHICH WAY ROUND IS NOT ARBITRARY. `gawk` is the real
+        # binary -- bin_PROGRAMS names it and the hook creates the
+        # versioned name afterwards -- so the versioned name is the
+        # one that becomes the link. Reversing it would send every
+        # caller of `gawk` through a symlink to gain nothing.
+        #
+        # usr/bin/awk is untouched: it is already a symlink, which
+        # is why the link count on gawk was 2 and not 3.
+        #
+        remove "${dest}/usr/bin/gawk-${version}"
+        symlink "gawk" to "${dest}/usr/bin/gawk-${version}"
+        require file "${dest}/usr/bin/gawk" {
+            exists
+            nonempty
+        }
+        require symlink "${dest}/usr/bin/gawk-${version}" {
+            exists
+            target "gawk"
+        }
+    }
+}
