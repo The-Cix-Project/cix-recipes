@@ -107,6 +107,7 @@ package "bird" {
     }
 
     metadata {
+        "artifact_sha256" "ca42c54143084cd6299c3fbf1a951966ef52dde122bcd540bf07c0b9aea6e4f5"
         "changelog" "2.20.1-1: bird 2.20.1, sha256 553dca02a9b324e3787b1d71334896d7f4afe00dad4c758c401a532bb3e86be2, verified by origin trust: the release archive fetched from trusted origin https://bird.nic.cz at 2026-12-23T15:26:33Z. Written by cixd from 2.19.1-13 (ADR-0323)."
     }
 
