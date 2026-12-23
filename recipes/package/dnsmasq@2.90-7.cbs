@@ -1,0 +1,101 @@
+# dnsmasq -- the DNS forwarder and DHCP server this platform's own
+# dns-1/dns-2 containers run. Converted from build.sh to build.cbs
+# (ADR-0305 stage 4, #487).
+#
+# Nothing to restore under #491: this recipe never deleted anything.
+# It copies one binary and writes two small files.
+#
+# THE /etc/passwd AND /etc/group ARE LOAD-BEARING, not boilerplate.
+# dnsmasq looks up its configured run-as user by name at startup --
+# even as root, even with privilege-dropping compiled out -- and
+# these images have no /etc/passwd at all, so getpwnam() legitimately
+# returns nothing and it exits with "Fatal error : Could not get
+# user/group ID of root" on every attempt. That is recorded in
+# CLAUDE.md's environment notes against chrony, which fails the same
+# way for the same reason.
+package "dnsmasq" {
+    version "2.90"
+    release 7
+    format "cixpkg"
+
+    # The maintainer's key, the one Arch verifies dnsmasq with, checked
+    # 2026-12-23.
+    upstream "http-index" {
+        source "https://thekelleys.org.uk/dnsmasq/dnsmasq-{version}.tar.xz"
+        verify signature "openpgp-detached" {
+            url "https://thekelleys.org.uk/dnsmasq/dnsmasq-{version}.tar.xz.asc"
+            key "D6EACBD6EE46B834248D111215CDDA6AE19135A2"
+        }
+    }
+
+    sources {
+        main "dnsmasq" {
+            url "https://thekelleys.org.uk/dnsmasq/dnsmasq-2.90.tar.xz"
+            sha256 "8e50309bd837bfec9649a812e066c09b6988b73d749b7d293c06c57d46a109e4"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "binutils"
+            tool "findutils"
+            tool "diffutils"
+            tool "pkgconf"
+            tool "nftables"
+            tool "libnftnl"
+            tool "libmnl"
+            tool "gmp"
+        }
+        runtime {
+            package "glibc"
+            package "nftables"
+        }
+    }
+
+    metadata {
+        "changelog" "2.90-7: the archive from the author's own site, the same bytes as Debian's copy, so releases are followed and their signatures checked (cix#828)."
+    }
+
+    build {
+        cd "${src}/dnsmasq/dnsmasq-${version}" {
+            run "make" {
+                jobs $jobs
+                "CC=tcc"
+                "PREFIX=/usr"
+                "COPTS=-DHAVE_NFTSET"
+            }
+        }
+    }
+
+    install {
+        mkdir "${dest}/usr/sbin" chmod 0755
+        mkdir "${dest}/etc" chmod 0755
+        copy "${src}/dnsmasq/dnsmasq-${version}/src/dnsmasq" to "${dest}/usr/sbin/dnsmasq"
+        chmod 0755 "${dest}/usr/sbin/dnsmasq"
+        write "${dest}/etc/passwd" "root:x:0:0:root:/root:/bin/sh\n"
+        write "${dest}/etc/group" "root:x:0:\n"
+        require file "${dest}/usr/sbin/dnsmasq" {
+            exists
+            nonempty
+        }
+        # The options line lists "nftset" when it is built in and
+        # "no-nftset" when it is not; the leading space tells them apart.
+        run "${dest}/usr/sbin/dnsmasq" {
+            "--version"
+            stdout file "${build}/dnsmasq-version.txt"
+        }
+        run "grep" {
+            "-q"
+            " nftset"
+            "${build}/dnsmasq-version.txt"
+        }
+    }
+}
