@@ -61,6 +61,7 @@ package "mtools" {
     }
 
     metadata {
+        "artifact_sha256" "25ce678bcdefccb82361e34f82e32ddf32e0121c027b245ad539bb37959c4e60"
         "changelog" "4.0.50-1: mtools 4.0.50, sha256 7f078accae7551c6b3a316ccd8296357329f7bbbc09583dcd1a2bbaeb081a7a4, verified by detached signature: https://ftp.gnu.org/gnu/mtools/mtools-4.0.50.tar.gz.sig, verified under key 51A23D9D7C4DF41AA48FA893E99CF5537790B839 at 2026-12-23T14:09:24Z. Written by cixd from 4.0.49-6 (ADR-0323)."
     }
 
