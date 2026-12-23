@@ -101,6 +101,7 @@ package "libuv" {
     }
 
     metadata {
+        "artifact_sha256" "7c43f7fba768c690a08f08794090aad4921089d26f76f9f22f825e49f0851652"
         "changelog" "1.53.0-1: libuv 1.53.0, sha256 cb0d6dd2128d5a95bd242c6cc982a24fe608fa93da57b6b4ec763b0018c53e64, verified by detached signature: https://dist.libuv.org/dist/v1.53.0/libuv-v1.53.0.tar.gz.sign, verified under key 612F0EAD9401622379DF4402F28C3C8DA33C03BE at 2026-12-23T21:56:40Z. Written by cixd from 1.51.0-6 (ADR-0323)."
     }
 
