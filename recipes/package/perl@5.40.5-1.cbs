@@ -101,6 +101,7 @@ package "perl" {
     }
 
     metadata {
+        "artifact_sha256" "6d5263efc717ec9a9cbf403d39adbb973bc729a4adba33d27e8fd2a8e5b1725a"
         "changelog" "5.40.5-1: perl 5.40.5, sha256 09d926ae2d1b277c3bce62054c41da47c981380d719c41cf980b67945cc581ed, verified by origin trust: the release archive fetched from trusted origin https://www.cpan.org at 2026-12-23T15:26:33Z. Written by cixd from 5.40.1-10 (ADR-0323)."
     }
 
