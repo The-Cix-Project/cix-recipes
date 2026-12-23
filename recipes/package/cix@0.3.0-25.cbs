@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "4c3b09868166494c0f14de6053403a1a8e88b512e8fb80fbcbb9692acd84b27c"
+        "artifact_sha256.cix-installer-tools" "a34ab07f8ba74c7abd8d12301a41804c15892c696770ed99b09111310d4da7ec"
+        "artifact_sha256.cixd" "95472f1d023782f95ec51a60b00b6d6b9cacc1a2cb479d9f235a3ec51ce608bc"
         "artifact_sha256" "28571c5a8503ac479f5f6c46bbf248aa028adad7b9c5ecaba4a616bfcd260e04"
         "changelog" "0.3.0-25: a release checked by its detached signature can be written (#828)."
     }
