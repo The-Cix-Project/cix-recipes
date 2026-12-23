@@ -61,6 +61,7 @@ package "grep" {
     }
 
     metadata {
+        "artifact_sha256" "c1edaed82d15a87d7a32752d8424c60d2975ad6b42bc4e4f6ce8ad08a6ad1dbf"
         "changelog" "3.12-1: grep 3.12, sha256 badda546dfc4b9d97e992e2c35f3b5c7f20522ffcbe2f01ba1e9cdcbe7644cdc, verified by detached signature: https://ftp.gnu.org/gnu/grep/grep-3.12.tar.gz.sig, verified under key 155D3FC500C834486D1EEA677FD9FCCB000BEEEE at 2026-12-23T14:05:08Z. Written by cixd from 3.11-8 (ADR-0323)."
     }
 
