@@ -51,6 +51,7 @@ package "victoriametrics" {
     }
 
     metadata {
+        "artifact_sha256" "650989e8d173456f9fd4eb15d1502cc38ad8c39456abc1a1f1482edf9eb47f6f"
         "changelog" "1.159.0-1: victoriametrics 1.159.0, sha256 c9fd60722afde068b9131f594439f143dbac5a40e622c9ed7db7b1ea038635e7, verified by origin trust: the release archive fetched from trusted origin https://github.com at 2026-12-23T15:26:33Z. Written by cixd from 1.157.0-1 (ADR-0323)."
     }
 
