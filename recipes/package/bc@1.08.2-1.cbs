@@ -43,6 +43,7 @@ package "bc" {
     }
 
     metadata {
+        "artifact_sha256" "39c37f58bf9d68d25d583f29850e6b8b7248b5968c897f40f79a3e38c5adec7c"
         "changelog" "1.08.2-1: bc 1.08.2, sha256 ae470fec429775653e042015edc928d07c8c3b2fc59765172a330d3d87785f86, verified by detached signature: https://ftp.gnu.org/gnu/bc/bc-1.08.2.tar.gz.sig, verified under key 325B54E4653F935A25CF32BDA186278D426A38E9 at 2026-12-23T14:09:24Z. Written by cixd from 1.08.1-5 (ADR-0323)."
     }
 
