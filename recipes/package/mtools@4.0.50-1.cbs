@@ -1,0 +1,93 @@
+# mtools -- mcopy, mmd, mformat and friends, which this project uses
+# to populate a FAT filesystem image with no loop device and no mount
+# (see test/test_boot.c for why that matters here). Converted from
+# build.sh to build.cbs (ADR-0305 stage 4, #487).
+#
+# WHAT CHANGES: `rm -rf usr/share` is gone (ADR-0306, #491), same as
+# xorriso and with the same caveat -- the shell recipe removed the
+# whole tree rather than named categories, so what returns is read
+# off the artifact rather than predicted.
+#
+# ac_cv_header_iconv_h=no carries over. mtools' configure finds
+# glibc's <iconv.h> and enables a codepage-conversion path that then
+# fails to link here; telling configure the header is absent is the
+# recipe's existing, working answer and is left exactly as it was.
+#
+# ANSWERED BY 4.0.49-5, which failed: mtools installs its tool family
+# as SYMLINKS, not hard links, so CIXPKG carries them unchanged and
+# there is nothing to work around. What failed was the assertion:
+#
+#   required file ${dest}/usr/bin/mcopy is a symbolic link;
+#   require file matches regular files only
+#
+# `require file` lstat()s and demands S_ISREG (cix-build-system#175),
+# which the recipe guide states plainly and this recipe ignored --
+# the same rule already applied correctly to libtool's soname link
+# two recipes earlier. The assertion now names the real binary.
+package "mtools" {
+    version "4.0.50"
+    release 1
+    format "cixpkg"
+
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/mtools/mtools-{version}.tar.gz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/mtools/mtools-{version}.tar.gz.sig"
+            key "51A23D9D7C4DF41AA48FA893E99CF5537790B839"
+        }
+    }
+
+    sources {
+        main "mtools" {
+            url "https://ftp.gnu.org/gnu/mtools/mtools-4.0.50.tar.gz"
+            sha256 "7f078accae7551c6b3a316ccd8296357329f7bbbc09583dcd1a2bbaeb081a7a4"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "binutils"
+        }
+    }
+
+    metadata {
+        "changelog" "4.0.50-1: mtools 4.0.50, sha256 7f078accae7551c6b3a316ccd8296357329f7bbbc09583dcd1a2bbaeb081a7a4, verified by detached signature: https://ftp.gnu.org/gnu/mtools/mtools-4.0.50.tar.gz.sig, verified under key 51A23D9D7C4DF41AA48FA893E99CF5537790B839 at 2026-12-23T14:09:24Z. Written by cixd from 4.0.49-6 (ADR-0323)."
+    }
+
+    build {
+        cd "${src}/mtools/mtools-${version}" {
+            run "./configure" {
+                "--prefix=/usr"
+                env "CC" = "tcc"
+                env "ac_cv_header_iconv_h" = "no"
+            }
+            run "make" {
+                jobs $jobs
+            }
+        }
+    }
+
+    install {
+        cd "${src}/mtools/mtools-${version}" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+            }
+        }
+        # The real binary, never one of the symlinks that point at it.
+        require file "${dest}/usr/bin/mtools" {
+            exists
+            nonempty
+        }
+    }
+}
