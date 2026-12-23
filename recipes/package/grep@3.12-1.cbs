@@ -1,0 +1,119 @@
+# grep, as a CPDL recipe (ADR-0305 stage 4).
+#
+# A translation of recipes/package/grep/3.11-6/build.sh: same tarball at
+# the same digest, the same stub object, the same configure and
+# `make install`.
+#
+# The __dso_handle stub is the interesting part, and it is the first
+# conversion here to need `write` + a compile step inside a phase.
+# glibc's static-destructor bookkeeping expects a __dso_handle symbol
+# that the normal CRT/libtool link path supplies and a direct tcc link
+# on this build image sometimes does not. The stub is `weak`, so it is
+# silently superseded wherever the toolchain already provides a real
+# one and supplies the missing definition where it does not.
+#
+# `$(pwd)` has no CPDL equivalent and needs none: the shell wrote
+# LIBS="$(pwd)/dso_stub.o" from inside the source directory, and that
+# directory has a name this recipe already knows.
+#
+# NOT translated: the shell recipe's `rm -rf "$PKG_DESTDIR/usr/lib"/*.a`.
+# grep installs no library, so that glob matched nothing and the `rm -f`
+# shrugged -- but CPDL's `remove glob` FAILS when a glob matches nothing
+# (select_paths sets ENOENT and returns 0), so translating a defensive
+# no-op faithfully would break the build. Where a static archive really
+# is produced and superseded, ADR-0251's finalize phase removes it.
+package "grep" {
+    version "3.12"
+    release 1
+    format "cixpkg"
+
+    license "GPL-3.0-or-later"
+
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/grep/grep-{version}.tar.gz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/grep/grep-{version}.tar.gz.sig"
+            key "155D3FC500C834486D1EEA677FD9FCCB000BEEEE"
+        }
+    }
+
+    sources {
+        main "grep" {
+            url "https://ftp.gnu.org/gnu/grep/grep-3.12.tar.gz"
+            sha256 "badda546dfc4b9d97e992e2c35f3b5c7f20522ffcbe2f01ba1e9cdcbe7644cdc"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "binutils"
+        }
+    }
+
+    metadata {
+        "changelog" "3.12-1: grep 3.12, sha256 badda546dfc4b9d97e992e2c35f3b5c7f20522ffcbe2f01ba1e9cdcbe7644cdc, verified by detached signature: https://ftp.gnu.org/gnu/grep/grep-3.12.tar.gz.sig, verified under key 155D3FC500C834486D1EEA677FD9FCCB000BEEEE at 2026-12-23T14:05:08Z. Written by cixd from 3.11-8 (ADR-0323)."
+    }
+
+    prepare {
+        run "ls" {
+            "-la"
+            "${src}/grep"
+        }
+        require directory "${src}/grep/grep-${version}" {
+            exists
+        }
+        write "${src}/grep/grep-${version}/dso_stub.c" "void *__dso_handle __attribute__((weak)) = (void *)0;\n"
+    }
+
+    build {
+        cd "${src}/grep/grep-${version}" {
+            run "tcc" {
+                "-c"
+                "dso_stub.c"
+                "-o"
+                "dso_stub.o"
+            }
+            # CC and CFLAGS are environment variables for configure;
+            # LIBS is a positional VAR=VALUE argument, which is how the
+            # shell form passed it and what autoconf reads.
+            run "./configure" {
+                "--prefix=/usr"
+                "LIBS=${src}/grep/grep-${version}/dso_stub.o"
+                env "CC" = "tcc"
+                env "CFLAGS" = "-D_GL_EXTERN_INLINE_STDHEADER_BUG=1"
+            }
+            run "make" {
+                "MAKEINFO=true"
+                jobs $jobs
+            }
+        }
+    }
+
+    install {
+        cd "${src}/grep/grep-${version}" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+                "MAKEINFO=true"
+            }
+        }
+        require file "${dest}/usr/bin/grep" {
+            exists
+            nonempty
+        }
+        require file "${dest}/usr/bin/egrep" {
+            exists
+            nonempty
+        }
+    }
+}
