@@ -61,6 +61,7 @@ package "pkgconf" {
     }
 
     metadata {
+        "artifact_sha256" "b7126f9d5f4bdc4eded07cc11ef68ac4c96a96cc1a6193cfe0d3b2846e882751"
         "changelog" "3.0.11-1: pkgconf 3.0.11, sha256 d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4, verified by origin trust: the release archive fetched from trusted origin https://distfiles.ariadne.space at 2026-12-23T15:26:33Z. Written by cixd from 3.0.5-7 (ADR-0323)."
     }
 
