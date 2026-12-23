@@ -1,0 +1,77 @@
+# Measures what cixd spends descriptors on, and how it behaves when
+# processes or descriptors run out (cix#810). It starts its own cixd.
+package "probe-exhaustion" {
+    version "1"
+    release 19
+    format "cixpkg"
+
+    license "GPL-3.0-or-later"
+
+    sources {
+        main "cix" {
+            url "https://github.com/The-Cix-Project/cix/archive/247828301a26c3510b6d9debbbd87a6fa1ef715b.tar.gz"
+            sha256 "7a5b285e6a24216c928b7dc944ed952f4e052a798cc47fabca7adbc0ed2791ac"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "binutils"
+            tool "openssl"
+            tool "libarchive"
+            tool "curl"
+            tool "cbs"
+            tool "btrfs-progs"
+            tool "util-linux"
+            tool "ca-certificates"
+        }
+    }
+
+    metadata {
+        "changelog" "1-19: a container's output opened by name (cix#833)."
+    }
+
+    capability "CAP_SYS_ADMIN"
+
+    build {
+        cd "${src}/cix/cix-247828301a26c3510b6d9debbbd87a6fa1ef715b" {
+            mkdir "${build}/tmp" parents
+            run "make" {
+                "build/cix-init"
+                "build/cixd"
+                "build/stdio_child"
+                "build/test_container_stdio"
+            }
+            run "build/test_container_stdio" {
+                env "TMPDIR" = "${build}/tmp"
+            }
+        }
+        # The control: with the pipe closed to others, it must fail.
+        replace "${src}/cix/cix-247828301a26c3510b6d9debbbd87a6fa1ef715b/src/container.c" {
+            from "fchmod(fds[1], 0622)"
+            to "fchmod(fds[1], 0600)"
+            exactly 1
+        }
+        cd "${src}/cix/cix-247828301a26c3510b6d9debbbd87a6fa1ef715b" {
+            run "make" {
+                "build/cixd"
+            }
+            run "build/test_container_stdio" {
+                expect exit 1
+                env "TMPDIR" = "${build}/tmp"
+            }
+        }
+    }
+
+    install {
+        mkdir "${dest}/usr/share/probe-exhaustion" parents
+        copy "${src}/cix/cix-247828301a26c3510b6d9debbbd87a6fa1ef715b/LICENSE" to "${dest}/usr/share/probe-exhaustion/LICENSE"
+    }
+}
