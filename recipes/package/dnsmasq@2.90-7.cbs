@@ -61,6 +61,7 @@ package "dnsmasq" {
     }
 
     metadata {
+        "artifact_sha256" "78ceb87a4139fab96e3cb8eddbc6c52ba6840f4a6c53c4d83d22ce0e1f9ba295"
         "changelog" "2.90-7: the archive from the author's own site, the same bytes as Debian's copy, so releases are followed and their signatures checked (cix#828)."
     }
 
