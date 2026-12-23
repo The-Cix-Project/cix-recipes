@@ -82,6 +82,7 @@ package "automake" {
     }
 
     metadata {
+        "artifact_sha256" "19971ed92bac7f1441f9530e527bd12754c7d4258ea8f5b6df2092ff5d14c023"
         "changelog" "1.20-2: the versioned names are read from the release's own APIVERSION, not written out as 1.16 (cix#828). 1.20-1 was written by cixd and did not build."
     }
 
