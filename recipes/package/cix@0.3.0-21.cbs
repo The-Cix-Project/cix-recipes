@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "ebf91c9150af6083fbe5b7054723652dcfc7e7cc3b711aad6c49792063dc403b"
         "changelog" "0.3.0-21: a container's network port goes when it exits, and a new one announces its address (#827)"
     }
 
