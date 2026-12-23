@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "60fb382a4bf140fdca26182fef27a4b8a72e1ab1e473f5d603ec8a8a232b7cd6"
         "changelog" "0.3.0-23: a package starts following its upstream without a rebuild (#828, ADR-0428)."
     }
 
