@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "4e716451c353aa268d827081982e504a69e845028501564382b59d33c9c49165"
+        "artifact_sha256.cix-installer-tools" "bb166daab8658aa22d679afe4e33a73a7006a3e505d99b9f714220f0e920d1dc"
+        "artifact_sha256.cixd" "813afd5d9e4dd776dcbeae6473013e7a9ef2bf0664316544df441c055ecbaa65"
         "artifact_sha256" "cbbdf760e41f3e6c7767f79b2471fffe679764825a742aa6435f4d3915888d2c"
         "changelog" "0.3.0-24: switching a package on refreshes its recipe, and the kernel's release list survives a restart (#828, #829)."
     }
