@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "2d5e25d6384e5cff3919f31fce32f21f792b4de090ec5ff7769a3ce3c7caea2c"
+        "artifact_sha256.cix-installer-tools" "73bca3955d4bbbb735813f5244496a6ed4cff4f8ef9b5b3264c5a4e871e46014"
+        "artifact_sha256.cixd" "3bd79de1d98a883af75994f233253c107e44e1848b3189052bf236587225fed2"
         "artifact_sha256" "9ce6a2a0fa2ceeef70e4faf907a7942764d15857f0799b3236cb1f3e7e54cb9a"
         "changelog" "0.3.0-22: releases are found on GitHub and in web directories and checked by their signatures, and a package stays on its release line (#828, ADR-0428)."
     }
