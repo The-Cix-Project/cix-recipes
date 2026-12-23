@@ -42,6 +42,16 @@ package "util-linux" {
     release 4
     format "cixpkg"
 
+    # The release directory is named for the line, so both move together. kernel.org's signed checksum list.
+    upstream "http-index" {
+        line "2.42"
+        source "https://www.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-{version}.tar.xz"
+        verify checksums "openpgp-clearsigned" {
+            url "https://www.kernel.org/pub/linux/utils/util-linux/v2.42/sha256sums.asc"
+            key "B8868C80BA62A1FFFAF5FDA9632D3A06589DA6B1"
+        }
+    }
+
     sources {
         main "util-linux" {
             url "https://www.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.2.tar.xz"
@@ -79,7 +89,7 @@ package "util-linux" {
     }
 
     build {
-        cd "${src}/util-linux/util-linux-2.42.2" {
+        cd "${src}/util-linux/util-linux-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--disable-all-programs"
@@ -102,7 +112,7 @@ package "util-linux" {
 
     install {
         mkdir "${dest}/usr/sbin" chmod 0755
-        copy "${src}/util-linux/util-linux-2.42.2/sfdisk" to "${dest}/usr/sbin/sfdisk"
+        copy "${src}/util-linux/util-linux-${version}/sfdisk" to "${dest}/usr/sbin/sfdisk"
         chmod 0755 "${dest}/usr/sbin/sfdisk"
         require file "${dest}/usr/sbin/sfdisk" {
             exists

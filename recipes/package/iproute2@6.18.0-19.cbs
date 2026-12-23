@@ -41,6 +41,16 @@ package "iproute2" {
     release 19
     format "cixpkg"
 
+    # Numbered with the kernel, so its first number is no line. kernel.org's signed checksum list.
+    upstream "http-index" {
+        line "any"
+        source "https://www.kernel.org/pub/linux/utils/net/iproute2/iproute2-{version}.tar.xz"
+        verify checksums "openpgp-clearsigned" {
+            url "https://www.kernel.org/pub/linux/utils/net/iproute2/sha256sums.asc"
+            key "B8868C80BA62A1FFFAF5FDA9632D3A06589DA6B1"
+        }
+    }
+
     sources {
         main "iproute2" {
             url "https://www.kernel.org/pub/linux/utils/net/iproute2/iproute2-6.18.0.tar.xz"
@@ -83,7 +93,7 @@ package "iproute2" {
     }
 
     build {
-        cd "${src}/iproute2/iproute2-6.18.0" {
+        cd "${src}/iproute2/iproute2-${version}" {
             # Each of these fails the build by exiting nonzero, which
             # names the module that is missing rather than letting
             # configure degrade to "no" silently.
@@ -91,7 +101,7 @@ package "iproute2" {
             run "pkg-config" { "--exists" "libelf" env "PKG_CONFIG_PATH" = "/usr/lib/pkgconfig:/lib/x86_64-linux-gnu/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig" }
             run "pkg-config" { "--exists" "zlib" env "PKG_CONFIG_PATH" = "/usr/lib/pkgconfig:/lib/x86_64-linux-gnu/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig" }
             run "pkg-config" { "--exists" "libcap" env "PKG_CONFIG_PATH" = "/usr/lib/pkgconfig:/lib/x86_64-linux-gnu/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig" }
-            require file "${src}/iproute2/iproute2-6.18.0/Makefile" {
+            require file "${src}/iproute2/iproute2-${version}/Makefile" {
                 exists
                 contains "-D_FILE_OFFSET_BITS=64"
             }
@@ -104,15 +114,15 @@ package "iproute2" {
             # library is missing. These three lines are what stops an
             # ip without BPF program loading shipping as if nothing
             # were wrong.
-            require file "${src}/iproute2/iproute2-6.18.0/config.mk" {
+            require file "${src}/iproute2/iproute2-${version}/config.mk" {
                 exists
                 contains "HAVE_MNL:=y"
             }
-            require file "${src}/iproute2/iproute2-6.18.0/config.mk" {
+            require file "${src}/iproute2/iproute2-${version}/config.mk" {
                 exists
                 contains "HAVE_ELF:=y"
             }
-            require file "${src}/iproute2/iproute2-6.18.0/config.mk" {
+            require file "${src}/iproute2/iproute2-${version}/config.mk" {
                 exists
                 contains "HAVE_CAP:=y"
             }
@@ -125,14 +135,14 @@ package "iproute2" {
             }
             # SHARED_LIBS=n is a deliberate trade; a build that
             # quietly ignored it would ship modules nothing loads.
-            require glob "${src}/iproute2/iproute2-6.18.0/**/*.so" {
+            require glob "${src}/iproute2/iproute2-${version}/**/*.so" {
                 exactly 0
             }
         }
     }
 
     install {
-        cd "${src}/iproute2/iproute2-6.18.0" {
+        cd "${src}/iproute2/iproute2-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"
@@ -154,15 +164,15 @@ package "iproute2" {
         # restored by tcc@0.9.27-12. These three prove it is still
         # there: the object is in IPOBJ, the command is registered,
         # and `ip link type vrf` has its own object too.
-        require file "${src}/iproute2/iproute2-6.18.0/ip/Makefile" {
+        require file "${src}/iproute2/iproute2-${version}/ip/Makefile" {
             exists
             contains "ipvrf.o"
         }
-        require file "${src}/iproute2/iproute2-6.18.0/ip/Makefile" {
+        require file "${src}/iproute2/iproute2-${version}/ip/Makefile" {
             exists
             contains "iplink_vrf.o"
         }
-        require file "${src}/iproute2/iproute2-6.18.0/ip/ip.c" {
+        require file "${src}/iproute2/iproute2-${version}/ip/ip.c" {
             exists
             contains "do_ipvrf"
         }

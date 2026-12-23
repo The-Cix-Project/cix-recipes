@@ -29,6 +29,15 @@ package "kmod" {
     release 7
     format "cixpkg"
 
+    # kernel.org's checksum list for this directory, signed by the key the kernel recipe pins.
+    upstream "http-index" {
+        source "https://www.kernel.org/pub/linux/utils/kernel/kmod/kmod-{version}.tar.xz"
+        verify checksums "openpgp-clearsigned" {
+            url "https://www.kernel.org/pub/linux/utils/kernel/kmod/sha256sums.asc"
+            key "B8868C80BA62A1FFFAF5FDA9632D3A06589DA6B1"
+        }
+    }
+
     sources {
         main "kmod" {
             url "https://www.kernel.org/pub/linux/utils/kernel/kmod/kmod-34.2.tar.xz"
@@ -65,7 +74,7 @@ package "kmod" {
     }
 
     build {
-        cd "${src}/kmod/kmod-34.2" {
+        cd "${src}/kmod/kmod-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--sbindir=/usr/bin"
@@ -79,7 +88,7 @@ package "kmod" {
     }
 
     install {
-        cd "${src}/kmod/kmod-34.2" {
+        cd "${src}/kmod/kmod-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"

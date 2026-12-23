@@ -15,6 +15,16 @@ package "btrfs-progs" {
     release 13
     format "cixpkg"
 
+    # Numbered with the kernel, so its first number is no line. kernel.org's signed checksum list.
+    upstream "http-index" {
+        line "any"
+        source "https://www.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v{version}.tar.xz"
+        verify checksums "openpgp-clearsigned" {
+            url "https://www.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/sha256sums.asc"
+            key "B8868C80BA62A1FFFAF5FDA9632D3A06589DA6B1"
+        }
+    }
+
     sources {
         main "btrfs-progs" {
             url "https://www.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v7.1.tar.xz"
@@ -64,7 +74,7 @@ package "btrfs-progs" {
     }
 
     build {
-        cd "${src}/btrfs-progs/btrfs-progs-v7.1" {
+        cd "${src}/btrfs-progs/btrfs-progs-v${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 "--disable-documentation"
@@ -87,8 +97,8 @@ package "btrfs-progs" {
 
     install {
         mkdir "${dest}/usr/sbin" chmod 0755
-        copy "${src}/btrfs-progs/btrfs-progs-v7.1/mkfs.btrfs" to "${dest}/usr/sbin/mkfs.btrfs"
-        copy "${src}/btrfs-progs/btrfs-progs-v7.1/btrfs" to "${dest}/usr/sbin/btrfs"
+        copy "${src}/btrfs-progs/btrfs-progs-v${version}/mkfs.btrfs" to "${dest}/usr/sbin/mkfs.btrfs"
+        copy "${src}/btrfs-progs/btrfs-progs-v${version}/btrfs" to "${dest}/usr/sbin/btrfs"
         chmod 0755 "${dest}/usr/sbin/mkfs.btrfs"
         chmod 0755 "${dest}/usr/sbin/btrfs"
         require file "${dest}/usr/sbin/mkfs.btrfs" {
