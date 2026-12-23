@@ -147,6 +147,7 @@ package "cbs" {
     }
 
     metadata {
+        "artifact_sha256" "14659204d23a0604e6e7002e39b890b36f8de43438d96ef9d07161ceaca317ac"
         "changelog" "v0.1.139-1: upstream http-index, and line, the release line a package stays on (cbs#332); build --from-phase (cbs#329)."
     }
 
