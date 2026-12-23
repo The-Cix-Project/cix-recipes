@@ -49,6 +49,7 @@ package "libxml2" {
     }
 
     metadata {
+        "artifact_sha256" "a08d0e5dc6bd05a994ea54cbccaff42759dcfbb3ed1f5b8680ae747cda54b976"
         "changelog" "2.15.4-2: configure needs pkgconf and xargs, which -1 did not declare, so it did not build. From -1: the 2.15 line, which libxslt 1.1.45 requires (at least 2.15.1); the library keeps its name, libxml2.so.16. sha256 from upstream's sha256sum file. LZMA support is gone upstream, and its manual pages now need Doxygen to build (cix#828)."
     }
 
