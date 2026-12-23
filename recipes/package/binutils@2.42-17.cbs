@@ -153,6 +153,7 @@ package "binutils" {
     }
 
     metadata {
+        "artifact_sha256" "3e6ea0a3442b9c0a3906d9651b830ab1d6aacae7966e28345438d5a8f578c4a9"
         "changelog" "2.42-17: the reason for gcc no longer names a release, which kept 2.47 from being written (cix#828)."
     }
 
