@@ -53,6 +53,7 @@ package "findutils" {
     }
 
     metadata {
+        "artifact_sha256" "e1883ef0d4fc5d46b202233d8c91a5d91f0e92019cf2ecb34a9196f84b91f80a"
         "changelog" "4.11.0-1: findutils 4.11.0, sha256 bfd19cb06cc71f3352d567e90284d8cdac02ac89774bbeadf0b533b0c11432fd, verified by detached signature: https://ftp.gnu.org/gnu/findutils/findutils-4.11.0.tar.xz.sig, verified under key 0CF4E8D871593224842832B888DD9E08C5DDACB9 at 2026-12-23T14:09:24Z. Written by cixd from 4.10.0-6 (ADR-0323)."
     }
 
