@@ -1,0 +1,83 @@
+# patch, as a CPDL recipe (ADR-0305 stage 4).
+#
+# A translation of the previous build.sh: same tarball at the same
+# digest, the same configure invocation, the same `make install`.
+#
+# The shell recipe deleted the whole of usr/share; ADR-0306 withdrew that practice (#491) and the line is gone.
+package "patch" {
+    version "2.8.1"
+    release 1
+    format "cixpkg"
+
+    license "GPL-3.0-or-later"
+
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/patch/patch-{version}.tar.xz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/patch/patch-{version}.tar.xz.sig"
+            key "259B3792B3D6D319212CC4DCD5BF9FEB0313653A"
+        }
+    }
+
+    sources {
+        main "patch" {
+            url "https://ftp.gnu.org/gnu/patch/patch-2.8.1.tar.xz"
+            sha256 "3240c7959c5347c8ed347e3c4201c0337bf4240d5cf09d68889e58eeaba30e17"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "binutils"
+        }
+    }
+
+    metadata {
+        "changelog" "2.8.1-1: patch 2.8.1, sha256 3240c7959c5347c8ed347e3c4201c0337bf4240d5cf09d68889e58eeaba30e17, verified by detached signature: https://ftp.gnu.org/gnu/patch/patch-2.8.1.tar.xz.sig, verified under key 259B3792B3D6D319212CC4DCD5BF9FEB0313653A at 2026-12-23T14:09:24Z. Written by cixd from 2.8-7 (ADR-0323)."
+    }
+
+    prepare {
+        run "ls" {
+            "-la"
+            "${src}/patch"
+        }
+        require directory "${src}/patch/patch-${version}" {
+            exists
+        }
+    }
+
+    build {
+        cd "${src}/patch/patch-${version}" {
+            run "./configure" {
+                "--prefix=/usr"
+                env "CC" = "tcc"
+            }
+            run "make" {
+                jobs $jobs
+            }
+        }
+    }
+
+    install {
+        cd "${src}/patch/patch-${version}" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+            }
+        }
+        require file "${dest}/usr/bin/patch" {
+            exists
+            nonempty
+        }
+    }
+}
