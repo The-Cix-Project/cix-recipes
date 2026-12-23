@@ -48,6 +48,7 @@ package "sed" {
     }
 
     metadata {
+        "artifact_sha256" "2284eee8c9602421522d69a59d506892e89e86a600d4c2e470c1f63e809f7299"
         "changelog" "4.10-1: sed 4.10, sha256 4d179ffaf92ec4dcec541f7c032be1c3b9a1856f4970adb95a505221702f5277, verified by detached signature: https://ftp.gnu.org/gnu/sed/sed-4.10.tar.gz.sig, verified under key 155D3FC500C834486D1EEA677FD9FCCB000BEEEE at 2026-12-23T14:05:08Z. Written by cixd from 4.9-7 (ADR-0323)."
     }
 
