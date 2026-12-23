@@ -56,6 +56,8 @@ package "libxslt" {
     }
 
     metadata {
+        "artifact_sha256.libxslt-tools" "2f2aca96e1481e8d4c0b8d1fd6d4d4579c28cc6d13a72d48a22f3903b1d71a32"
+        "artifact_sha256.libxslt-dev" "3bcca4b8eed281aa0e07fd7ea6e42d4a47dcd3e07c36844c43712f7b1ded0679"
         "artifact_sha256" "cad947f3292981d3032ba1067d2c22da079e35e1c3a4ba5936296b5658f9f7b7"
         "changelog" "1.1.45-1: libxslt 1.1.45, sha256 9acfe68419c4d06a45c550321b3212762d92f41465062ca4ea19e632ee5d216e, verified by origin trust: the release archive fetched from trusted origin https://download.gnome.org at 2026-12-23T18:33:24Z. Written by cixd from 1.1.43-2 (ADR-0323)."
     }
