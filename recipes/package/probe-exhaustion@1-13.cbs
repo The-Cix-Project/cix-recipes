@@ -1,0 +1,70 @@
+# Measures what cixd spends descriptors on, and how it behaves when
+# processes or descriptors run out (cix#810). It starts its own cixd.
+package "probe-exhaustion" {
+    version "1"
+    release 13
+    format "cixpkg"
+
+    license "GPL-3.0-or-later"
+
+    sources {
+        main "cix" {
+            url "https://github.com/The-Cix-Project/cix/archive/0f0bd7bef5e9d587cac4214716961d260e17d8a5.tar.gz"
+            sha256 "18d8bce304bfce81e9d0dee6d923561e11343afbb635d5f0bdf78e36d03a2ec0"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "binutils"
+            tool "openssl"
+            tool "libarchive"
+            tool "curl"
+            tool "cbs"
+            tool "btrfs-progs"
+            tool "util-linux"
+            tool "ca-certificates"
+        }
+    }
+
+    metadata {
+        "changelog" "1-13: release feeds and lines (cix#828)."
+    }
+
+    build {
+        cd "${src}/cix/cix-0f0bd7bef5e9d587cac4214716961d260e17d8a5" {
+            run "make" {
+                "build/cixd"
+                "build/test_pgpverify"
+                "build/test_srcdepth"
+                "build/test_srcfeed"
+                "build/test_srcupstream"
+                "build/test_srcpolicy"
+                "build/test_srcresolve"
+                "build/test_curl_guards"
+                "build/test_blocking_waits"
+                "build/test_docindex"
+            }
+            run "build/test_srcdepth" {}
+            run "build/test_srcfeed" {}
+            run "build/test_srcupstream" {}
+            run "build/test_srcpolicy" {}
+            run "build/test_srcresolve" {}
+            run "build/test_curl_guards" {}
+            run "build/test_blocking_waits" {}
+            run "build/test_docindex" {}
+        }
+    }
+
+    install {
+        mkdir "${dest}/usr/share/probe-exhaustion" parents
+        copy "${src}/cix/cix-0f0bd7bef5e9d587cac4214716961d260e17d8a5/LICENSE" to "${dest}/usr/share/probe-exhaustion/LICENSE"
+    }
+}
