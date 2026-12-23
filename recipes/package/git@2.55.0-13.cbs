@@ -53,6 +53,15 @@ package "git" {
     release 13
     format "cixpkg"
 
+    # kernel.org's checksum list for this directory, signed by the key the kernel recipe pins.
+    upstream "http-index" {
+        source "https://www.kernel.org/pub/software/scm/git/git-{version}.tar.xz"
+        verify checksums "openpgp-clearsigned" {
+            url "https://www.kernel.org/pub/software/scm/git/sha256sums.asc"
+            key "B8868C80BA62A1FFFAF5FDA9632D3A06589DA6B1"
+        }
+    }
+
     sources {
         main "git" {
             url "https://www.kernel.org/pub/software/scm/git/git-2.55.0.tar.xz"
@@ -92,13 +101,13 @@ package "git" {
     }
 
     build {
-        cd "${src}/git/git-2.55.0" {
+        cd "${src}/git/git-${version}" {
             run "./configure" {
                 "--prefix=/usr"
                 env "CC" = "tcc"
                 env "CPPFLAGS" = "-D__STDC_NO_VLA__=1"
             }
-            replace "${src}/git/git-2.55.0/Makefile" {
+            replace "${src}/git/git-${version}/Makefile" {
                 from "FUZZ_OBJS += "
                 until line
                 to ""
@@ -115,7 +124,7 @@ package "git" {
     }
 
     install {
-        cd "${src}/git/git-2.55.0" {
+        cd "${src}/git/git-${version}" {
             run "make" {
                 "install"
                 "DESTDIR=${dest}"
