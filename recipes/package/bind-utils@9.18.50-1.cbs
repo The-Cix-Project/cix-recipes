@@ -119,6 +119,7 @@ package "bind-utils" {
     }
 
     metadata {
+        "artifact_sha256" "8f6f33d5110924a48922e53eb7a2c399a3405963f1cae31ee6714246aea59b79"
         "changelog" "9.18.50-1: bind-utils 9.18.50, sha256 a24f93be94712a8c11752294410f2f8a2510ec7fdc931d207fc61cdf30e54f4d, verified by detached signature: https://downloads.isc.org/isc/bind9/9.18.50/bind-9.18.50.tar.xz.asc, verified under key D99CCEAF879747014F038D63182E23579462EFAA at 2026-12-23T18:33:24Z. Written by cixd from 9.18.30-10 (ADR-0323)."
     }
 
