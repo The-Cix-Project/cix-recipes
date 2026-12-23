@@ -76,6 +76,7 @@ package "m4" {
     }
 
     metadata {
+        "artifact_sha256" "bfd1f7e55368fda2502d369e4992b429cd6e2ba0408bc8f8f68afe28311ba9cc"
         "changelog" "1.4.21-2: 1.4.21 no longer has the misspelt obstack macro the recipe corrected, so the correction goes (cix#828). 1.4.21-1 was written by cixd and did not build."
     }
 
