@@ -54,6 +54,7 @@ package "libpcap" {
     }
 
     metadata {
+        "artifact_sha256" "09c843ca3cca857182d85c3f37bd8fd9d594b0202e03ca5e26cde4dc4b8379c4"
         "changelog" "1.11.1-1: libpcap 1.11.1, sha256 ac3b1ee6c6b3a52f77d530b4b54d08f8adcb9929c2c47ac5bfd3db70e73df6da, verified by detached signature: https://www.tcpdump.org/release/libpcap-1.11.1.tar.xz.sig, verified under key 1F166A5742ABB9E0249A8D30E089DEF1D9C15D0D at 2026-12-23T18:33:24Z. Written by cixd from 1.10.5-1 (ADR-0323)."
     }
 
