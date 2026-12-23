@@ -1,0 +1,109 @@
+# iperf3 3.22.1: network throughput testing, for checking a link's real
+# capacity between two hosts with no internet involved.
+#
+# BUILT STATIC IN ITS OWN LIBRARY. upstream builds libiperf as a shared
+# library and links iperf3 against it; --disable-shared links it into
+# the binary instead, so the binary needs nothing of its own at run time
+# and the version gate below can run it from ${dest}, where an installed
+# libiperf.so would not be on the library path.
+#
+# WITHOUT OPENSSL. iperf3's only use of it is the optional
+# username/password authentication of a test, which a link check does
+# not need.
+#
+# gcc-libs AT RUN TIME. iperf3 calls pthread_cancel(), and glibc dlopen()s
+# libgcc_s.so.1 for it, so no DT_NEEDED shows the dependency: without it
+# 3.22.1-1 aborted at its first test ("libgcc_s.so.1 must be installed for
+# pthread_cancel to work", SIGABRT).
+#
+# sha256 measured on a Cix host (probe-cix-tarball@917-1: 851587 bytes).
+package "iperf3" {
+    version "3.22.2"
+    release 1
+    format "cixpkg"
+
+    license "BSD-3-Clause"
+
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "github-tags" {
+        tag "{version}"
+        source "https://github.com/esnet/iperf/releases/download/{version}/iperf-{version}.tar.gz"
+        verify origin
+    }
+
+    sources {
+        main "iperf" {
+            url "https://github.com/esnet/iperf/releases/download/3.22.2/iperf-3.22.2.tar.gz"
+            sha256 "b9c1cc6c7e16152e0fff7921bd3a88d9d242c4670edf4df6ef815e89d9b260a4"
+        }
+    }
+
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "binutils"
+        }
+        runtime {
+            package "glibc"
+            package "gcc-libs"
+        }
+    }
+
+    metadata {
+        "changelog" "3.22.2-1: iperf3 3.22.2, sha256 b9c1cc6c7e16152e0fff7921bd3a88d9d242c4670edf4df6ef815e89d9b260a4, verified by origin trust: the release archive fetched from trusted origin https://github.com at 2026-12-23T15:26:33Z. Written by cixd from 3.22.1-2 (ADR-0323)."
+    }
+
+    prepare {
+        require directory "${src}/iperf/iperf-${version}" {
+            exists
+        }
+        on_fail {
+            run "ls" { "-la" "${src}/iperf" allow_failure }
+        }
+    }
+
+    build {
+        cd "${src}/iperf/iperf-${version}" {
+            run "./configure" {
+                "--prefix=/usr"
+                "--disable-shared"
+                "--enable-static"
+                "--without-openssl"
+                env "CC" = "tcc"
+            }
+            run "make" {
+                jobs $jobs
+            }
+        }
+    }
+
+    install {
+        cd "${src}/iperf/iperf-${version}" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+            }
+        }
+        require file "${dest}/usr/bin/iperf3" {
+            exists
+            executable
+        }
+        run "${dest}/usr/bin/iperf3" {
+            "--version"
+            stdout file "${build}/version.txt"
+        }
+        run "grep" { "-q" "iperf ${version}" "${build}/version.txt" }
+        on_fail {
+            run "cat" { "${build}/version.txt" allow_failure }
+            run "ls" { "-laR" "${dest}/usr" allow_failure }
+        }
+    }
+}
