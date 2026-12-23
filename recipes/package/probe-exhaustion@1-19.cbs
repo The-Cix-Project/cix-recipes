@@ -35,6 +35,7 @@ package "probe-exhaustion" {
     }
 
     metadata {
+        "artifact_sha256" "dfd3a536237aafbff0e99d4e2fb94bfa5f4afea9b156ff446e8c7be526424047"
         "changelog" "1-19: a container's output opened by name (cix#833)."
     }
 
