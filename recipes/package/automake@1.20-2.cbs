@@ -1,0 +1,131 @@
+# automake -- aclocal/automake and their -1.16 twins. Converted from
+# build.sh to build.cbs (ADR-0305 stage 4, #487).
+#
+# Perl scripts, not compiled binaries: aclocal and automake are
+# sed-substituted from bin/aclocal.in and bin/automake.in.
+#
+# WHAT CHANGES, and both are rules this platform already decided:
+#
+#   usr/share/{info,man,doc}  -- NO LONGER DELETED (ADR-0306, #491).
+#                                Exactly the withdrawn categories.
+#                                usr/share/aclocal-1.16 and
+#                                usr/share/automake-1.16 were always
+#                                kept and stay kept: the Automake::*
+#                                Perl modules and the install-sh /
+#                                missing / depcomp / config.guess
+#                                boilerplate that --add-missing copies
+#                                into other projects are runtime data,
+#                                not documentation.
+#
+#   automake-1.16, aclocal-1.16 -- become relative SYMLINKS.
+#                                automake's install-exec-hook creates
+#                                the versioned name as a HARD LINK to
+#                                the unversioned one, and CIXPKG
+#                                refuses a regular file whose link
+#                                count is not 1 (cix-build-system#182,
+#                                src/manifest.c:140). binutils hit the
+#                                same wall and cost two builds to
+#                                diagnose; this one is pre-empted,
+#                                from the installed 1.16.5-3 file list
+#                                showing both names.
+#
+# The remove-then-symlink is correct whichever name upstream made the
+# "real" file, and that is worth saying because it is easy to worry
+# about: with a hard link both names ARE one file, so removing either
+# leaves the other a complete regular file, and pointing the removed
+# name at it restores the pair.
+package "automake" {
+    version "1.20"
+    release 2
+    format "cixpkg"
+
+    # Signed by the key pinned here, which is in the keyring GNU publishes
+    # (ftp.gnu.org/gnu/gnu-keyring.gpg, checked 2026-12-23).
+    upstream "http-index" {
+        source "https://ftp.gnu.org/gnu/automake/automake-{version}.tar.xz"
+        verify signature "openpgp-detached" {
+            url "https://ftp.gnu.org/gnu/automake/automake-{version}.tar.xz.sig"
+            key "D5D527E7E338A682CBADB1C1217FCF7314636C07"
+        }
+    }
+
+    sources {
+        main "automake" {
+            url "https://ftp.gnu.org/gnu/automake/automake-1.20.tar.xz"
+            sha256 "f6f34dad4cbe395715762b0710f7c511e39bd5cf777e6b95818ccbecf7714248"
+        }
+    }
+
+    # autoconf is a real build input, not just a runtime one:
+    # automake's own configure probes for it, and aclocal's job is
+    # expanding autoconf's macro files.
+    requires {
+        build {
+            compiler "tcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "gawk"
+            tool "binutils"
+            tool "m4"
+            tool "perl"
+            tool "autoconf"
+            tool "findutils"
+            tool "diffutils"
+        }
+        runtime {
+            package "autoconf"
+        }
+    }
+
+    metadata {
+        "changelog" "1.20-2: the versioned names are read from the release's own APIVERSION, not written out as 1.16 (cix#828). 1.20-1 was written by cixd and did not build."
+    }
+
+    build {
+        cd "${src}/automake/automake-${version}" {
+            run "./configure" {
+                "--prefix=/usr"
+                env "CC" = "tcc"
+            }
+            run "make" {
+                jobs $jobs
+                "MAKEINFO=true"
+            }
+        }
+    }
+
+    install {
+        cd "${src}/automake/automake-${version}" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+                "MAKEINFO=true"
+            }
+        }
+        # Its version-named twins, hard links upstream makes, become
+        # symlinks. The name is automake's API version, which is not the
+        # release's (1.16 for 1.16.5), so the release says it.
+        run "sed" {
+            "-n"
+            "s/^APIVERSION=//p"
+            "${src}/automake/automake-${version}/configure"
+            stdout "api"
+        }
+        remove "${dest}/usr/bin/automake-${stdout.api}"
+        remove "${dest}/usr/bin/aclocal-${stdout.api}"
+        symlink "automake" to "${dest}/usr/bin/automake-${stdout.api}"
+        symlink "aclocal" to "${dest}/usr/bin/aclocal-${stdout.api}"
+        require file "${dest}/usr/bin/automake" {
+            exists
+            nonempty
+        }
+        require file "${dest}/usr/bin/aclocal" {
+            exists
+            nonempty
+        }
+    }
+}
