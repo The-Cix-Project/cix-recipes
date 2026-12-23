@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "cbbdf760e41f3e6c7767f79b2471fffe679764825a742aa6435f4d3915888d2c"
         "changelog" "0.3.0-24: switching a package on refreshes its recipe, and the kernel's release list survives a restart (#828, #829)."
     }
 
