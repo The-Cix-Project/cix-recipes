@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "bec8ea3e21708b19c069663a868990af526d3775ae85a1c0fdc74f53c278b034"
+        "artifact_sha256.cix-installer-tools" "26c02951b97f550dc167aca4cede921045dd870214079480628f80e7658110cc"
+        "artifact_sha256.cixd" "4c483bdd50ad27ca521a8fc08c94255affe0db3d9bd9d8a322e82a1f5995b7ec"
         "artifact_sha256" "b96babf882dd1ed52f1681f9152a17acdb0d0a1eaebf838fa0409a3709805a26"
         "changelog" "0.3.0-37: BREAKING: cixctl reaches another machine over TLS and checks its certificate; drop --port=80 (#830, ADR-0432)."
     }
