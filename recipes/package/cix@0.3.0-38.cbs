@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "ecc72b301d21a93e7c399251ec0d7fa36f3157119b7aeb5ba9137e4efdd6507c"
+        "artifact_sha256.cix-installer-tools" "7c0da00005b80cd90f9c53ac4223a271d95e95804f69a1aee3c573652db5fb20"
+        "artifact_sha256.cixd" "469738ebfb7462d7de62af46d794d25010d37ee2c8793088796d879b5721635d"
         "artifact_sha256" "4450b89447ffd7ece6b188e47d4643493c69980f1eda1b0aaae20202d2ecf7a1"
         "changelog" "0.3.0-38: a login console opens every time (#845); deleting, moving or re-owning a volume runs in a helper child, and a moved volume keeps its owner, limit and nocow (#837)."
     }
