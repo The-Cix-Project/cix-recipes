@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "5cae91b86c3298f8931b8ed7e0e839025f86a427ddd7fe2d30314d7408e7c2e6"
         "changelog" "0.3.0-39: the intermediate CA renews itself (#844); a release list that cannot be refreshed is retried, and says which and why."
     }
 
