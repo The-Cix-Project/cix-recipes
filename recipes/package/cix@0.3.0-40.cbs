@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "1b681b05080fde59cd49f60d1e2be229321ecf3d3d9ed36a377a00977fe3a3e5"
         "changelog" "0.3.0-40: reading the package list no longer pays for every recipe after a discovery run; a container's output is read in turns."
     }
 
