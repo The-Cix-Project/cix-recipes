@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "aca09089fdc0ae081b2fd38edf68223f1b2f6dadb9b2ecd7069b87f506f4a107"
         "changelog" "0.3.0-34: applying a deployment again brings its container to its image's current version, and may change every field (#842)."
     }
 
