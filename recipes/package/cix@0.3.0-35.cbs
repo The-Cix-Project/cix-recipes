@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "cf19c49bb1c3fe924b2b869a344573eb486844430be70a99bd3e667ea76b973f"
         "changelog" "0.3.0-35: the clock is right soon after a start, and the hardware clock is kept up to date (#843)."
     }
 
