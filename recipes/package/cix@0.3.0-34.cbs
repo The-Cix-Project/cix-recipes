@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "058c3ffa01a05bf7f0a0e09a12f82b3305c7c3c79390a5156b86bd7560c6b88d"
+        "artifact_sha256.cix-installer-tools" "39893a0ac81d6b1bd6df5cf382276cd2b1785829c0e65420aeaada141ac614aa"
+        "artifact_sha256.cixd" "e7a782b8eda1ae824e017535f70fcd91ea0968cde6969b89181e892e1fc582e8"
         "artifact_sha256" "aca09089fdc0ae081b2fd38edf68223f1b2f6dadb9b2ecd7069b87f506f4a107"
         "changelog" "0.3.0-34: applying a deployment again brings its container to its image's current version, and may change every field (#842)."
     }
