@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "b96babf882dd1ed52f1681f9152a17acdb0d0a1eaebf838fa0409a3709805a26"
         "changelog" "0.3.0-37: BREAKING: cixctl reaches another machine over TLS and checks its certificate; drop --port=80 (#830, ADR-0432)."
     }
 
