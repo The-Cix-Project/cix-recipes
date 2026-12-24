@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "ef7b9387f00ccc2892ec135cd9a34097833d741250edb2e6077cb295a5041f17"
+        "artifact_sha256.cix-installer-tools" "57969b20b222a583ba7cd09648a899cf196978adfa0b2159a5ea1e35621d612f"
+        "artifact_sha256.cixd" "1b1d07de34f08dd5c75dac01bd51a9d5230ef70bea325e64921bba6802ac2ced"
         "artifact_sha256" "1b681b05080fde59cd49f60d1e2be229321ecf3d3d9ed36a377a00977fe3a3e5"
         "changelog" "0.3.0-40: reading the package list no longer pays for every recipe after a discovery run; a container's output is read in turns."
     }
