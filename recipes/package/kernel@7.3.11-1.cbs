@@ -98,6 +98,8 @@ package "kernel" {
     }
 
     metadata {
+        "artifact_sha256" "8519f134ecd72e19f5e9cb02ebeb49ecf493d844fc9e0b58e30b6da22db06225"
+        "artifact_sha256.kernel-modules" "503091b4e251ea451c29d149f918e08b0f8bf2288414f32d2d6e88854e591e0f"
         "changelog" "7.3.11-1: kernel 7.3.11, sha256 8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e, verified by signed checksums: linux-7.3.11.tar.xz in https://cdn.kernel.org/pub/linux/kernel/v7.x/sha256sums.asc, verified under key B8868C80BA62A1FFFAF5FDA9632D3A06589DA6B1 at 2026-12-23T11:35:57Z. Written by cixd from 7.3.10-1 (ADR-0323)."
     }
 
