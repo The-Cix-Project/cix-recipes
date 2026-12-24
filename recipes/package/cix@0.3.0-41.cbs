@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "cdd5969aa6129e849cab3bc3d529f2ec7e8b19b4d739debb3acbabfd7ad36f2c"
+        "artifact_sha256.cix-installer-tools" "2e362ff301a4cb24934ab7e2366580e2451ba2cf86daeab1ecc1bb31343f2302"
+        "artifact_sha256.cixd" "047111af7a91aaf0f032d4dc4135b72e14e9878cf10ae54f3b8070b0174941a6"
         "artifact_sha256" "9f5a938a52e57d994208eb1d4dc3db45d5683cd039cff6cfceb45ac05a073b8c"
         "changelog" "0.3.0-41: a roll group rolls one member after the other by itself (ADR-0433); deployment apply --check says what an apply would do."
     }
