@@ -283,6 +283,10 @@ package "probe-cix-compile" {
     }
 
     metadata {
+        "artifact_sha256" "6aedea6af7d0820244d4cbef0bc0616394fa3f8547da6dd6b02e9dab185836d5"
+        "artifact_sha256.probe-cix-compile-installer-tools" "4baa081972d3a82f366924d624e01aaa79bb8232c9fe93bc9779a44ebab49f3d"
+        "artifact_sha256.probe-cix-compile-cixd" "fec51664455dd15a91f756c26abd04801e0e853ffcf215c09efa667a60a876c4"
+        "artifact_sha256.probe-cix-compile-cixctl" "52fa758e456975273c636590e640cec195baea2ccf252206d5163b7e28eceec8"
         "changelog" "0.3.0-82: compile probe of cix c5e13b4c."
     }
 
