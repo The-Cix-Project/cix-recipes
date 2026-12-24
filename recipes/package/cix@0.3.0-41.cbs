@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "9f5a938a52e57d994208eb1d4dc3db45d5683cd039cff6cfceb45ac05a073b8c"
         "changelog" "0.3.0-41: a roll group rolls one member after the other by itself (ADR-0433); deployment apply --check says what an apply would do."
     }
 
