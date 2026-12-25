@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "3afd2173c8563500c6ae516c67b46e6ec80324d7f3a557a79c504fa7029008f6"
         "changelog" "0.3.0-42: the cache walk sees every file, so the source cache keeps to its limit (cix#848); a swap file in use after an in-place switch reads as on (cix#849)."
     }
 
