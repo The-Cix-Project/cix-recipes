@@ -51,6 +51,7 @@ package "victorialogs" {
     }
 
     metadata {
+        "artifact_sha256" "433b7c6c0023767e985cb3de9a975719ddf620e57da8eb31b12d2cd9878c70c5"
         "changelog" "1.57.0-1: victorialogs 1.57.0, sha256 fed90a0eb0fb743c4e77c377f32e33f9e8aabaa62a1aa50bb77b4797c70d97bb, verified by origin trust: the release archive fetched from trusted origin https://github.com at 2026-12-25T15:05:21Z. Written by cixd from 1.56.0-1 (ADR-0323)."
     }
 
