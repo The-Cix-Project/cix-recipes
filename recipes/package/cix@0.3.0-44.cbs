@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "7af284cfc8e993b694b3d4f18994963b73e31e2b0dcaa519ece1b43d496da7fc"
         "changelog" "0.3.0-44: cbs lock gets a scratch directory of its own, since an installed host has no /tmp (ADR-0430)."
     }
 
