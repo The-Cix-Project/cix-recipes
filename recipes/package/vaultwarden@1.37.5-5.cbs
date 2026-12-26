@@ -1,0 +1,115 @@
+# vaultwarden 1.37.5 -- the Bitwarden-compatible password server (Rust),
+# for the site's vault (cix-dev and cix-lab organisations replacing secret
+# text files; the client is hibr's vw).
+#
+# Read against the tag (2026-11-29): rust-version 1.97.1 (installed);
+# Cargo.lock holds 654 crates, all from crates.io, none from git. A build
+# container is sealed, so cixd fetches what that lockfile pins before the
+# build (ADR-0430), and cbs unpacks each crate into ${build}/vendor at the
+# checksum the lockfile gives it; cargo builds
+# --offline --locked against it.
+#   - Feature sqlite_system: diesel links the system libsqlite3 (the sqlite
+#     package, found through pkg-config) instead of compiling a bundled copy.
+#     Feature postgresql (1.37.5-4): diesel links libpq from the postgresql
+#     package, found through PQ_LIB_DIR; no mysql.
+#   - openssl-sys links the system openssl (pkg-config). ring, zstd-sys,
+#     psm and stacker compile C with gcc through the cc crate (CC set).
+#   - build.rs reads VW_VERSION and runs no git when it is set.
+#   - No web vault: Vaultwarden's web UI is a separate prebuilt download
+#     (bw_web_builds), which the Build Provenance Mandate does not allow.
+#     The server runs with WEB_VAULT_ENABLED=false; clients use its API.
+package "vaultwarden" {
+    version "1.37.5"
+    release 5
+    format "cixpkg"
+
+    license "AGPL-3.0-only"
+
+    sources {
+        main "vaultwarden" {
+            url "https://github.com/dani-garcia/vaultwarden/archive/refs/tags/1.37.5.tar.gz"
+            sha256 "6be37dcc95b91a058ecbe614f1a7acff68ca8d23dc2c016cec18517c7173e4cc"
+        }
+    }
+
+    lock "cargo" {
+        source "vaultwarden"
+        file "vaultwarden-${version}/Cargo.lock"
+        into "${build}/vendor"
+    }
+
+    requires {
+        build {
+            compiler "gcc"
+            tool "rust"
+            tool "bash"
+            tool "coreutils"
+            tool "grep"
+            tool "binutils"
+            tool "linux-headers"
+            tool "pkgconf"
+            tool "openssl"
+            tool "sqlite"
+            tool "postgresql"
+            tool "zlib"
+        }
+        runtime {
+            package "glibc"
+            package "gcc-libs"
+            package "openssl"
+            package "sqlite"
+            package "postgresql"
+        }
+    }
+
+    toolchain "gcc" {
+        reason "rustc links through gcc, Rust's default linker here (rust@1.90.0-9), and ring, zstd-sys, psm and stacker compile C through the cc crate, set to gcc. Stated 2026-11-29."
+    }
+
+    metadata {
+        "changelog" "1.37.5-5: names the project's Cargo.lock instead of declaring its 654 crates (ADR-0430). The same program; probe-vaultwarden-lock@1.37.5-1 proved it."
+    }
+
+    build {
+        cd "${src}/vaultwarden/vaultwarden-${version}" {
+            run "cargo" {
+                "build"
+                "--release"
+                "--features"
+                "sqlite_system,postgresql"
+                "--config"
+                "${build}/vendor.config.toml"
+                "--locked"
+                env "CARGO_HOME" = "${build}/cargo-home"
+                env "HOME" = "${build}"
+                env "VW_VERSION" = "${version}"
+                env "PQ_LIB_DIR" = "/usr/lib"
+                env "CC" = "/usr/bin/gcc"
+            }
+        }
+        on_fail {
+            run "cat" { "${build}/vendor.config.toml" allow_failure }
+            run "ls" { "${build}/vendor" allow_failure }
+        }
+    }
+
+    install {
+        mkdir "${dest}/usr/bin" parents
+        copy "${src}/vaultwarden/vaultwarden-${version}/target/release/vaultwarden" to "${dest}/usr/bin/vaultwarden"
+        chmod 0755 "${dest}/usr/bin/vaultwarden"
+        run "${dest}/usr/bin/vaultwarden" {
+            "--version"
+            stdout file "${build}/version.txt"
+        }
+        run "grep" { "-q" "${version}" "${build}/version.txt" }
+        # The binary must link PostgreSQL's client library,
+        # or a postgresql:// DATABASE_URL is refused at start.
+        run "readelf" {
+            "-d"
+            "${dest}/usr/bin/vaultwarden"
+            stdout file "${build}/dynamic.txt"
+        }
+        run "grep" { "-q" "libpq.so.5" "${build}/dynamic.txt" }
+        run "grep" { "-q" "libsqlite3.so" "${build}/dynamic.txt" }
+    }
+}
