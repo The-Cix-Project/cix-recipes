@@ -1,0 +1,98 @@
+# The proof of ADR-0430 stage 1: vaultwarden 1.37.5 from its own
+# Cargo.lock instead of 654 declared crates. It builds what
+# vaultwarden@1.37.5-4 builds, under another name, so no image takes it.
+package "probe-vaultwarden-lock" {
+    version "1.37.5"
+    release 1
+    format "cixpkg"
+
+    license "AGPL-3.0-only"
+
+    sources {
+        main "vaultwarden" {
+            url "https://github.com/dani-garcia/vaultwarden/archive/refs/tags/1.37.5.tar.gz"
+            sha256 "6be37dcc95b91a058ecbe614f1a7acff68ca8d23dc2c016cec18517c7173e4cc"
+        }
+    }
+
+    lock "cargo" {
+        source "vaultwarden"
+        file "vaultwarden-${version}/Cargo.lock"
+        into "${build}/vendor"
+    }
+
+    requires {
+        build {
+            compiler "gcc"
+            tool "rust"
+            tool "bash"
+            tool "coreutils"
+            tool "grep"
+            tool "binutils"
+            tool "linux-headers"
+            tool "pkgconf"
+            tool "openssl"
+            tool "sqlite"
+            tool "postgresql"
+            tool "zlib"
+        }
+        runtime {
+            package "glibc"
+            package "gcc-libs"
+            package "openssl"
+            package "sqlite"
+            package "postgresql"
+        }
+    }
+
+    toolchain "gcc" {
+        reason "rustc links through gcc, Rust's default linker here (rust@1.90.0-9), and ring, zstd-sys, psm and stacker compile C through the cc crate, set to gcc. Stated 2026-11-29."
+    }
+
+    metadata {
+        "changelog" "1.37.5-1: the proof of ADR-0430 stage 1; compare with vaultwarden@1.37.5-4."
+    }
+
+    build {
+        cd "${src}/vaultwarden/vaultwarden-${version}" {
+            run "cargo" {
+                "build"
+                "--release"
+                "--features"
+                "sqlite_system,postgresql"
+                "--config"
+                "${build}/vendor.config.toml"
+                "--locked"
+                env "CARGO_HOME" = "${build}/cargo-home"
+                env "HOME" = "${build}"
+                env "VW_VERSION" = "${version}"
+                env "PQ_LIB_DIR" = "/usr/lib"
+                env "CC" = "/usr/bin/gcc"
+            }
+        }
+        on_fail {
+            run "cat" { "${build}/vendor.config.toml" allow_failure }
+            run "ls" { "${build}/vendor" allow_failure }
+        }
+    }
+
+    install {
+        mkdir "${dest}/usr/bin" parents
+        copy "${src}/vaultwarden/vaultwarden-${version}/target/release/vaultwarden" to "${dest}/usr/bin/vaultwarden"
+        chmod 0755 "${dest}/usr/bin/vaultwarden"
+        run "${dest}/usr/bin/vaultwarden" {
+            "--version"
+            stdout file "${build}/version.txt"
+        }
+        run "grep" { "-q" "${version}" "${build}/version.txt" }
+        # The binary must link PostgreSQL's client library,
+        # or a postgresql:// DATABASE_URL is refused at start.
+        run "readelf" {
+            "-d"
+            "${dest}/usr/bin/vaultwarden"
+            stdout file "${build}/dynamic.txt"
+        }
+        run "grep" { "-q" "libpq.so.5" "${build}/dynamic.txt" }
+        run "grep" { "-q" "libsqlite3.so" "${build}/dynamic.txt" }
+    }
+}
