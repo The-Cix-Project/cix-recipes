@@ -50,6 +50,7 @@ package "probe-vaultwarden-lock" {
     }
 
     metadata {
+        "artifact_sha256" "ee6b97104fb1dd17a3c99f0be1cdd8b5e3d702778bd78affc43db1d412e20692"
         "changelog" "1.37.5-1: the proof of ADR-0430 stage 1; compare with vaultwarden@1.37.5-4."
     }
 
