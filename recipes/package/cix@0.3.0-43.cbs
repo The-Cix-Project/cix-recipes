@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "5699386ba5ba132642012aa2ccbad7f0f8b4d0d797d4430cbe93e52f616b8588"
         "changelog" "0.3.0-43: a recipe names a project's own lockfile, and cixd fetches what it pins (ADR-0430 stage 1; needs cbs v0.1.140)."
     }
 
