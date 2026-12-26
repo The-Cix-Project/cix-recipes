@@ -147,6 +147,7 @@ package "cbs" {
     }
 
     metadata {
+        "artifact_sha256" "9794ed26b7bfba78a828794e9303855887ebe57b88d6c6b8ac4643768ff79a40"
         "changelog" "v0.1.140-1: lock and cbs lock, a recipe reads a project's own Cargo.lock (cbs#334, ADR-0430)."
     }
 
