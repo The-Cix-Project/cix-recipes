@@ -86,6 +86,7 @@ package "hibr" {
     }
 
     metadata {
+        "artifact_sha256" "bbe0deaeb30278bcb28ca86690a8146ee5e4275966eaea5e71cf9cb7f9a6b99b"
         "changelog" "0.99.628-1: hibr 0.99.628, sha256 e3c3c86e5e18643c315884dda551a8765d7f8c9255284738f5115570462db4a2, verified by origin trust: the release archive fetched from trusted origin https://git.home.arpa at 2026-12-26T14:05:20Z. Written by cixd from 0.99.627-1 (ADR-0323)."
     }
 
