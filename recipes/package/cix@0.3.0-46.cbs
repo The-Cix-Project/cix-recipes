@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "3282cce94b75c44e429d4135ee6a0276b962c94b3113e464cb7f3f3d2f2db6f4"
         "changelog" "0.3.0-46: misc:kvm, the host's virtualisation as a device a container can be given (ADR-0435)."
     }
 
