@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "c4427ff7f9b91908fe0320c314f7be1ef2f660b144c28c5135666b412462cd48"
+        "artifact_sha256.cix-installer-tools" "394c93925c953c23d780d260282e3f0d4b734e65a1bd95dd63258fc32bfc5b7e"
+        "artifact_sha256.cixd" "ddc1e4fa2372578cac54c12819a9b403e242bcb737351cbe363f5fc86414246e"
         "artifact_sha256" "e5fcffa23a24edee1db21121579610ee095944162da31019b0318e941b0e32b1"
         "changelog" "0.3.0-45: a release whose lockfile cannot be resolved is not written (ADR-0430 decision 4); an install served from the cache leaves no build log (cix#851)."
     }
