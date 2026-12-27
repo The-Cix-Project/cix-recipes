@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "e6b27cf7e133dcb4dd95958ee95f7c23359426e222146159bfb6c012d2331849"
+        "artifact_sha256.cix-installer-tools" "56e168149b2e317f1d810a4d3df8d401d69112f03423f15d0a14a4732bad7c97"
+        "artifact_sha256.cixd" "f3938339c0bea7d0015b4893c9406fe9b58072772d365dce8cd9eec6f2303d0c"
         "artifact_sha256" "3282cce94b75c44e429d4135ee6a0276b962c94b3113e464cb7f3f3d2f2db6f4"
         "changelog" "0.3.0-46: misc:kvm, the host's virtualisation as a device a container can be given (ADR-0435)."
     }
