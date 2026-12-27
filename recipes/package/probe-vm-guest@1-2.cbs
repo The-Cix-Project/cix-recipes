@@ -218,6 +218,7 @@ package "probe-vm-guest" {
     }
 
     metadata {
+        "artifact_sha256" "7287db0a9fd0d93064dae028f4d5a9799a43789c442c06ea649d589eb9141693"
         "changelog" "1-2: its own mount, since no package here ships one. 1-1: the guest system for the trial of ADR-0434, cix 1dcde343."
     }
 
