@@ -218,6 +218,7 @@ package "probe-vm-guest" {
     }
 
     metadata {
+        "artifact_sha256" "b1d7a02bf353b382b97c1383fdd9607e57e14505c1941ea117e18b2f129d6e70"
         "changelog" "1-6: cix 30ae0ce4. 1-4: switches its root instead of chroot, under which the kernel refuses a user namespace. 1-3: takes its job from a third disk. 1-2: its own mount, since no package here ships one. 1-1: the guest system for the trial of ADR-0434, cix 1dcde343."
     }
 
