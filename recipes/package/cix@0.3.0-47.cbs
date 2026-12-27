@@ -283,6 +283,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "48a4da48b8e7c4764efaf705ed49340ccd60c27d828e19ef322f16b218758682"
         "changelog" "0.3.0-47: cpu_weight, a container's share of the processors; an exec session is an OOM candidate again; a clean exit of cixd ends procfuse"
     }
 
