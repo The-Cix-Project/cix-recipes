@@ -67,6 +67,7 @@ package "vaultwarden" {
     }
 
     metadata {
+        "artifact_sha256" "0dc955a7284ee9919dfaddf254d0317340749951d6265a8ac617dcce4dc2b872"
         "changelog" "1.37.5-5: names the project's Cargo.lock instead of declaring its 654 crates (ADR-0430). The same program; probe-vaultwarden-lock@1.37.5-1 proved it."
     }
 
