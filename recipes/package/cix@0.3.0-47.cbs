@@ -283,6 +283,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "bf2d3dade876a27bf3ebe3215e39c77cbbf798a8bc46f83eff85ec2c972e4431"
+        "artifact_sha256.cix-installer-tools" "ffb53ff479ca8279517ab6d72a3331e162516c7dbf201468552f9c1ab16894c1"
+        "artifact_sha256.cixd" "ab4abf07a8b1bc631a1f46bc7430716e3b818d43a3e0fb38e72c1345313ad60d"
         "artifact_sha256" "48a4da48b8e7c4764efaf705ed49340ccd60c27d828e19ef322f16b218758682"
         "changelog" "0.3.0-47: cpu_weight, a container's share of the processors; an exec session is an OOM candidate again; a clean exit of cixd ends procfuse"
     }
