@@ -60,6 +60,7 @@ package "openssh" {
     }
 
     metadata {
+        "artifact_sha256" "a42c6dc173fb1396069355ba9aa1484a5d867cff1d6b922f65550864981450a1"
         "changelog" "10.7p1-1: openssh 10.7p1, sha256 16f91007ae0b9730bafaa2d5f2ecf085e03e815d2c4283c325b4bfbb20d12460, verified by detached signature: https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.7p1.tar.gz.asc, verified under key 7168B983815A5EEF59A4ADFD2A3F414E736060BA at 2026-12-28T14:05:22Z. Written by cixd from 10.6p2-1 (ADR-0323)."
     }
 
