@@ -1,0 +1,103 @@
+#
+# liburing -- the io_uring userspace library, wanted by Tuwunel's RocksDB
+# (rust-librocksdb-sys's io-uring feature, a Tuwunel default), which finds it
+# through pkg-config (liburing.pc). Its own configure and make, with gcc:
+# its Makefile passes -MT, which tcc refuses (liburing 2.15-2, measured).
+#
+package "liburing" {
+    version "2.16"
+    release 1
+    format "cixpkg"
+
+    license "LGPL-2.1-or-later OR MIT"
+
+    # Unsigned upstream, followed by origin trust: the owner approved it on
+    # 2026-12-23 (cix ADR-0428).
+    upstream "github-tags" {
+        tag "liburing-{version}"
+        source "https://github.com/axboe/liburing/archive/refs/tags/liburing-{version}.tar.gz"
+        verify origin
+    }
+
+    sources {
+        main "liburing" {
+            url "https://github.com/axboe/liburing/archive/refs/tags/liburing-2.16.tar.gz"
+            sha256 "6120bdc3e5ee45ac05a55016355524c2532c3de9f62b945132b723ddf0d7604a"
+        }
+    }
+
+    requires {
+        build {
+            compiler "gcc"
+            tool "make"
+            tool "linux-headers"
+            tool "bash"
+            tool "coreutils"
+            tool "sed"
+            tool "grep"
+            tool "binutils"
+            tool "findutils"
+            tool "gawk"
+        }
+        runtime {
+            package "glibc"
+        }
+    }
+
+    toolchain "gcc" {
+        reason "build-system: liburing's Makefile passes -MD -MP -MT dependency flags, which TCC does not implement (invalid option -MT, liburing 2.15-2, 2026-11-30)."
+    }
+
+    metadata {
+        "changelog" "2.16-1: liburing 2.16, sha256 6120bdc3e5ee45ac05a55016355524c2532c3de9f62b945132b723ddf0d7604a, verified by origin trust: the release archive fetched from trusted origin https://github.com at 2026-12-29T17:05:21Z. Written by cixd from 2.15-4 (ADR-0323)."
+    }
+
+    prepare {
+        require file "${src}/liburing/liburing-liburing-${version}/configure" {
+            exists
+        }
+        on_fail {
+            run "ls" { "-1" "${src}/liburing" allow_failure }
+        }
+    }
+
+    build {
+        cd "${src}/liburing/liburing-liburing-${version}" {
+            run "./configure" {
+                "--prefix=/usr"
+                "--libdir=/usr/lib"
+                "--libdevdir=/usr/lib"
+                "--mandir=/usr/share/man"
+                "--cc=gcc"
+                "--use-libc"
+            }
+            run "make" {
+                "-C" "src"
+                jobs $jobs
+            }
+        }
+    }
+
+    install {
+        cd "${src}/liburing/liburing-liburing-${version}" {
+            run "make" {
+                "install"
+                "DESTDIR=${dest}"
+            }
+        }
+        require file "${dest}/usr/lib/pkgconfig/liburing.pc" {
+            exists
+            nonempty
+        }
+        require file "${dest}/usr/include/liburing.h" {
+            exists
+            nonempty
+        }
+        require symlink "${dest}/usr/lib/liburing.so" {
+            exists
+        }
+        on_fail {
+            run "ls" { "-lR" "${dest}/usr/lib" allow_failure }
+        }
+    }
+}
