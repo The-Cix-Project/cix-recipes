@@ -49,6 +49,7 @@ package "liburing" {
     }
 
     metadata {
+        "artifact_sha256" "6a10cf1c8a3859515fdbb6bee8ac3964647ab48c9c5b095e5e0fdd2323b60b60"
         "changelog" "2.16-1: liburing 2.16, sha256 6120bdc3e5ee45ac05a55016355524c2532c3de9f62b945132b723ddf0d7604a, verified by origin trust: the release archive fetched from trusted origin https://github.com at 2026-12-29T17:05:21Z. Written by cixd from 2.15-4 (ADR-0323)."
     }
 
