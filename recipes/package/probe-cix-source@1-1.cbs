@@ -1,0 +1,36 @@
+# The Cix source tree at one commit, as files, for a trial of cix-gate
+# (test/guest) in a container that has no network.
+package "probe-cix-source" {
+    version "1"
+    release 1
+    format "cixpkg"
+
+    license "GPL-3.0-or-later"
+
+    sources {
+        main "cix" {
+            url "https://github.com/The-Cix-Project/cix/archive/f08d74f4e36da22a3dc4fbac3ec200abedfc1bb3.tar.gz"
+            sha256 "3ffa4f288e6aa479e93e26c3e0fd92551bea0a339dbb0f1d4a9f13b7e6ffe371"
+        }
+    }
+
+    requires {
+        build {
+            tool "bash"
+            tool "coreutils"
+        }
+    }
+
+    metadata {
+        "changelog" "1-1: cix f08d74f4."
+    }
+
+    install {
+        mkdir "${dest}/usr/share" parents
+        run "cp" { "-r" "${src}/cix/cix-f08d74f4e36da22a3dc4fbac3ec200abedfc1bb3" "${dest}/usr/share/cix-source" }
+        require file "${dest}/usr/share/cix-source/Makefile" {
+            exists
+            nonempty
+        }
+    }
+}
