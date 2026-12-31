@@ -257,6 +257,9 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256.cixctl" "b706db4d34fa320109a4861823aa27ecf104f308bfff67b4bbfdd8a27d7e6806"
+        "artifact_sha256.cix-installer-tools" "bedd42dfde7779b5ebf7373f98c94bfdb150ae3482c6db8e5b3d0cd692ffc107"
+        "artifact_sha256.cixd" "d139419bfbe0d88732daa0d913d4cad5c553bd90a3b3347bf0803730a57dc753"
         "artifact_sha256" "0ff1895eedea5d8d6eedb25177c77953c208c225107dd97cef096a7429a36f8a"
         "changelog" "0.3.0-49: a crashed helper no longer reboots the host, and a crash says where it was (#859); a deleted container's user id range is used again, so new container names are accepted (#857); the test runs say how long each test took (#858)"
     }
