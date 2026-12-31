@@ -225,6 +225,7 @@ package "cix-guest" {
     }
 
     metadata {
+        "artifact_sha256" "fd2e0f1115320b88c52f1f32431310f7d95a9c59bb5a36b697a62e408ce6fd9b"
         "changelog" "1-1: cix-gate and its guest system, from cix f08d74f4."
     }
 
