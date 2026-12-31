@@ -230,6 +230,7 @@ package "probe-cix-guest" {
     }
 
     metadata {
+        "artifact_sha256" "f65082e433ee585b85f9bf98bb5d762255df84e0f36939d46d06e1e37aee8422"
         "changelog" "1-2: a change that does not compile is reported once, by its errors, from cix 56c289a2. 1-1: cix-gate and its guest system, from cix f08d74f4."
     }
 
