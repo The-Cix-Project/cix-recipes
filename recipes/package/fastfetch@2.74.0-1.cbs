@@ -99,6 +99,7 @@ package "fastfetch" {
     }
 
     metadata {
+        "artifact_sha256" "f1a687ebdabdf04183ef23e9aaadac08204196bb59c7964d8d56b08aa007f09c"
         "changelog" "2.74.0-1: fastfetch 2.74.0, sha256 a76d0c15d394115c313d00bc42a3ff4bb30dd3a8752230e348fd8b276c4263a0, verified by origin trust: the release archive fetched from trusted origin https://github.com at 2026-12-31T03:05:21Z. Written by cixd from 2.73.1-1 (ADR-0323)."
     }
 
