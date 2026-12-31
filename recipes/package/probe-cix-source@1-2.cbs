@@ -22,6 +22,7 @@ package "probe-cix-source" {
     }
 
     metadata {
+        "artifact_sha256" "26d8e569efc8f8391b03d4915422f8f99f8d80643a85095f8dde60100bc24c14"
         "changelog" "1-2: cix 70e47177."
     }
 
