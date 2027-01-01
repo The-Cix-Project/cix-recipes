@@ -230,6 +230,7 @@ package "cix-guest" {
     }
 
     metadata {
+        "artifact_sha256" "22f5ae50963dbd116dbcdcb38664ee3eb55e0de11ed768d8bec9b6133ff7dce9"
         "changelog" "1-4: a failed test shows its FAIL: lines first, and the guest skips the timer check, from cix f12ccb3e. 1-3: one guest runs two tests at once (cix-gate N for more), and the boot tests use kvm, from cix ca1974ac. 1-2: a change that does not compile is reported once, by its errors, from cix 56c289a2. 1-1: cix-gate and its guest system, from cix f08d74f4."
     }
 
