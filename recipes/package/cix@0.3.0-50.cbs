@@ -257,6 +257,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "12fde44a2742e87e91b9add3e98ed04a7055e0816687c9286aa322ea8a7cc09d"
         "changelog" "0.3.0-50: Discovery checks two packages at a time and ends after ten minutes, so one slow upstream holds up no other; a new version whose source is byte for byte the previous one is not written; a pressure figure the kernel does not give is absent instead of 0 (#861); a container's stats and metrics say its CPU limit and throttling (#862); a ready command that fails at once is run again after a pause (#860)."
     }
 
