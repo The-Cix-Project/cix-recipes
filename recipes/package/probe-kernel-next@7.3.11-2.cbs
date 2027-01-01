@@ -91,6 +91,8 @@ package "probe-kernel-next" {
     }
 
     metadata {
+        "artifact_sha256" "3012f9a8c85b94bb162a9a90f0e91d6f06b6eba3241888fddc1a505c4c35a5bc"
+        "artifact_sha256.probe-kernel-next-modules" "8a2ad5caa3ece2629f31867461e4d3d361eb0a8da25b95525ced7607bd4c9223"
         "changelog" "7.3.11-2: pressure figures (CONFIG_PSI), /proc/PID/task/PID/children (cix #855), and guest support, so a guest short of processor time no longer fails the timer check at boot. The same source as 7.3.11-1."
     }
 
