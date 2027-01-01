@@ -230,6 +230,7 @@ package "cix-guest" {
     }
 
     metadata {
+        "artifact_sha256" "fa7d2a2476b8dad2a14782bcc8bdb1c44ac1ee3ef29c264e3f8a7ac9eefcc79f"
         "changelog" "1-3: one guest runs two tests at once (cix-gate N for more), and the boot tests use kvm, from cix ca1974ac. 1-2: a change that does not compile is reported once, by its errors, from cix 56c289a2. 1-1: cix-gate and its guest system, from cix f08d74f4."
     }
 
