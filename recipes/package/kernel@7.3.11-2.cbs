@@ -98,6 +98,7 @@ package "kernel" {
     }
 
     metadata {
+        "artifact_sha256.kernel-modules" "6456f59a4a1416056c16e8712f4e926376ab2c0ca1220a4d33a85c9e4b85329d"
         "changelog" "7.3.11-2: pressure figures (CONFIG_PSI), /proc/PID/task/PID/children (cix #855), and guest support, so a guest short of processor time no longer fails the timer check at boot. The same source as 7.3.11-1."
     }
 
