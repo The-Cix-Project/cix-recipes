@@ -46,9 +46,9 @@
 #include <string.h>
 
 /*
- * Every package whose latest revision builds with gcc. Each one
- * declares it with a reason, which CBS requires; this list is what
- * makes the SET visible, so adding a name here is the deliberate edit.
+ * List each package whose latest revision builds with gcc, except
+ * probe- trials. Trials ship in no image and CBS checks their reasons
+ * at publish time. Changes to the shipped set must show up here.
  *
  * Re-derived on 2026-10-25 from the corpus at that day's main, after
  * this file was found never to have compiled in this repository: it
@@ -64,7 +64,7 @@ static const char *const g_gcc_recipes[] = {
 	"cmake", "edk2-basetools", "efivar", "elfutils", "fastfetch", "gcc", "gitea", "glauth",
 	"glib", "glibc", "gnu-efi", "go", "go-bootstrap", "grub", "kernel", "keyutils", "kmod",
 	"libblkid", "libffi", "libslirp", "libxcrypt", "linux-headers", "ninja", "node",
-	"openssl", "ovmf", "perl", "pixman", "probe-edk2-build", "probe-go-race", "python",
+	"openssl", "ovmf", "perl", "pixman", "python",
 	"qemu", "util-linux",
 	/*
 	 * Added 2026-12-20 (#8): 25 packages already on main that declare
@@ -74,7 +74,7 @@ static const char *const g_gcc_recipes[] = {
 	"clang", "curl-impersonate", "gnupg", "granian", "libassuan", "libgcrypt",
 	"libgpg-error", "libksba", "libsodium", "liburing", "libuuid", "libxslt",
 	"lighttpd", "llvm", "mrustc", "npth", "nss-pam-ldapd", "openldap-client",
-	"postgresql", "probe-dnsmasq-gcc", "pydantic-core", "rust", "searxng",
+	"postgresql", "pydantic-core", "rust", "searxng",
 	"tuwunel", "vaultwarden",
 	/*
 	 * quickjs: a JS engine's Makefile adds -fwrapv unconditionally --
@@ -260,11 +260,34 @@ static int recipe_split(const char *fname, char *name, size_t name_size,
 	return 0;
 }
 
+enum gcc_status { GCC_SKIP, GCC_LISTED, GCC_UNLISTED };
+
+static enum gcc_status gcc_policy(const char *name, const char *path)
+{
+	if (strncmp(name, "probe-", 6) == 0)
+		return GCC_SKIP;
+	if (!recipe_declares_gcc(path) && !recipe_uses_gcc(path))
+		return GCC_SKIP;
+	return known_gcc_recipe(name) ? GCC_LISTED : GCC_UNLISTED;
+}
+
+static void check_gcc_policy(void)
+{
+	const char *path = "test/unlisted-gcc.txt";
+
+	if (gcc_policy("probe-example", path) != GCC_SKIP)
+		fail("a probe must stay out of the gcc list and count");
+	if (gcc_policy("libprobe-example", path) != GCC_UNLISTED)
+		fail("an unlisted package invoking gcc without a reason must be flagged");
+}
+
 int main(void)
 {
 	DIR *d = opendir("recipes/package");
 	struct dirent *ent;
 	int found = 0;
+
+	check_gcc_policy();
 
 	if (d == NULL) {
 		fprintf(stderr, "FAIL: cannot open recipes/package -- run from the repository root\n");
@@ -281,6 +304,7 @@ int main(void)
 		char name[256], version[256], path[2048];
 		struct dirent *e2;
 		DIR *d2;
+		enum gcc_status status;
 		int outranked = 0;
 		const char *ext;
 
@@ -313,10 +337,11 @@ int main(void)
 			continue;
 
 		snprintf(path, sizeof(path), "recipes/package/%s", ent->d_name);
-		if (!recipe_declares_gcc(path) && !recipe_uses_gcc(path))
+		status = gcc_policy(name, path);
+		if (status == GCC_SKIP)
 			continue;
 		found++;
-		if (!known_gcc_recipe(name)) {
+		if (status == GCC_UNLISTED) {
 			fail("%s@%s builds with gcc and is not in this test's list.\n"
 			     "       ADR-0226: gcc is an ordinary choice for a third-party package,\n"
 			     "       so this is not a refusal -- it is a request to make the change\n"
