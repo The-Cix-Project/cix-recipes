@@ -4,7 +4,7 @@ The Cix catalogue: package and image recipes, which any Cix host may use.
 A site's container deployments live in that site's own repository (cix
 ADR-0396); `recipes/deployment/` here is empty by design.
 
-Split out of the [cix](https://git.home.arpa/itdlabs/cix) repository on
+Split out of the [cix](https://github.com/The-Cix-Project/cix) repository on
 2026-09-21 (cix#505), with history preserved.
 
 ## Layout
