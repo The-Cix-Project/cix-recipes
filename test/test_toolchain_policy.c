@@ -46,36 +46,27 @@
 #include <string.h>
 
 /*
- * List each package whose latest revision builds with gcc, except
- * probe- trials. Trials ship in no image and CBS checks their reasons
- * at publish time. Changes to the shipped set must show up here.
+ * Every package whose latest revision builds with gcc, in one
+ * alphabetical list. The reason for each is in that recipe's own
+ * `toolchain "gcc" { reason }`, which is the one place it is written.
  *
- * Re-derived on 2026-10-25 from the corpus at that day's main, after
- * this file was found never to have compiled in this repository: it
- * used a recipe-suffix macro from cix's headers without including any
- * of them, and the macro had since been renamed there (cix#628). The 32 names it carried then had
- * become 41 -- the meson-built set (glib, pixman, libslirp, qemu; the
- * meson fact is in cix's CLAUDE.md), edk2's (acpica, edk2-basetools,
- * ovmf, probe-edk2-build), and others -- and three shell-recipe
- * probes had left the corpus with the shell form.
+ * Trials whose name begins `probe-` are left out: they ship in no
+ * image and CBS checks their reasons at publish time. The rule goes by
+ * the name alone, so that prefix is reserved for trial recipes and no
+ * shipped package may use it.
+ *
+ * Changes to the shipped set must show up here: a name added or
+ * removed in the same change keeps the count below true.
  */
 static const char *const g_gcc_recipes[] = {
 	"acpica", "bind-utils", "binutils", "binutils-dev", "bird", "btop", "btrfs-progs",
-	"cmake", "edk2-basetools", "efivar", "elfutils", "fastfetch", "gcc", "gitea", "glauth",
-	"glib", "glibc", "gnu-efi", "go", "go-bootstrap", "grub", "kernel", "keyutils", "kmod",
-	"libblkid", "libffi", "libslirp", "libxcrypt", "linux-headers", "ninja", "node",
-	"openssl", "ovmf", "perl", "pixman", "python",
-	"qemu", "util-linux",
-	/*
-	 * Added 2026-12-20 (#8): 25 packages already on main that declare
-	 * gcc under ADR-0226 and had not been listed, so the count read 41
-	 * while the corpus held 66. Listed here so the set is visible again.
-	 */
-	"clang", "curl-impersonate", "gnupg", "granian", "libassuan", "libgcrypt",
-	"libgpg-error", "libksba", "libsodium", "liburing", "libuuid", "libxslt",
-	"lighttpd", "llvm", "mrustc", "npth", "nss-pam-ldapd", "openldap-client",
-	"postgresql", "pydantic-core", "rust", "searxng",
-	"tuwunel", "vaultwarden",
+	"clang", "cmake", "curl-impersonate", "edk2-basetools", "efivar", "elfutils",
+	"fastfetch", "gcc", "gitea", "glauth", "glib", "glibc", "gnu-efi", "gnupg", "go",
+	"go-bootstrap", "granian", "grub", "kernel", "keyutils", "kmod", "libassuan",
+	"libblkid", "libffi", "libgcrypt", "libgpg-error", "libksba", "libslirp", "libsodium",
+	"liburing", "libuuid", "libxcrypt", "libxslt", "lighttpd", "linux-headers", "llvm",
+	"mrustc", "ninja", "node", "npth", "nss-pam-ldapd", "openldap-client", "openssl",
+	"ovmf", "perl", "pixman", "postgresql", "pydantic-core", "python", "qemu",
 	/*
 	 * quickjs: a JS engine's Makefile adds -fwrapv unconditionally --
 	 * its signed-overflow behaviour is load-bearing for JavaScript's
@@ -84,7 +75,7 @@ static const char *const g_gcc_recipes[] = {
 	 * therefore still TCC: the exception is the third-party library,
 	 * not the gate that links it (#340).
 	 */
-	"quickjs",
+	"quickjs", "rust", "searxng", "tuwunel", "util-linux", "vaultwarden",
 };
 #define GCC_RECIPE_COUNT ((int)(sizeof(g_gcc_recipes) / sizeof(g_gcc_recipes[0])))
 
