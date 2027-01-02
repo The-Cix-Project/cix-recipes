@@ -230,6 +230,7 @@ package "cix-guest" {
     }
 
     metadata {
+        "artifact_sha256" "e79ea2b609112e477b48f4b8e7ef6c368e2dbd422a6202e358eebdb9553356f1"
         "changelog" "1-5: the guest and the boot tests in it run kernel 7.3.11-2, which has pressure figures, the list of child processes and guest support. 1-4: a failed test shows its FAIL: lines first, and the guest skips the timer check, from cix f12ccb3e. 1-3: one guest runs two tests at once (cix-gate N for more), and the boot tests use kvm, from cix ca1974ac. 1-2: a change that does not compile is reported once, by its errors, from cix 56c289a2. 1-1: cix-gate and its guest system, from cix f08d74f4."
     }
 
