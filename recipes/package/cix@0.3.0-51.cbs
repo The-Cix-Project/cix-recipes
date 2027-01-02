@@ -257,6 +257,7 @@ package "cix" {
     }
 
     metadata {
+        "artifact_sha256" "7fdd98a8876c1a686bf3cd8769cee442b58b900fc71d305593389fb6a7346df5"
         "changelog" "0.3.0-51: A recipe version that was withdrawn after a failed build is discovered and written again when its upstream file is corrected (#863). Boot tests skip the interrupt timer check, which could stop a slow test guest."
     }
 
